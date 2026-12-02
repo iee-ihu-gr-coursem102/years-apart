@@ -1,0 +1,21 @@
+# 06 — Architecture Decision Log (ADRs)
+
+This log documents the *why* behind every major architectural choice in **Years Apart**, serving as a reference for the team and for the individual oral examination.
+
+| # | Decision | Alternatives Considered | Why We Chose This |
+| :--- | :--- | :--- | :--- |
+| **ADR-01** | **Single 4 GB Ubuntu VM on Azure (`Standard_B2s`)** | Hybrid Free Tier (Static Web Apps + Azure MySQL + 1 GB VM) | 1-to-1 parity with Docker Compose, zero CORS issues, simpler CI/CD, covered by the $100 Azure for Students credit. |
+| **ADR-02** | **Plain FrankenPHP (Classic Mode, No Octane)** | Nginx + PHP-FPM, or FrankenPHP + Octane | Single web/PHP container, automatic HTTPS via Caddy, avoids Octane memory-leak/shared-state risks. |
+| **ADR-03** | **Bake React SPA Inside FrankenPHP Image in GitHub Actions → GHCR** | Building on the Azure VM or running a 4th Nginx container | Keeps production to 3 containers, avoids Node/Composer memory spikes on the 4 GB VM, and serves `/`, `/api`, `/auth/github`, and `/admin` from one origin. |
+| **ADR-04** | **3 Shared Compose Files + Plain `docker compose` (No `Makefile`, No `.env` Mount)** | Separate Mac files, `Makefile`, or `./.env:/app/.env` | Multi-arch base images work identically on Windows, WSL2, Mac, and Linux; pre-filled dummy `APP_KEY` in `.env.example` eliminates `key:generate` hacks; `data/` holds local volumes while prod uses named `mysql_data`. |
+| **ADR-05** | **Manual Pre-Sync of Europeana Data into MySQL** | Live Europeana API calls during gameplay | Guarantees fast, reliable rounds, clean English review, attribution fields (`data_provider`, `rights_url`, `source_url`), and fulfills the relational dataset requirement. |
+| **ADR-06** | **Upfront `DeckBuilder` + Redis JSON Session + `Cache::lock`** | Per-round `ORDER BY RAND()` + cross-category fallback, or Redis `HASH`/`HINCRBY` | Guarantees same-category, no-repeat pairs by construction; `Cache::lock` + `games.session_uuid` unique prevents double-click race conditions without low-level Redis hash boilerplate. |
+| **ADR-07** | **Signed Integer Years (`-478` = 478 π.Χ., `CHECK (year <> 0)`)** | `VARCHAR` date strings or MySQL `DATE` | MySQL `DATE` does not support BCE years. Signed integers make BCE/CE sorting and comparison exact. |
+| **ADR-08** | **Hidden Filament v5 Admin Panel (`/admin`)** | Custom React admin page or CLI-only review | Visual review of Europeana images and English descriptions is fast, adds $0 cost and 0 containers, and is protected server-side via `is_admin` (non-fillable). |
+| **ADR-09** | **Synchronous Small Import Batches (15–30 items)** | Redis background queue worker container | `profile=rich` (1 API call) + `Http::pool()` concurrent image checks (with `Range: bytes=0-0` fallback) finish in ~2–3s without an extra worker container. |
+| **ADR-10** | **Sanctum Cookies + Prod-Only GitHub OAuth (No Google, No Email)** | Google OAuth + SMTP/email recovery, or two GitHub OAuth apps | Avoids SMTP/Azure port 25 issues and keeps local setup zero-friction (email/password locally, GitHub OAuth on Azure). Sets `password = null` on account linking for security. |
+| **ADR-11** | **Pure-Tailwind Dashboard Charts & Direct `games` Queries** | Chart.js / Recharts, or denormalized `user_stats` table | Zero extra npm dependencies and zero stats-sync bugs at student-project scale. |
+| **ADR-12** | **English-Only MVP; API Platform, Azure AI Translator & `fail2ban` Deferred** | Bilingual EL/EN or Scramble from day one | Protects Dec 13 & Jan 6 deadlines while keeping clean optional extension points. |
+| **ADR-13** | **`status` Enum (`pending`/`approved`/`rejected`) Replaces `is_active`** | Boolean `is_active` + delete on reject | Keeps rejected `europeana_id` rows in MySQL so future syncs never re-import rejected junk. |
+| **ADR-14** | **Inverted Caddyfile Routing (`@spa` List → Rest to Laravel)** | Listing every Laravel/Filament/Livewire path | Prevents broken Filament/Livewire CSS/JS/font paths across version updates. |
+| **ADR-15** | **MySQL Login Sessions (`SESSION_DRIVER=database`) + Default Docker Logs** | Redis login sessions + `journald` 3-day host config | Stopping/starting the Azure VM to save credit won't log users out, and the Ubuntu host requires zero custom log configuration. |

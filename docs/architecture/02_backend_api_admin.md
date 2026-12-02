@@ -1,0 +1,101 @@
+# 02 — Backend RESTful API, Auth, Europeana Sync & Filament Admin
+
+## 1. OOP & Clean Code Standards
+
+To satisfy the course evaluation criteria (real OOP, reusable abstractions, and methods $\le 15$ lines), the Laravel backend follows a strict **Thin Controller → Focused Service → Eloquent Model** architecture:
+
+* **Form Request Classes (`app/Http/Requests/`):** Handle all input validation and role constraints (e.g., rejecting `category_id` for guest Quick Play).
+* **Controllers (`app/Http/Controllers/Api/`):** Only accept validated input, delegate to a Service, and return an API Resource with standard RESTful HTTP status codes (`200`, `201`, `204`, `401`, `403`, `404`, `422`, `429`).
+* **Services (`app/Services/`):**
+  * `DeckBuilder` — Pure, unit-testable OOP class that builds all 10 valid same-category pairs upfront at game start (configurable `$minGap` in `config/game.php`).
+  * `GameSessionService` — Manages Redis game sessions, `withLock()` concurrency guard (`Cache::lock`), answer validation, and round advancement.
+  * `GameCompletionService` — Persists completed member game summaries to MySQL idempotently via `firstOrCreate(['session_uuid' => ...])`.
+  * `DashboardService` — Computes the 4 KPI cards, Last 5 Games list, and Leaderboard rankings directly from `games`.
+  * `EuropeanaClientInterface` / `EuropeanaClient` — Bound in the service container for easy Pest mocking (`Http::fake()`).
+  * `ImageAvailabilityChecker` — Validates image URLs concurrently via `Http::pool()` with a `GET Range: bytes=0-0` fallback on `403`/`405`.
+  * `EuropeanaSyncService` — Coordinates fetching, filtering, image checking, and inserting `status = 'pending'` records without touching existing rows.
+* **API Resources (`app/Http/Resources/`):** Control exact JSON payloads—ensuring artifact `year`, `material`, `description`, and attribution are **never** leaked before the player submits an answer.
+* **Code Style & Testing:** Enforced in CI via **Laravel Pint** (`vendor/bin/pint --test`) and **Pest** (`vendor/bin/pest`) running against real MySQL 8.4 and Redis service containers.
+
+---
+
+## 2. Authentication & User Management
+
+### 2.1 Login Methods & No Email Infrastructure
+* Supported login methods: **Email + Password**, or **GitHub OAuth**. No Google OAuth and no SMTP/email server or password-reset emails.
+* Login sessions are stored in MySQL (`SESSION_DRIVER=database`) so restarting or stopping the Azure VM does not log users out.
+* Authenticated local users can change their password inside `/profile`.
+
+### 2.2 Laravel Sanctum SPA Cookie Auth
+* Uses **Laravel Sanctum stateful session cookies** (`HttpOnly`, `Secure`, `SameSite=Lax`).
+* `SANCTUM_STATEFUL_DOMAINS` includes `localhost:5173` for local dev with the Vite proxy.
+* React calls `GET /sanctum/csrf-cookie` before auth mutations and sends `Accept: application/json` on every API request.
+* Calls `session()->regenerate()` after login and invalidates the session on logout.
+* Named rate limiters protect `login`, `register`, and `POST /api/games`.
+
+### 2.3 GitHub OAuth (Laravel Socialite — Production Only)
+* **Single OAuth App (Azure Prod Only):** One GitHub OAuth App registered with callback `https://<azure-dns-name>/auth/github/callback`. Client ID, Secret, and explicit `GITHUB_REDIRECT_URI` live only in the Azure server's `.env`.
+* **Local Development:** Uses email + password only (`.env.example` leaves GitHub keys empty). Tests mock OAuth with `Socialite::fake('github')`.
+* **Routes (Web middleware, full-page browser redirect):**
+  * `GET /auth/github/redirect` — Redirects browser to GitHub requesting `user:email` scope.
+  * `GET /auth/github/callback` — Uses the verified primary email from GitHub.
+* **Safe Account Linking:** If the verified GitHub email matches an existing local account, attach `github_id` **and set `password = null`** so a pre-registered unverified local password cannot be used to hijack the account. Call `session()->regenerate()` after `Auth::login($user)`.
+* **Passwordless Profile Handling:** `GET /api/me` returns `has_password: boolean` so React hides the "Change Password" form for GitHub-only accounts.
+
+---
+
+## 3. RESTful API Endpoints
+
+### Auth & Profile
+| Method | Endpoint | Access | Description |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/sanctum/csrf-cookie` | Public | Issues CSRF cookie for SPA requests. |
+| `POST` | `/api/register` | Guest | Creates user (`nickname`, `email`, `password`) and starts session (`201`). |
+| `POST` | `/api/login` | Guest | Authenticates user via email + password (`200`). |
+| `POST` | `/api/logout` | Member | Invalidates session cookie (`204`). |
+| `GET` | `/api/me` | Member | Returns user profile (`id`, `nickname`, `email`, `has_password`). |
+| `PATCH` | `/api/profile/nickname` | Member | Updates player's display nickname. |
+| `PATCH` | `/api/profile/password` | Member | Changes password (requires `current_password`; rejected if `has_password === false`). |
+| `DELETE` | `/api/profile` | Member | Permanently deletes user account (requires current password for local users; confirmation modal for GitHub-only users). |
+
+### Gameplay (10 Rounds, Same-Category Pairs, Anti-Cheat)
+| Method | Endpoint | Access | Description |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/categories` | Public | Lists categories with $\ge 20$ approved artifacts, plus a synthetic `all` entry (`slug: "all"`). |
+| `POST` | `/api/games` | Guest or Member | Builds the full 10-pair deck via `DeckBuilder`, stores session in Redis, returns `session_token` (UUID) + Round 1 pair (without years). Rejects `category_id` for guests (`422`). |
+| `GET` | `/api/games/{token}` | Session Owner | Returns full state snapshot (`round`, `score`, current pair, `answered`, and reveal data if answered) so browser refresh resumes cleanly. Verifies `user_id === auth()->id()` for member games. |
+| `POST` | `/api/games/{token}/answer` | Session Owner | Wrapped in `Cache::lock`. Validates `artifact_id` is in the current pair. Idempotent: if already answered, returns `last_result`. Reveals **both** artifacts (`year`, `material`, `description`, `data_provider`, `rights_url`, `source_url`), `correct_artifact_id`, and next pair's image URLs for prefetching. |
+| `POST` | `/api/games/{token}/next` | Session Owner | Valid only when `answered = true`. Advances to next round or finalizes Round 10, persists member summary to MySQL idempotently, and returns final summary. |
+
+### Dashboard & Leaderboard
+| Method | Endpoint | Access | Description |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/dashboard` | Member | Returns 4 KPIs (`total_games`, `total_points`, `accuracy`, `rank` — `"-"` if 0 games), `recent_games` (last 5), and global Leaderboard (`total_points DESC, accuracy DESC, completed_games DESC`). |
+
+---
+
+## 4. Europeana Data Sync Strategy
+
+Gameplay **never** calls Europeana live. All artifacts are imported manually and reviewed before entering the active game pool.
+
+1. **Single-Request Rich Search:**
+   `EuropeanaClient` queries `GET https://api.europeana.eu/record/v2/search.json` with `wskey={EUROPEANA_API_KEY}`, `query={keyword}`, `qf=TYPE:IMAGE`, `media=true`, `reusability=open`, `profile=rich`, `cursor=*`, `rows={15..30}`.
+2. **Language & Date Parsing:**
+   Prefers `dcTitleLangAware` and `dcDescriptionLangAware` (`en` → `en` → fallback) and stores originals in `title_original` / `description_original` plus raw date in `date_raw`. Discards wide/ambiguous ranges and year `0`. Commit 2–3 real Europeana JSON fixtures in `api/tests/Fixtures/` to unit-test BCE/CE parsing.
+3. **Concurrent Image Validation:**
+   `ImageAvailabilityChecker` runs parallel HTTP `HEAD` requests via `Http::pool()` (3–5s timeout, following redirects). If a museum server returns `403` or `405` to `HEAD`, falls back to `GET` with `Range: bytes=0-0`.
+4. **Review Gate (`status = 'pending'`):**
+   New records are inserted with `status = 'pending'`. Existing `europeana_id` rows (including `rejected` ones) are **never** overwritten or re-imported.
+5. **Dual Trigger:**
+   Both the Filament Import modal (15–30 items per click, synchronous) and `php artisan europeana:sync` invoke `EuropeanaSyncService`.
+
+---
+
+## 5. Hidden Developer Admin Panel (Filament v5)
+
+* **Location:** Installed inside the Laravel `api` container at `/admin`.
+* **Visibility & Security:** Zero links exist in React. Protected server-side by `users.is_admin === true` via `canAccessPanel()`, with `is_admin` kept strictly out of `$fillable`. First admin is created via Artisan command/seeder.
+* **Resources:**
+  1. `UserResource`: Search, view, edit (`nickname`, `email`, `is_admin`), and delete users.
+  2. `ArtifactResource`: Image thumbnails, formatted year (`π.Χ.`/`μ.Χ.`), editable `year` and English title/description, `status` (`pending` / `approved` / `rejected`) filter and bulk actions, plus the **"Import from Europeana"** header action.
+  3. `CategoryResource`: CRUD for categories with counts of approved artifacts.
