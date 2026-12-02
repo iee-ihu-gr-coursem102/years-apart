@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Years Apart — Interactive Wireframe (Greek MVP)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            papyrus: '#F7F4EE',
+            ochre: '#C58B3B',
+            'ochre-dark': '#A6722B',
+            ink: '#1F2428',
+            slatebody: '#4A4F55',
+            aegean: '#2B5B84',
+            'aegean-dark': '#1E4363',
+            correct: '#2E7D32',
+            wrong: '#B83B2B'
+          },
+          fontFamily: {
+            serif: ['Merriweather', 'serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+    .fade-in { animation: fadeIn 250ms ease-out forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* =========================================================================
+       STRICT LOW-FIDELITY WIREFRAME MODE (No colors, no icons, no shadows)
+       ========================================================================= */
+    body.wireframe-mode {
+      background-color: #FFFFFF !important;
+      color: #111111 !important;
+      font-family: 'Inter', monospace, sans-serif !important;
+    }
+    body.wireframe-mode header,
+    body.wireframe-mode main,
+    body.wireframe-mode section,
+    body.wireframe-mode div:not(#demo-bar):not(#demo-bar *):not(.wf-bar-fill):not(.wf-bar-track),
+    body.wireframe-mode form {
+      background-color: #FFFFFF !important;
+      color: #111111 !important;
+      box-shadow: none !important;
+      border-color: #222222 !important;
+      border-radius: 4px !important;
+    }
+    body.wireframe-mode h1,
+    body.wireframe-mode h2,
+    body.wireframe-mode h3,
+    body.wireframe-mode p,
+    body.wireframe-mode span:not(#demo-bar *),
+    body.wireframe-mode label,
+    body.wireframe-mode td,
+    body.wireframe-mode th {
+      color: #111111 !important;
+      font-family: 'Inter', sans-serif !important;
+    }
+    body.wireframe-mode button:not(#demo-bar *),
+    body.wireframe-mode a:not(#demo-bar *) {
+      background-color: #F4F4F4 !important;
+      color: #111111 !important;
+      border: 2px solid #222222 !important;
+      border-radius: 4px !important;
+      box-shadow: none !important;
+    }
+    body.wireframe-mode button:not(#demo-bar *):hover {
+      background-color: #E5E5E5 !important;
+    }
+    body.wireframe-mode input {
+      background-color: #FFFFFF !important;
+      color: #111111 !important;
+      border: 2px solid #222222 !important;
+      border-radius: 4px !important;
+    }
+    body.wireframe-mode .ui-icon {
+      display: none !important;
+    }
+    body.wireframe-mode .wf-img-box {
+      background: repeating-linear-gradient(
+        -45deg,
+        #F3F3F3,
+        #F3F3F3 10px,
+        #E6E6E6 10px,
+        #E6E6E6 20px
+      ) !important;
+      border: 2px dashed #444444 !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    body.wireframe-mode .wf-img-box img {
+      display: none !important;
+    }
+    body.wireframe-mode .wf-img-box::after {
+      content: "[ IMAGE PLACEHOLDER ]";
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #333333;
+      background: #FFFFFF;
+      padding: 4px 10px;
+      border: 1px solid #333333;
+    }
+    body.wireframe-mode .wf-bar-track {
+      background-color: #EFEFEF !important;
+      border: 1px solid #222222 !important;
+      border-radius: 2px !important;
+    }
+    body.wireframe-mode .wf-bar-fill {
+      background-color: #333333 !important;
+      border-radius: 0 !important;
+    }
+    body.wireframe-mode tr {
+      background-color: #FFFFFF !important;
+      border-color: #222222 !important;
+    }
+  </style>
+</head>
+<body class="bg-papyrus text-ink font-sans min-h-screen flex flex-col selection:bg-ochre/20">
+
+  <!-- TOP NAVIGATION -->
+  <header class="bg-white/90 backdrop-blur border-b border-ochre/25 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <button onclick="navigate('home')" class="flex items-center gap-2.5 text-left group">
+        <div class="ui-icon w-9 h-9 rounded-lg bg-ochre text-white flex items-center justify-center font-serif font-black text-lg shadow-sm group-hover:bg-ochre-dark transition">
+          Y
+        </div>
+        <div>
+          <span class="font-serif font-bold text-lg tracking-tight text-ink block leading-none">Years Apart</span>
+          <span class="text-[11px] text-slatebody tracking-wide uppercase">Πολιτιστική Κληρονομιά</span>
+        </div>
+      </button>
+
+      <nav id="top-nav" class="flex items-center gap-2 sm:gap-3"></nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main id="app" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 pb-28"></main>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed top-20 right-4 z-50 hidden bg-ink text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium fade-in"></div>
+
+  <!-- DELETE ACCOUNT CONFIRMATION MODAL -->
+  <div id="delete-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-ochre/20 fade-in">
+      <h3 class="font-serif text-xl font-bold text-wrong mb-2">Διαγραφή Λογαριασμού;</h3>
+      <p class="text-slatebody text-sm mb-6">
+        Αυτή η ενέργεια είναι μόνιμη. Όλα τα στατιστικά, οι πόντοι και η θέση σου στο Leaderboard θα διαγραφούν οριστικά.
+      </p>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeDeleteModal()" class="px-4 py-2.5 rounded-xl border border-gray-300 text-ink font-medium hover:bg-gray-50 transition">
+          Ακύρωση
+        </button>
+        <button onclick="confirmDeleteAccount()" class="px-4 py-2.5 rounded-xl bg-wrong text-white font-semibold hover:bg-red-800 transition">
+          Οριστική Διαγραφή
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEMO / WIREFRAME SWITCHER BAR (Hideable for screenshots) -->
+  <div id="demo-bar" class="fixed bottom-0 inset-x-0 bg-ink/95 text-white border-t border-white/10 px-4 py-2.5 z-40">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-ochre font-bold uppercase tracking-wider mr-1">Wireframe Nav:</span>
+        <button onclick="navigate('home')" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20">Αρχική</button>
+        <button onclick="navigate('auth')" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20">Σύνδεση/Εγγραφή</button>
+        <button onclick="startGame('quick')" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20">Γρήγορο Παιχνίδι</button>
+        <button onclick="loginAsDemo('categories')" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20">Κατηγορίες (Μέλος)</button>
+        <button onclick="loginAsDemo('dashboard')" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20">Dashboard</button>
+        <button onclick="loginAsDemo('profile')" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20">Προφίλ</button>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="wf-toggle-btn" onclick="toggleWireframeMode()" class="px-2.5 py-1 rounded bg-white/15 hover:bg-white/25 font-semibold text-white border border-white/25">
+          ☐ Strict Wireframe
+        </button>
+        <span id="demo-role-badge" class="hidden sm:inline text-gray-300">Ρόλος: Επισκέπτης</span>
+        <button onclick="document.getElementById('demo-bar').classList.add('hidden')" class="px-2 py-1 rounded bg-white/10 hover:bg-wrong text-gray-200" title="Απόκρυψη μπάρας για screenshots">✕ Απόκρυψη</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // MOCK DATA (20 distinct artifacts => 10 rounds with ZERO repeats)
+    // Years stored as signed integers (-440 = 440 π.Χ., 1504 = 1504 μ.Χ.)
+    // =========================================================================
+    const CATEGORIES = [
+      { id: 'all', name: 'Όλες οι Κατηγορίες', count: 20, icon: '🏛️', desc: 'Μίξη από γλυπτά, κεραμικά, πίνακες και ενδυμασίες.' },
+      { id: 'sculptures', name: 'Γλυπτά', count: 6, icon: '🗿', desc: 'Αρχαία και αναγεννησιακά γλυπτά από ευρωπαϊκά μουσεία.' },
+      { id: 'ceramics', name: 'Κεραμικά', count: 5, icon: '🏺', desc: 'Αγγεία, αμφορείς και πορσελάνες διαφορετικών εποχών.' },
+      { id: 'paintings', name: 'Πίνακες Ζωγραφικής', count: 5, icon: '🖼️', desc: 'Εμβληματικά έργα ζωγραφικής από την Ευρώπη.' },
+      { id: 'costumes', name: 'Ενδυμασίες', count: 4, icon: '👘', desc: 'Παραδοσιακές και ιστορικές φορεσιές.' }
+    ];
+
+    function makeSvgCard(label, bgHex, accentHex, symbol) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+        <rect width="400" height="300" fill="${bgHex}"/>
+        <rect x="16" y="16" width="368" height="268" rx="12" fill="none" stroke="${accentHex}" stroke-width="2" stroke-opacity="0.35"/>
+        <circle cx="200" cy="128" r="54" fill="${accentHex}" fill-opacity="0.14"/>
+        <text x="200" y="144" font-size="48" text-anchor="middle">${symbol}</text>
+        <text x="200" y="230" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#1F2428" fill-opacity="0.7" text-anchor="middle">${label}</text>
+        <text x="200" y="252" font-family="Inter, sans-serif" font-size="11" fill="#4A4F55" fill-opacity="0.6" text-anchor="middle">Europeana Mock Image</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    const ARTIFACTS = [
+      { id: 1, category: 'sculptures', title: 'Ηνίοχος των Δελφών', year: -478, material: 'Χαλκός', desc: 'Ένα από τα σημαντικότερα σωζόμενα χάλκινα γλυπτά της αρχαιότητας, αφιέρωμα για νίκη στα Πύθια.', img: makeSvgCard('Γλυπτό • Δελφοί', '#EFE7D8', '#C58B3B', '🗿') },
+      { id: 2, category: 'sculptures', title: 'Νίκη της Σαμοθράκης', year: -190, material: 'Παριανό Μάρμαρο', desc: 'Ελληνιστικό γλυπτό που παριστάνει τη φτερωτή θεά Νίκη στην πλώρη πολεμικού πλοίου.', img: makeSvgCard('Γλυπτό • Σαμοθράκη', '#EAE4DA', '#2B5B84', '🪽') },
+      { id: 3, category: 'sculptures', title: 'Δαβίδ του Μιχαήλ Άγγελου', year: 1504, material: 'Μάρμαρο Καρράρας', desc: 'Αριστούργημα της ιταλικής Αναγέννησης ύψους 5,17 μέτρων στη Φλωρεντία.', img: makeSvgCard('Γλυπτό • Φλωρεντία', '#F2ECE1', '#C58B3B', '🏛️') },
+      { id: 4, category: 'sculptures', title: 'Ο Στοχαστής (Ροντέν)', year: 1904, material: 'Ορείχαλκος', desc: 'Διάσημο μπρούτζινο γλυπτό του Ωγκύστ Ροντέν που συμβολίζει τη φιλοσοφική σκέψη.', img: makeSvgCard('Γλυπτό • Παρίσι', '#E8E3DC', '#4A4F55', '🤔') },
+      { id: 5, category: 'sculptures', title: 'Αφροδίτη της Μήλου', year: -130, material: 'Παριανό Μάρμαρο', desc: 'Εμβληματικό άγαλμα της ελληνιστικής περιόδου που βρέθηκε στη Μήλο το 1820.', img: makeSvgCard('Γλυπτό • Μήλος', '#F0E9DC', '#C58B3B', '🏺') },
+      { id: 6, category: 'sculptures', title: 'Προτομή της Νεφερτίτης', year: -1345, material: 'Ασβεστόλιθος & Γύψος', desc: 'Επιχρωματισμένη προτομή της μεγάλης βασιλικής συζύγου του Φαραώ Ακενατόν.', img: makeSvgCard('Γλυπτό • Αίγυπτος', '#EFE4CE', '#2B5B84', '👑') },
+
+      { id: 7, category: 'ceramics', title: 'Αμφορέας του Διπύλου', year: -750, material: 'Πηλός (Γεωμετρικός ρυθμός)', desc: 'Μνημειακός ταφικός αμφορέας από την Αθήνα με χαρακτηριστική γεωμετρική διακόσμηση.', img: makeSvgCard('Κεραμικό • Αθήνα', '#F1E3D3', '#B83B2B', '🏺') },
+      { id: 8, category: 'ceramics', title: 'Κρατήρας του Ευφρονίου', year: -515, material: 'Ερυθρόμορφος Πηλός', desc: 'Καλυκωτός κρατήρας της αρχαϊκής εποχής με σκηνή από την Ιλιάδα.', img: makeSvgCard('Κεραμικό • Αττική', '#EEDFD0', '#C58B3B', '🏺') },
+      { id: 9, category: 'ceramics', title: 'Βάζο της Δυναστείας Μινγκ', year: 1420, material: 'Πορσελάνη μπλε-λευκή', desc: 'Λεπτομερής πορσελάνη με κοβάλτιο που έγινε περιζήτητη στα ευρωπαϊκά παλάτια.', img: makeSvgCard('Κεραμικό • Πορσελάνη', '#E6EEF5', '#2B5B84', '🍶') },
+      { id: 10, category: 'ceramics', title: 'Πιάτο Μαγιόλικα Ουρμπίνο', year: 1542, material: 'Εφυαλωμένος Πηλός', desc: 'Αναγεννησιακό κεραμικό πιάτο με μυθολογική αφήγηση και έντονα χρώματα.', img: makeSvgCard('Κεραμικό • Ιταλία', '#F4EBDD', '#C58B3B', '🍽️') },
+      { id: 11, category: 'ceramics', title: 'Αγγείο Δελφτ (Delftware)', year: 1685, material: 'Φαγεντιανή', desc: 'Ολλανδικό κεραμικό εμπνευσμένο από τις ασιατικές πορσελάνες του 17ου αιώνα.', img: makeSvgCard('Κεραμικό • Ολλανδία', '#E5EDF4', '#2B5B84', '🏺') },
+
+      { id: 12, category: 'paintings', title: 'Η Γέννηση της Αφροδίτης', year: 1486, material: 'Τέμπερα σε καμβά', desc: 'Έργο του Σάντρο Μποτιτσέλι που αποτυπώνει την άφιξη της θεάς στην ακτή.', img: makeSvgCard('Πίνακας • Φλωρεντία', '#F3EBD8', '#C58B3B', '🖼️') },
+      { id: 13, category: 'paintings', title: 'Η Νυχτερινή Περίπολος', year: 1642, material: 'Λάδι σε καμβά', desc: 'Εμβληματικός πίνακας του Ρέμπραντ γνωστός για τη δραματική χρήση φωτός και σκιάς.', img: makeSvgCard('Πίνακας • Άμστερνταμ', '#E6E2DC', '#1F2428', '🎨') },
+      { id: 14, category: 'paintings', title: 'Το Κορίτσι με το Μαργαριταρένιο Σκουλαρίκι', year: 1665, material: 'Λάδι σε καμβά', desc: 'Πορτρέτο του Γιοχάνες Βερμέερ από τη Χρυσή Εποχή της ολλανδικής ζωγραφικής.', img: makeSvgCard('Πίνακας • Χάγη', '#E7EEF3', '#2B5B84', '🖼️') },
+      { id: 15, category: 'paintings', title: 'Έναστρη Νύχτα (Βαν Γκογκ)', year: 1889, material: 'Λάδι σε καμβά', desc: 'Μετα-ιμπρεσιονιστικό αριστούργημα ζωγραφισμένο στο Σεν Ρεμί της Προβηγκίας.', img: makeSvgCard('Πίνακας • Γαλλία', '#E2E9F2', '#2B5B84', '🌌') },
+      { id: 16, category: 'paintings', title: 'Γκουέρνικα (Πικάσο)', year: 1937, material: 'Λάδι σε καμβά', desc: 'Μνημειακό αντιπολεμικό έργο του Πάμπλο Πικάσο σε ασπρόμαυρους τόνους.', img: makeSvgCard('Πίνακας • Μαδρίτη', '#EAEAEA', '#4A4F55', '🎨') },
+
+      { id: 17, category: 'costumes', title: 'Ρωμαϊκή Τήβεννος (Τόγκα)', year: 50, material: 'Μάλλινο ύφασμα', desc: 'Επίσημο ένδυμα των Ρωμαίων πολιτών σε δημόσιες και τελετουργικές εκδηλώσεις.', img: makeSvgCard('Ενδυμασία • Ρώμη', '#F3ECE2', '#C58B3B', '👘') },
+      { id: 18, category: 'costumes', title: 'Βυζαντινός Αυτοκρατορικός Μανδύας', year: 1050, material: 'Μετάξι & Χρυσοκλωστή', desc: 'Πορφυρό μεταξωτό ένδυμα της βυζαντινής αυλής με περίτεχνα κεντήματα.', img: makeSvgCard('Ενδυμασία • Βυζάντιο', '#F1E6EB', '#B83B2B', '👑') },
+      { id: 19, category: 'costumes', title: 'Ελισαβετιανό Φόρεμα Αυλής', year: 1588, material: 'Βελούδο & Δαντέλα', desc: 'Πολυτελές ένδυμα με χαρακτηριστικό ψηλό δαντελένιο κολάρο της Αγγλίας του 16ου αι.', img: makeSvgCard('Ενδυμασία • Λονδίνο', '#EFE7DF', '#C58B3B', '👗') },
+      { id: 20, category: 'costumes', title: 'Παραδοσιακή Φορεσιά Αμαλίας', year: 1845, material: 'Τσόχα & Χρυσοκέντημα', desc: 'Ελληνική αστική φορεσιά του 19ου αιώνα που καθιερώθηκε στην αυλή της Αθήνας.', img: makeSvgCard('Ενδυμασία • Αθήνα', '#E6EEF5', '#2B5B84', '👘') }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    const state = {
+      screen: 'home',
+      wireframeMode: false,
+      user: null, // null = Guest, object = Logged-in Member
+      authTab: 'login',
+      game: {
+        mode: 'quick',
+        categoryId: 'all',
+        round: 1,
+        maxRounds: 10,
+        score: 0,
+        correctCount: 0,
+        seenIds: new Set(),
+        currentPair: null,
+        selectedId: null,
+        loading: false
+      },
+      leaderboard: [
+        { rank: 1, nickname: 'Αθηνά_Κ', points: 4200, accuracy: 88 },
+        { rank: 2, nickname: 'Ιστορικός99', points: 3600, accuracy: 81 },
+        { rank: 3, nickname: 'Μίλτος_Γ', points: 2900, accuracy: 76, isCurrentUser: true },
+        { rank: 4, nickname: 'Ελένη_Μ', points: 2400, accuracy: 72 },
+        { rank: 5, nickname: 'Νίκος_Π', points: 1800, accuracy: 65 }
+      ]
+    };
+
+    const DEMO_USER = {
+      nickname: 'Μίλτος_Γ',
+      email: 'miltos@example.gr',
+      authProvider: 'local', // 'local' | 'github'
+      stats: { totalGames: 14, totalPoints: 2900, accuracy: 76, rank: 3 },
+      recentGames: [
+        { label: 'Παρτίδα #14 (Γλυπτά)', score: 800, max: 1000 },
+        { label: 'Παρτίδα #13 (Όλες)', score: 700, max: 1000 },
+        { label: 'Παρτίδα #12 (Πίνακες)', score: 900, max: 1000 },
+        { label: 'Παρτίδα #11 (Κεραμικά)', score: 600, max: 1000 },
+        { label: 'Παρτίδα #10 (Ενδυμασίες)', score: 800, max: 1000 }
+      ]
+    };
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function formatYear(year) {
+      return year < 0 ? `${Math.abs(year)} π.Χ.` : `${year} μ.Χ.`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function toggleWireframeMode() {
+      state.wireframeMode = !state.wireframeMode;
+      document.body.classList.toggle('wireframe-mode', state.wireframeMode);
+      const btn = document.getElementById('wf-toggle-btn');
+      btn.textContent = state.wireframeMode ? '☑ Strict Wireframe' : '☐ Strict Wireframe';
+    }
+
+    function navigate(screen) {
+      state.screen = screen;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function loginAsDemo(targetScreen = 'categories') {
+      if (!state.user) state.user = JSON.parse(JSON.stringify(DEMO_USER));
+      navigate(targetScreen);
+    }
+
+    function loginWithGitHub() {
+      state.user = JSON.parse(JSON.stringify(DEMO_USER));
+      state.user.authProvider = 'github';
+      state.user.nickname = 'miltos_dev';
+      state.user.email = 'miltos_dev@users.noreply.github.com';
+      const row = state.leaderboard.find(r => r.isCurrentUser);
+      if (row) row.nickname = state.user.nickname;
+      showToast('Συνδεθήκατε μέσω GitHub (Socialite OAuth)!');
+      navigate('categories');
+    }
+
+    function logout() {
+      state.user = null;
+      showToast('Αποσυνδεθήκατε επιτυχώς.');
+      navigate('home');
+    }
+
+    // =========================================================================
+    // GAME ENGINE (10 rounds, zero repeat images, server-style validation)
+    // =========================================================================
+    function startGame(mode, categoryId = 'all') {
+      state.game = {
+        mode,
+        categoryId,
+        round: 1,
+        maxRounds: 10,
+        score: 0,
+        correctCount: 0,
+        seenIds: new Set(),
+        currentPair: null,
+        selectedId: null,
+        loading: true
+      };
+      state.screen = 'game';
+      render();
+      loadNextPair();
+    }
+
+    function loadNextPair() {
+      state.game.loading = true;
+      state.game.selectedId = null;
+      render();
+
+      setTimeout(() => {
+        let pool = ARTIFACTS.filter(a =>
+          (state.game.categoryId === 'all' || a.category === state.game.categoryId) &&
+          !state.game.seenIds.has(a.id)
+        );
+        if (pool.length < 2) {
+          pool = ARTIFACTS.filter(a => !state.game.seenIds.has(a.id));
+        }
+
+        const shuffled = [...pool].sort(() => Math.random() - 0.5);
+        const first = shuffled[0];
+        const second = shuffled.find(a => a.year !== first.year) || shuffled[1];
+
+        state.game.seenIds.add(first.id);
+        state.game.seenIds.add(second.id);
+        state.game.currentPair = [first, second];
+        state.game.loading = false;
+        render();
+      }, 220);
+    }
+
+    function selectArtifact(chosenId) {
+      if (state.game.selectedId !== null || state.game.loading) return;
+      state.game.selectedId = chosenId;
+
+      const [a, b] = state.game.currentPair;
+      const older = a.year < b.year ? a : b;
+      if (chosenId === older.id) {
+        state.game.score += 100;
+        state.game.correctCount += 1;
+      }
+      render();
+    }
+
+    function nextRound() {
+      if (state.game.round >= state.game.maxRounds) {
+        if (state.user) {
+          const catName = CATEGORIES.find(c => c.id === state.game.categoryId)?.name || 'Όλες';
+          state.user.stats.totalGames += 1;
+          state.user.stats.totalPoints += state.game.score;
+          state.user.recentGames.unshift({
+            label: `Παρτίδα #${state.user.stats.totalGames} (${catName})`,
+            score: state.game.score,
+            max: 1000
+          });
+          state.user.recentGames = state.user.recentGames.slice(0, 5);
+        }
+        navigate('summary');
+      } else {
+        state.game.round += 1;
+        loadNextPair();
+      }
+    }
+
+    function shareResults() {
+      const text = `Έπαιξα Years Apart και συγκέντρωσα ${state.game.score}/1000 πόντους (${state.game.correctCount}/10 σωστές)!`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => showToast('Το σκορ αντιγράφηκε στο πρόχειρο!'));
+      } else {
+        showToast(text);
+      }
+    }
+
+    // =========================================================================
+    // AUTH & PROFILE HANDLERS
+    // =========================================================================
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const form = new FormData(e.target);
+      const email = form.get('email') || 'player@example.gr';
+      const nickname = form.get('nickname') || email.split('@')[0];
+
+      state.user = JSON.parse(JSON.stringify(DEMO_USER));
+      state.user.authProvider = 'local';
+      state.user.email = email;
+      if (state.authTab === 'register') {
+        state.user.nickname = nickname;
+        showToast(`Καλώς ήρθες, ${nickname}! Ο λογαριασμός δημιουργήθηκε.`);
+      } else {
+        showToast(`Καλώς ήρθες πίσω, ${state.user.nickname}!`);
+      }
+      navigate('categories');
+    }
+
+    function updateNickname(e) {
+      e.preventDefault();
+      const nick = new FormData(e.target).get('nickname').trim();
+      if (!nick) return;
+      state.user.nickname = nick;
+      const row = state.leaderboard.find(r => r.isCurrentUser);
+      if (row) row.nickname = nick;
+      showToast('Το nickname ενημερώθηκε επιτυχώς.');
+      render();
+    }
+
+    function updatePassword(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Ο κωδικός πρόσβασης άλλαξε επιτυχώς.');
+    }
+
+    function openDeleteModal() { document.getElementById('delete-modal').classList.remove('hidden'); }
+    function closeDeleteModal() { document.getElementById('delete-modal').classList.add('hidden'); }
+    function confirmDeleteAccount() {
+      closeDeleteModal();
+      state.user = null;
+      showToast('Ο λογαριασμός διαγράφηκε οριστικά.');
+      navigate('home');
+    }
+
+    // =========================================================================
+    // RENDERERS
+    // =========================================================================
+    function renderNav() {
+      const nav = document.getElementById('top-nav');
+      const roleBadge = document.getElementById('demo-role-badge');
+      roleBadge.textContent = state.user ? `Ρόλος: Μέλος (${state.user.nickname})` : 'Ρόλος: Επισκέπτης';
+
+      if (!state.user) {
+        nav.innerHTML = `
+          <button onclick="startGame('quick')" class="hidden sm:inline-flex px-3.5 py-2 rounded-xl text-sm font-medium text-ink hover:bg-ochre/10 transition">
+            Γρήγορο Παιχνίδι
+          </button>
+          <button onclick="state.authTab='login'; navigate('auth')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-aegean text-white hover:bg-aegean-dark transition">
+            Σύνδεση / Εγγραφή
+          </button>
+        `;
+      } else {
+        nav.innerHTML = `
+          <button onclick="navigate('categories')" class="px-3 py-2 rounded-xl text-sm font-medium ${state.screen === 'categories' ? 'bg-ochre/15 text-ochre-dark font-semibold' : 'text-ink hover:bg-ochre/10'} transition">
+            Παιχνίδι
+          </button>
+          <button onclick="navigate('dashboard')" class="px-3 py-2 rounded-xl text-sm font-medium ${state.screen === 'dashboard' ? 'bg-ochre/15 text-ochre-dark font-semibold' : 'text-ink hover:bg-ochre/10'} transition">
+            Dashboard
+          </button>
+          <button onclick="navigate('profile')" class="px-3 py-2 rounded-xl text-sm font-medium ${state.screen === 'profile' ? 'bg-ochre/15 text-ochre-dark font-semibold' : 'text-ink hover:bg-ochre/10'} transition">
+            Προφίλ
+          </button>
+          <button onclick="logout()" class="px-3 py-2 rounded-xl text-sm font-medium text-wrong hover:bg-wrong/10 transition">
+            Έξοδος
+          </button>
+        `;
+      }
+    }
+
+    function renderHome() {
+      return `
+        <section class="py-10 sm:py-16 text-center max-w-2xl mx-auto fade-in">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ochre/15 text-ochre-dark text-xs font-bold uppercase tracking-wider mb-6 border border-ochre/20">
+            <span class="ui-icon">🏛️</span> Europeana Cultural Heritage Game
+          </div>
+          <h1 class="font-serif text-4xl sm:text-5xl font-black text-ink leading-tight mb-5">
+            Ποιο δημιουργήθηκε <span class="text-ochre">πρώτο</span>;
+          </h1>
+          <p class="text-slatebody text-base sm:text-lg leading-relaxed mb-10">
+            Σύγκρινε δύο αντικείμενα ευρωπαϊκής πολιτιστικής κληρονομιάς, μάντεψε το παλαιότερο και ανακάλυψε την ιστορία τους μέσα από 10 γρήγορους γύρους.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button onclick="startGame('quick')" class="w-full sm:w-auto min-h-[56px] px-8 py-4 rounded-xl bg-ochre text-white font-bold text-lg shadow-md hover:bg-ochre-dark transition">
+              <span class="ui-icon">▶ </span>Γρήγορο Παιχνίδι
+            </button>
+            <button onclick="state.authTab='register'; navigate('auth')" class="w-full sm:w-auto min-h-[56px] px-8 py-4 rounded-xl bg-aegean text-white font-bold text-lg shadow-sm hover:bg-aegean-dark transition">
+              Εγγραφή Μέλους
+            </button>
+          </div>
+          <p class="text-xs text-slatebody mt-5">
+            Δεν απαιτείται λογαριασμός για το Γρήγορο Παιχνίδι. Κάνε εγγραφή για κατηγορίες, Dashboard και Leaderboard.
+          </p>
+        </section>
+
+        <section class="grid sm:grid-cols-3 gap-5 mt-8 fade-in">
+          <div class="bg-white rounded-2xl p-6 border border-ochre/20 shadow-xs">
+            <div class="ui-icon text-2xl mb-2">👆</div>
+            <h3 class="font-serif font-bold text-ink mb-1">Ένα Κλικ, Μία Ιστορία</h3>
+            <p class="text-sm text-slatebody">Απλό interface με μεγάλα κουμπιά, σχεδιασμένο για όλες τις ηλικιακές ομάδες.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-ochre/20 shadow-xs">
+            <div class="ui-icon text-2xl mb-2">🏺</div>
+            <h3 class="font-serif font-bold text-ink mb-1">Πραγματικά Εκθέματα</h3>
+            <p class="text-sm text-slatebody">Επιλεγμένα αντικείμενα από ευρωπαϊκά μουσεία μέσω του Europeana API.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-ochre/20 shadow-xs">
+            <div class="ui-icon text-2xl mb-2">🏆</div>
+            <h3 class="font-serif font-bold text-ink mb-1">Πρόοδος & Κατάταξη</h3>
+            <p class="text-sm text-slatebody">Παρακολούθησε τα στατιστικά σου στο προσωπικό σου Dashboard και ανέβα στο Leaderboard.</p>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAuth() {
+      const isReg = state.authTab === 'register';
+      return `
+        <section class="max-w-md mx-auto bg-white rounded-2xl p-6 sm:p-8 border border-ochre/25 shadow-sm fade-in">
+          <div class="grid grid-cols-2 gap-2 p-1 bg-papyrus rounded-xl mb-6 border border-ochre/15">
+            <button onclick="state.authTab='login'; render()" class="py-2.5 rounded-lg text-sm font-bold transition ${!isReg ? 'bg-white text-ink shadow-xs' : 'text-slatebody'}">
+              Σύνδεση
+            </button>
+            <button onclick="state.authTab='register'; render()" class="py-2.5 rounded-lg text-sm font-bold transition ${isReg ? 'bg-white text-ink shadow-xs' : 'text-slatebody'}">
+              Εγγραφή
+            </button>
+          </div>
+
+          <h2 class="font-serif text-2xl font-bold text-ink mb-1">${isReg ? 'Δημιουργία Λογαριασμού' : 'Καλώς ήρθες πίσω'}</h2>
+          <p class="text-sm text-slatebody mb-6">${isReg ? 'Αποθήκευσε τους πόντους σου και ξεκλείδωσε όλες τις κατηγορίες.' : 'Συνδέσου με το email και τον κωδικό σου ή μέσω GitHub.'}</p>
+
+          <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
+            ${isReg ? `
+              <div>
+                <label class="block text-sm font-semibold text-ink mb-1.5">Nickname</label>
+                <input name="nickname" type="text" required placeholder="π.χ. Αλέξανδρος_Β" class="w-full min-h-[48px] px-4 rounded-xl border border-gray-300 focus:border-aegean focus:outline-none" />
+              </div>
+            ` : ''}
+            <div>
+              <label class="block text-sm font-semibold text-ink mb-1.5">Email</label>
+              <input name="email" type="email" required placeholder="name@example.gr" class="w-full min-h-[48px] px-4 rounded-xl border border-gray-300 focus:border-aegean focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-ink mb-1.5">Κωδικός Πρόσβασης</label>
+              <input name="password" type="password" required minlength="6" placeholder="••••••••" class="w-full min-h-[48px] px-4 rounded-xl border border-gray-300 focus:border-aegean focus:outline-none" />
+            </div>
+
+            <button type="submit" class="w-full min-h-[52px] rounded-xl bg-ochre text-white font-bold text-base hover:bg-ochre-dark transition mt-2">
+              ${isReg ? 'Ολοκλήρωση Εγγραφής' : 'Σύνδεση'}
+            </button>
+          </form>
+
+          <div class="flex items-center gap-3 my-6">
+            <div class="flex-1 h-px bg-gray-200"></div>
+            <span class="text-xs font-semibold text-slatebody uppercase">ή</span>
+            <div class="flex-1 h-px bg-gray-200"></div>
+          </div>
+
+          <button type="button" onclick="loginWithGitHub()" class="w-full min-h-[52px] px-4 rounded-xl bg-ink text-white font-bold text-sm hover:bg-black transition flex items-center justify-center gap-2.5">
+            <svg class="ui-icon w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            ${isReg ? 'Εγγραφή με GitHub' : 'Συνέχεια με GitHub'}
+          </button>
+        </section>
+      `;
+    }
+
+    function renderCategories() {
+      return `
+        <section class="fade-in">
+          <div class="mb-8">
+            <h1 class="font-serif text-3xl font-bold text-ink mb-2">Επιλογή Κατηγορίας</h1>
+            <p class="text-slatebody">Διάλεξε τη συλλογή από την οποία θέλεις να προέρχονται τα 10 ζεύγη της παρτίδας σου.</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${CATEGORIES.map(cat => `
+              <button onclick="startGame('member', '${cat.id}')" class="text-left bg-white rounded-2xl p-6 border-2 border-ochre/20 hover:border-ochre hover:shadow-md transition flex flex-col justify-between min-h-[170px] group">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="ui-icon text-3xl">${cat.icon}</span>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-papyrus text-slatebody border border-ochre/20">${cat.count} εκθέματα</span>
+                  </div>
+                  <h3 class="font-serif text-xl font-bold text-ink group-hover:text-ochre-dark transition mb-1">${cat.name}</h3>
+                  <p class="text-sm text-slatebody">${cat.desc}</p>
+                </div>
+                <div class="mt-4 text-sm font-bold text-aegean group-hover:translate-x-1 transition-transform">
+                  Έναρξη Παρτίδας →
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderGame() {
+      const g = state.game;
+      const catName = CATEGORIES.find(c => c.id === g.categoryId)?.name || 'Όλες';
+      const revealed = g.selectedId !== null;
+
+      let olderId = null;
+      let isCorrect = false;
+      if (revealed && g.currentPair) {
+        const [a, b] = g.currentPair;
+        olderId = a.year < b.year ? a.id : b.id;
+        isCorrect = g.selectedId === olderId;
+      }
+
+      return `
+        <section class="fade-in">
+          <!-- GAME HUD -->
+          <div class="bg-white rounded-2xl px-5 py-3.5 border border-ochre/25 flex flex-wrap items-center justify-between gap-3 mb-6 shadow-xs">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-lg bg-ochre/15 text-ochre-dark font-bold text-sm border border-ochre/20">
+                Γύρος ${g.round} / ${g.maxRounds}
+              </span>
+              <span class="px-3 py-1 rounded-lg bg-aegean/10 text-aegean font-semibold text-xs border border-aegean/20">
+                ${g.mode === 'quick' ? 'Γρήγορο Παιχνίδι' : catName}
+              </span>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="text-sm font-bold text-ink">
+                Σκορ: <span class="text-ochre-dark text-lg">${g.score}</span>
+              </div>
+              <button onclick="navigate(state.user ? 'categories' : 'home')" class="text-xs font-semibold text-slatebody hover:text-wrong underline px-2 py-1">
+                Έξοδος
+              </button>
+            </div>
+          </div>
+
+          <!-- QUESTION -->
+          <div class="text-center mb-6">
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">
+              Ποιο από τα δύο δημιουργήθηκε πρώτο;
+            </h2>
+            ${revealed ? `
+              <div class="mt-3 inline-flex items-center gap-2 px-4 py-1.5 rounded-full font-bold text-sm fade-in border ${isCorrect ? 'bg-correct/15 text-correct border-correct/30' : 'bg-wrong/15 text-wrong border-wrong/30'}">
+                ${isCorrect ? '✓ Σωστή επιλογή! +100 πόντοι' : '✕ Λάθος επιλογή — δες τις χρονολογίες παρακάτω'}
+              </div>
+            ` : `
+              <p class="text-sm text-slatebody mt-1">Κάνε κλικ στην εικόνα του παλαιότερου αντικειμένου.</p>
+            `}
+          </div>
+
+          <!-- TWO ARTIFACT CARDS (or Skeleton Loader) -->
+          ${g.loading || !g.currentPair ? `
+            <div class="grid md:grid-cols-2 gap-6">
+              ${[0, 1].map(() => `
+                <div class="bg-white rounded-2xl p-4 border border-ochre/20 animate-pulse">
+                  <div class="aspect-[4/3] bg-gray-200 rounded-xl mb-4"></div>
+                  <div class="h-6 bg-gray-200 rounded w-3/4 mx-auto"></div>
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="grid md:grid-cols-2 gap-6">
+              ${g.currentPair.map(item => {
+                const isOlder = item.id === olderId;
+                const isChosen = item.id === g.selectedId;
+                let borderClass = 'border-ochre/25 hover:border-ochre hover:shadow-md cursor-pointer';
+                if (revealed) {
+                  if (isOlder) borderClass = 'border-correct ring-2 ring-correct/25 bg-correct/[0.02]';
+                  else if (isChosen) borderClass = 'border-wrong ring-2 ring-wrong/25 bg-wrong/[0.02]';
+                  else borderClass = 'border-gray-200 opacity-85';
+                }
+
+                return `
+                  <button
+                    type="button"
+                    ${revealed ? 'disabled' : `onclick="selectArtifact(${item.id})"`}
+                    class="text-left bg-white rounded-2xl p-4 sm:p-5 border-2 transition-all duration-300 flex flex-col ${borderClass}"
+                  >
+                    <div class="wf-img-box relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-papyrus mb-4">
+                      <img
+                        src="${item.img}"
+                        alt="${item.title}"
+                        onerror="this.src='${makeSvgCard('Εικόνα μη διαθέσιμη', '#EFECE6', '#4A4F55', '🏛️')}'"
+                        class="w-full h-full object-cover"
+                      />
+                      ${revealed ? `
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold text-white shadow border border-black/20 ${isOlder ? 'bg-correct' : (isChosen ? 'bg-wrong' : 'bg-ink/70')}">
+                          ${isOlder ? '✓ Παλαιότερο' : (isChosen ? '✕ Νεότερο' : 'Νεότερο')}
+                        </span>
+                      ` : ''}
+                    </div>
+
+                    <h3 class="font-serif text-xl font-bold text-ink text-center mb-1">${item.title}</h3>
+
+                    ${revealed ? `
+                      <div class="mt-3 pt-3 border-t border-gray-200 fade-in">
+                        <div class="flex items-center justify-between mb-2">
+                          <span class="text-2xl font-serif font-black ${isOlder ? 'text-correct' : 'text-aegean'}">
+                            ${formatYear(item.year)}
+                          </span>
+                          <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-papyrus text-slatebody border border-gray-200">
+                            ${item.material}
+                          </span>
+                        </div>
+                        <p class="text-sm text-slatebody leading-relaxed">${item.desc}</p>
+                      </div>
+                    ` : `
+                      <div class="mt-auto pt-3 text-center">
+                        <span class="inline-block px-4 py-2 rounded-xl bg-papyrus text-ink font-semibold text-sm border border-ochre/20">
+                          Επιλογή Αντικειμένου
+                        </span>
+                      </div>
+                    `}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `}
+
+          <!-- NEXT ROUND CTA -->
+          ${revealed ? `
+            <div class="mt-8 text-center fade-in">
+              <button onclick="nextRound()" class="min-h-[54px] px-10 py-3.5 rounded-xl bg-aegean text-white font-bold text-lg shadow-md hover:bg-aegean-dark transition">
+                ${g.round >= g.maxRounds ? 'Δες τα Αποτελέσματα →' : 'Επόμενος Γύρος →'}
+              </button>
+            </div>
+          ` : ''}
+        </section>
+      `;
+    }
+
+    function renderSummary() {
+      const g = state.game;
+      const isGuest = !state.user;
+      const accuracy = Math.round((g.correctCount / g.maxRounds) * 100);
+
+      return `
+        <section class="max-w-xl mx-auto bg-white rounded-2xl p-6 sm:p-10 border border-ochre/25 shadow-sm text-center fade-in">
+          <div class="ui-icon text-5xl mb-3">${accuracy >= 70 ? '🏆' : '🏛️'}</div>
+          <h1 class="font-serif text-3xl font-black text-ink mb-2">Τέλος Παρτίδας!</h1>
+          <p class="text-slatebody mb-6">
+            ${isGuest ? 'Ολοκλήρωσες το Γρήγορο Παιχνίδι.' : 'Η παρτίδα σου αποθηκεύτηκε στο προφίλ σου.'}
+          </p>
+
+          <div class="grid grid-cols-3 gap-3 bg-papyrus rounded-2xl p-5 mb-8 border border-ochre/20">
+            <div>
+              <div class="text-xs text-slatebody uppercase font-semibold">Σκορ</div>
+              <div class="font-serif text-2xl sm:text-3xl font-black text-ochre-dark">${g.score}</div>
+            </div>
+            <div>
+              <div class="text-xs text-slatebody uppercase font-semibold">Σωστές</div>
+              <div class="font-serif text-2xl sm:text-3xl font-black text-ink">${g.correctCount}/10</div>
+            </div>
+            <div>
+              <div class="text-xs text-slatebody uppercase font-semibold">Επιτυχία</div>
+              <div class="font-serif text-2xl sm:text-3xl font-black text-aegean">${accuracy}%</div>
+            </div>
+          </div>
+
+          ${isGuest ? `
+            <div class="bg-ochre/10 border border-ochre/30 rounded-2xl p-5 mb-6 text-left">
+              <h3 class="font-serif font-bold text-ink mb-1">Το σκορ σου δεν αποθηκεύτηκε</h3>
+              <p class="text-sm text-slatebody mb-4">Κάνε δωρεάν εγγραφή για να κρατάς τα στατιστικά σου, να διαλέγεις κατηγορίες και να μπεις στο Leaderboard.</p>
+              <button onclick="state.authTab='register'; navigate('auth')" class="w-full min-h-[48px] rounded-xl bg-ochre text-white font-bold hover:bg-ochre-dark transition">
+                Δημιουργία Λογαριασμού (Εγγραφή)
+              </button>
+            </div>
+            <button onclick="startGame('quick')" class="w-full min-h-[48px] rounded-xl border-2 border-aegean text-aegean font-bold hover:bg-aegean/5 transition">
+              Παίξε Ξανά
+            </button>
+          ` : `
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button onclick="navigate('categories')" class="flex-1 min-h-[50px] rounded-xl bg-ochre text-white font-bold hover:bg-ochre-dark transition">
+                Νέα Παρτίδα
+              </button>
+              <button onclick="shareResults()" class="flex-1 min-h-[50px] rounded-xl bg-aegean text-white font-bold hover:bg-aegean-dark transition">
+                Κοινοποίηση
+              </button>
+              <button onclick="navigate('dashboard')" class="flex-1 min-h-[50px] rounded-xl border-2 border-gray-300 text-ink font-bold hover:bg-gray-50 transition">
+                Dashboard
+              </button>
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function renderDashboard() {
+      const u = state.user;
+      return `
+        <section class="space-y-8 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h1 class="font-serif text-3xl font-bold text-ink">Dashboard — ${u.nickname}</h1>
+              <p class="text-slatebody text-sm">Συγκεντρωτικά στατιστικά, πρόσφατες παρτίδες και παγκόσμια κατάταξη.</p>
+            </div>
+            <button onclick="navigate('categories')" class="min-h-[48px] px-6 rounded-xl bg-ochre text-white font-bold hover:bg-ochre-dark transition">
+              <span class="ui-icon">▶ </span>Νέα Παρτίδα
+            </button>
+          </div>
+
+          <!-- 4 KPI CARDS -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-ochre/20 shadow-xs">
+              <div class="text-xs font-semibold text-slatebody uppercase">Συνολικά Παιχνίδια</div>
+              <div class="font-serif text-3xl font-black text-ink mt-1">${u.stats.totalGames}</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-ochre/20 shadow-xs">
+              <div class="text-xs font-semibold text-slatebody uppercase">Συνολικοί Πόντοι</div>
+              <div class="font-serif text-3xl font-black text-ochre-dark mt-1">${u.stats.totalPoints}</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-ochre/20 shadow-xs">
+              <div class="text-xs font-semibold text-slatebody uppercase">Ποσοστό Επιτυχίας</div>
+              <div class="font-serif text-3xl font-black text-correct mt-1">${u.stats.accuracy}%</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-ochre/20 shadow-xs">
+              <div class="text-xs font-semibold text-slatebody uppercase">Θέση Leaderboard</div>
+              <div class="font-serif text-3xl font-black text-aegean mt-1">#${u.stats.rank}</div>
+            </div>
+          </div>
+
+          <!-- PURE TAILWIND BAR CHARTS (Zero chart libraries) -->
+          <div class="grid lg:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl p-6 border border-ochre/20 shadow-xs">
+              <h2 class="font-serif text-lg font-bold text-ink mb-4">Τελευταία 5 Παιχνίδια</h2>
+              <div class="space-y-3.5">
+                ${u.recentGames.map(item => {
+                  const pct = Math.round((item.score / item.max) * 100);
+                  return `
+                    <div>
+                      <div class="flex justify-between text-xs font-semibold mb-1">
+                        <span class="text-ink">${item.label}</span>
+                        <span class="text-ochre-dark">${item.score} / ${item.max}</span>
+                      </div>
+                      <div class="wf-bar-track w-full h-3 bg-papyrus rounded-full overflow-hidden">
+                        <div class="wf-bar-fill h-full bg-ochre rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-gray-100">
+                <div class="flex justify-between text-xs font-bold mb-1.5">
+                  <span class="text-ink uppercase">Συνολική Ακρίβεια</span>
+                  <span class="text-correct">${u.stats.accuracy}%</span>
+                </div>
+                <div class="wf-bar-track w-full h-3.5 bg-papyrus rounded-full overflow-hidden">
+                  <div class="wf-bar-fill h-full bg-correct rounded-full" style="width: ${u.stats.accuracy}%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- LEADERBOARD TABLE -->
+            <div class="bg-white rounded-2xl p-6 border border-ochre/20 shadow-xs">
+              <h2 class="font-serif text-lg font-bold text-ink mb-4">Κατάταξη (Leaderboard)</h2>
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                  <thead class="text-xs uppercase text-slatebody border-b border-gray-200">
+                    <tr>
+                      <th class="py-2.5 pr-3">#</th>
+                      <th class="py-2.5 pr-3">Παίκτης</th>
+                      <th class="py-2.5 pr-3 text-right">Πόντοι</th>
+                      <th class="py-2.5 text-right">Επιτυχία</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gray-100">
+                    ${state.leaderboard.map(row => `
+                      <tr class="${row.isCurrentUser ? 'bg-ochre/15 font-bold text-ink' : 'text-slatebody'}">
+                        <td class="py-3 pr-3">${row.rank}</td>
+                        <td class="py-3 pr-3">${row.nickname} ${row.isCurrentUser ? '(Εσύ)' : ''}</td>
+                        <td class="py-3 pr-3 text-right">${row.isCurrentUser ? u.stats.totalPoints : row.points}</td>
+                        <td class="py-3 text-right">${row.accuracy}%</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderProfile() {
+      const u = state.user;
+      const isGithub = u.authProvider === 'github';
+      return `
+        <section class="max-w-xl mx-auto space-y-6 fade-in">
+          <div>
+            <h1 class="font-serif text-3xl font-bold text-ink">Προφίλ Χρήστη</h1>
+            <p class="text-slatebody text-sm">${u.email} ${isGithub ? '• Σύνδεση μέσω GitHub' : ''}</p>
+          </div>
+
+          <!-- 1. Change Nickname -->
+          <form onsubmit="updateNickname(event)" class="bg-white rounded-2xl p-6 border border-ochre/20 space-y-4">
+            <h2 class="font-serif text-lg font-bold text-ink">Αλλαγή Nickname</h2>
+            <div>
+              <label class="block text-sm font-semibold text-ink mb-1.5">Νέο Nickname</label>
+              <input name="nickname" type="text" required value="${u.nickname}" class="w-full min-h-[48px] px-4 rounded-xl border border-gray-300 focus:border-aegean focus:outline-none" />
+            </div>
+            <button type="submit" class="min-h-[46px] px-6 rounded-xl bg-aegean text-white font-bold text-sm hover:bg-aegean-dark transition">
+              Αποθήκευση Nickname
+            </button>
+          </form>
+
+          <!-- 2. Change Password (hidden for passwordless GitHub OAuth accounts) -->
+          ${isGithub ? `
+            <div class="bg-white rounded-2xl p-6 border border-ochre/20">
+              <h2 class="font-serif text-lg font-bold text-ink mb-1">Κωδικός Πρόσβασης</h2>
+              <p class="text-sm text-slatebody">
+                Ο λογαριασμός σου συνδέεται μέσω <strong>GitHub</strong> και δεν χρησιμοποιεί τοπικό κωδικό πρόσβασης.
+              </p>
+            </div>
+          ` : `
+            <form onsubmit="updatePassword(event)" class="bg-white rounded-2xl p-6 border border-ochre/20 space-y-4">
+              <h2 class="font-serif text-lg font-bold text-ink">Αλλαγή Κωδικού Πρόσβασης</h2>
+              <div>
+                <label class="block text-sm font-semibold text-ink mb-1.5">Τρέχων Κωδικός</label>
+                <input type="password" required class="w-full min-h-[48px] px-4 rounded-xl border border-gray-300 focus:border-aegean focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-ink mb-1.5">Νέος Κωδικός</label>
+                <input type="password" required minlength="6" class="w-full min-h-[48px] px-4 rounded-xl border border-gray-300 focus:border-aegean focus:outline-none" />
+              </div>
+              <button type="submit" class="min-h-[46px] px-6 rounded-xl bg-ochre text-white font-bold text-sm hover:bg-ochre-dark transition">
+                Ενημέρωση Κωδικού
+              </button>
+            </form>
+          `}
+
+          <!-- 3. Danger Zone -->
+          <div class="bg-white rounded-2xl p-6 border-2 border-wrong/30">
+            <h2 class="font-serif text-lg font-bold text-wrong mb-1">Ζώνη Κινδύνου</h2>
+            <p class="text-sm text-slatebody mb-4">Η διαγραφή λογαριασμού αφαιρεί μόνιμα όλα τα δεδομένα και τα σκορ σου.</p>
+            <button onclick="openDeleteModal()" class="min-h-[46px] px-6 rounded-xl bg-wrong text-white font-bold text-sm hover:bg-red-800 transition">
+              Διαγραφή Λογαριασμού
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    function render() {
+      renderNav();
+      const app = document.getElementById('app');
+      switch (state.screen) {
+        case 'home': app.innerHTML = renderHome(); break;
+        case 'auth': app.innerHTML = renderAuth(); break;
+        case 'categories': app.innerHTML = state.user ? renderCategories() : renderAuth(); break;
+        case 'game': app.innerHTML = renderGame(); break;
+        case 'summary': app.innerHTML = renderSummary(); break;
+        case 'dashboard': app.innerHTML = state.user ? renderDashboard() : renderAuth(); break;
+        case 'profile': app.innerHTML = state.user ? renderProfile() : renderAuth(); break;
+        default: app.innerHTML = renderHome();
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
