@@ -1,7 +1,7 @@
 
 ## 👥 Team Meetings
 
-| No. | Platform | Date | Ώρα | Διάρκεια | Agenda |
+| No. | Platform | Date | &nbsp;&nbsp;&nbsp;Ώρα&nbsp;&nbsp;&nbsp; | Διάρκεια | Agenda |
 |:---:|:---:|:---:|:---:|:---:|:---|
 | 1ο | Viber | 11/11/2026 | 20:30–21:00 | 33mins | • 1η διαδικτυακή συνάντηση γνωριμίας |
 | 2ο | Teams | 16/11/2026 | 20:00 | – | • Make questions about the project (if any)<br>• Suggest how can use the external URL and what kind of web page we want to create<br>• Give an overview about the role we want to play on the team (optional)<br>• Show Teams, Jira, Git, GitHub, VS Code<br>• Assign tasks for the next meeting |
