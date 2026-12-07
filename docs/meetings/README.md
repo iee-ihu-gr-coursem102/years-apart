@@ -10,4 +10,4 @@
 | 5ο | Teams | 23/11/2026 | 21:30–23:30 | 1h54m | • Summary of what's been discussed in the previous meeting<br>• Initial Project Description creation<br>• Stergio's presentation on Jira workflow |
 | 6ο | Teams | 02/12/2026 | 20:00 | – | • Assigned roles<br>• Discussions around previous deliverables (Scrum 13, 17, 19, 16, 14, 20, 15, 21)<br>• GitHub project page presentation<br>• WSL, Ubuntu, Docker, VSC installations |
 | 7ο | Teams | 04/12/2026 | 21:30–22:15 | 45mins | • Assigned Roles confirmed<br>• Review Jira tasks (to do, in review, done)<br>• Changes to architecture (GitHub sign in, removal of forgot password)<br>• Discussions around stack |
-| 8ο | Teams | 07/12/2026 | 21:00 | – | – |
+| 8ο | Teams | 07/12/2026 | 21:00-22:30 | 1h30m | • Jira tasks reviewed<br>• Συζήτηση για τα παραδοτέα και τελευταίες αλλαγές πριν την ενδιάμεση παράδοση<br> |
