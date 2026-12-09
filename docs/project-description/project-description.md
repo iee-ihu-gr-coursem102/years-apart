@@ -8,16 +8,17 @@
 
 Η εφαρμογή κάνει την ευρωπαϊκή πολιτιστική κληρονομιά προσιτή και διασκεδαστική. Βοηθά τους χρήστες να αποκτήσουν αίσθηση της ιστορικής χρονολογίας, τοποθετώντας αντικείμενα και πολιτισμούς σε έναν νοητό χάρτη «πριν» και «μετά». Ο χρήστης μαθαίνει ιστορικά στοιχεία με γρήγορο, εύκολο και εθιστικό τρόπο, μακριά από τα στατικά εκθέματα ενός τυπικού ψηφιακού μουσείου ή καταλόγου.
 
-Το Project Brief σε μορφή παρουσίασης είναι διαθέσιμο [εδώ (PDF)](https://github.com/iee-ihu-gr-coursem102/years-apart/blob/main/docs/project-description/Project_Description_YearsApartGame_v3.0.pdf).
+Το Project Brief σε μορφή παρουσίασης είναι διαθέσιμο [εδώ σε μορφή (PDF)](https://github.com/iee-ihu-gr-coursem102/years-apart/blob/main/docs/project-description/Project_Description_YearsApartGame_v3.0.pdf).
 
 
 ## Τεχνολογίες
 
 - **Frontend:** React (Vite), Single Page Application με σελίδες σε JSX
-- **Μορφοποίηση:** Tailwind CSS
-- **Backend:** Laravel (PHP 8.4), RESTful API
+- **Μορφοποίηση:** Tailwind CSS για τη μορφή και τη διάταξη των σελίδων
+- **Backend:** Laravel (PHP 8.4), RESTful API, λογική του παιχνιδιού και επικοινωνία με το Europeana API
 - **Authentication:** Laravel Sanctum (email και κωδικός) και σύνδεση μέσω GitHub
-- **Admin panel:** Filament
+- **Admin panel:** Filament, για εισαγωγή και έγκριση αντικειμένων
 - **Βάση δεδομένων:** MySQL
 - **Cache:** Redis
 - **Εξωτερική πηγή:** Europeana API
+
