@@ -14,11 +14,10 @@
 ## Τεχνολογίες
 
 - **Frontend:** React (Vite), Single Page Application με σελίδες σε JSX
-- **Μορφοποίηση:** Tailwind CSS για τη μορφή και τη διάταξη των σελίδων
-- **Backend:** Laravel (PHP 8.4), RESTful API, λογική του παιχνιδιού και επικοινωνία με το Europeana API
+- **Μορφοποίηση:** Tailwind CSS
+- **Backend:** Laravel (PHP 8.4), RESTful API
 - **Authentication:** Laravel Sanctum (email και κωδικός) και σύνδεση μέσω GitHub
-- **Admin panel:** Filament, για εισαγωγή και έγκριση αντικειμένων
+- **Admin panel:** Filament
 - **Βάση δεδομένων:** MySQL
 - **Cache:** Redis
 - **Εξωτερική πηγή:** Europeana API
-
