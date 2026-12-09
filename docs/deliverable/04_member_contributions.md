@@ -25,23 +25,23 @@
 
 | WP | ID | Σύντομη Περιγραφή | Υπεύθυνος Υλοποίησης (Owner) | Επιβλέπων / Reviewer (Supervisor) |
 | :---: | :---: | :--- | :--- | :--- |
-| **WP1** | FR-01 | Σχεδίαση αρχιτεκτονικής, DB/Redis & ADRs | Γκαγκαράτζας Στέργιος | — |
-| **WP1** | FR-02 | Monorepo skeleton & Docker Compose | Γκαγκαράτζας Στέργιος | — |
-| **WP1** | FR-03 | GitHub Actions CI/CD (Pint, Pest, Deploy) | Γκαγκαράτζας Στέργιος | — |
-| **WP1** | FR-04 | Προετοιμασία Azure Ubuntu VM & SSH | Γκαγκαράτζας Στέργιος | — |
-| **WP1** | FR-05 | FrankenPHP/Caddy production routing & `/up` | Γκαγκαράτζας Στέργιος | — |
-| **WP2** | FR-06 | MySQL migrations & Eloquent models | Γκαγκαράτζας Στέργιος | — |
-| **WP2** | FR-07 | Filament Admin Panel & Europeana import | Γκαγκαράτζας Στέργιος | — |
-| **WP2** | FR-08 | Τοπική εισαγωγή/επιμέλεια dataset & dev seed | Γκαγκαράτζας Στέργιος | — |
-| **WP2** | FR-09 | Μεταφορά curated dataset στη βάση Azure | Γκαγκαράτζας Στέργιος | — |
+| **WP1** | FR-01 | Σχεδίαση αρχιτεκτονικής, DB/Redis & ADRs | Γκαγκαράτζας Στέργιος | Μαράκη Ευφροσύνη |
+| **WP1** | FR-02 | Monorepo skeleton & Docker Compose | Γκαγκαράτζας Στέργιος | Γρηγοριάδου Χριστίνα |
+| **WP1** | FR-03 | GitHub Actions CI/CD (Pint, Pest, Deploy) | Γκαγκαράτζας Στέργιος | Γρηγοριάδου Χριστίνα |
+| **WP1** | FR-04 | Προετοιμασία Azure Ubuntu VM & SSH | Γκαγκαράτζας Στέργιος | Μαράκη Ευφροσύνη |
+| **WP1** | FR-05 | FrankenPHP/Caddy production routing & `/up` | Γκαγκαράτζας Στέργιος | Ξανθάκης Γεώργιος |
+| **WP2** | FR-06 | MySQL migrations & Eloquent models | Γκαγκαράτζας Στέργιος | Γκιουλίδης Μίλτος |
+| **WP2** | FR-07 | Filament Admin Panel & Europeana import | Γκαγκαράτζας Στέργιος | Γκιουλίδης Μίλτος |
+| **WP2** | FR-08 | Τοπική εισαγωγή/επιμέλεια dataset & dev seed | Γκαγκαράτζας Στέργιος | Βέσκος Αλέξανδρος |
+| **WP2** | FR-09 | Μεταφορά curated dataset στη βάση Azure | Γκαγκαράτζας Στέργιος | Κιοπεκτζής Γεώργιος |
 | **WP3** | FR-10 | Email/password Auth (Laravel Sanctum) | Γκιουλίδης Μίλτος | Γκαγκαράτζας Στέργιος |
 | **WP3** | FR-11 | GitHub OAuth (Laravel Socialite) | Γκαγκαράτζας Στέργιος | Γκιουλίδης Μίλτος |
 | **WP3** | FR-12 | Profile API endpoints (nickname, password, delete) | Γκιουλίδης Μίλτος | Γκαγκαράτζας Στέργιος |
 | **WP4** | FR-13 | `DeckBuilder` (10 ζεύγη, ίδια κατηγορία, 0 επαναλήψεις) | Γκιουλίδης Μίλτος | Γκαγκαράτζας Στέργιος |
 | **WP4** | FR-14 | Redis `GameSessionService` & locking | Γκαγκαράτζας Στέργιος | Γκιουλίδης Μίλτος |
 | **WP4** | FR-15 | Idempotent `GameCompletionService` | Γκιουλίδης Μίλτος | Γκαγκαράτζας Στέργιος |
-| **WP4** | FR-16 | Game REST API endpoints | Γκιουλίδης Μίλτος | Γκαγκαράτζας Στέργιος |
-| **WP4** | FR-17 | Dashboard & Leaderboard API endpoint | Γκαγκαράτζας Στέργιος | Γκιουλίδης Μίλτος |
+| **WP4** | FR-16 | Game REST API endpoints | Γκιουλίδης Μίλτος | Ξανθάκης Γεώργιος |
+| **WP4** | FR-17 | Dashboard & Leaderboard API endpoint | Γκαγκαράτζας Στέργιος | Κιοπεκτζής Γεώργιος |
 | **WP5** | FR-18 | English-only Design System, Navbar & HTTP client | Βέσκος Αλέξανδρος | Κιοπεκτζής Γεώργιος |
 | **WP5** | FR-19 | Home Page, Auth Page (+ GitHub) & `AuthContext` | Κιοπεκτζής Γεώργιος | Ξανθάκης Γεώργιος |
 | **WP5** | FR-20 | Category Selection Page | Ξανθάκης Γεώργιος | Βέσκος Αλέξανδρος |
@@ -53,23 +53,21 @@
 | **WP7** | FR-26 | UX Usability Testing & καταγραφή ευρημάτων | Γρηγοριάδου Χριστίνα | Μαράκη Ευφροσύνη |
 | **WP7** | FR-27 | Τεκμηρίωση GitHub Wiki & `RUNBOOK.md` | Μαράκη Ευφροσύνη | Γρηγοριάδου Χριστίνα |
 | **WP7** | FR-28 | Διαφάνειες 5λεπτης παρουσίασης & πρόβα demo | Γρηγοριάδου Χριστίνα | Μαράκη Ευφροσύνη |
-| **WP8** | FR-29 | *(Προαιρετικό)* API Platform (OpenAPI/Swagger) | Γκαγκαράτζας Στέργιος | — |
-| **WP8** | FR-30 | *(Προαιρετικό)* Εγκατάσταση & ρύθμιση `fail2ban` | Γκαγκαράτζας Στέργιος | — |
-
----
+| **WP8** | FR-29 | *(Προαιρετικό)* API Platform (OpenAPI/Swagger) | Γκαγκαράτζας Στέργιος | Βέσκος Αλέξανδρος |
+| **WP8** | FR-30 | *(Προαιρετικό)* Εγκατάσταση & ρύθμιση `fail2ban` | Γκαγκαράτζας Στέργιος | Ξανθάκης Γεώργιος |
 
 ## 4.3 Συνοπτικός Πίνακας Φόρτου ανά Μέλος
 
 | Μέλος Ομάδας | Ρόλος Scrum | Work Packages (Owner) | Πλήθος Απαιτήσεων ως Owner | Πλήθος Απαιτήσεων ως Supervisor | Σύνολο Εμπλοκής (FRs) |
 | :--- | :--- | :--- | :---: | :---: | :---: |
-| **Βέσκος Αλέξανδρος** | Frontend Developer | WP5, WP6 | 2 | 3 | 5 |
-| **Γκαγκαράτζας Στέργιος** | Product Owner, Backend Developer, DevOps Engineer | WP1, WP2, WP3, WP4, WP8 | 14 | 5 | 19 |
-| **Γκιουλίδης Μίλτος** | Backend Developer | WP3, WP4 | 5 | 3 | 8 |
-| **Γρηγοριάδου Χριστίνα** | UX / QA Engineer | WP7 | 2 | 2 | 4 |
-| **Κιοπεκτζής Γεώργιος** | Frontend Developer | WP5, WP6 | 3 | 2 | 5 |
-| **Μαράκη Ευφροσύνη** | Scrum Master | WP7 | 2 | 2 | 4 |
-| **Ξανθάκης Γεώργιος** | Frontend Developer | WP5, WP6 | 2 | 2 | 4 |
-| **Σύνολο** | — | **WP1 – WP8** | **30** | **19** *(FR-01–FR-09 & FR-29–FR-30: `—`)* | — |
+| **Βέσκος Αλέξανδρος** | Frontend Developer | WP5, WP6 | 2 | 5 | 7 |
+| **Γκαγκαράτζας Στέργιος** | Product Owner, Backend Developer, DevOps Engineer | WP1, WP2, WP3, WP4, WP8 | 14 | 4 | 18 |
+| **Γκιουλίδης Μίλτος** | Backend Developer | WP3, WP4 | 5 | 4 | 9 |
+| **Γρηγοριάδου Χριστίνα** | UX / QA Engineer | WP7 | 2 | 4 | 6 |
+| **Κιοπεκτζής Γεώργιος** | Frontend Developer | WP5, WP6 | 3 | 4 | 7 |
+| **Μαράκη Ευφροσύνη** | Scrum Master | WP7 | 2 | 4 | 6 |
+| **Ξανθάκης Γεώργιος** | Frontend Developer | WP5, WP6 | 2 | 5 | 7 |
+| **Σύνολο** | — | **WP1 – WP8** | **30** | **30** | — |
 
 ---
 

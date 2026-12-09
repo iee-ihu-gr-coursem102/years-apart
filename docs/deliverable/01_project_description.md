@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="resources/images/01_project_description.png" alt="Years Apart - Banner" width="800" />
+</p>
+
 # 1. Περιγραφή Εφαρμογής
 
 ## 1.1 Γενική Περιγραφή & Στόχος
