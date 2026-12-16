@@ -65,12 +65,13 @@ flowchart TB
 | **Primary Database** | MySQL 9.7 LTS | Users, login sessions (`SESSION_DRIVER=database`), categories, curated artifacts, completed games. |
 | **Game State & Locks** | Redis 8 | Ephemeral 10-round game sessions (1-hour TTL JSON payload) and `Cache::lock` concurrency guards. |
 | **External Data** | Europeana Search API | Queried strictly from backend via Filament Action or Artisan CLI—never live in gameplay. |
+| **API Documentation** | API Platform for Laravel 5.0 (docs-only) | Interactive Swagger UI + OpenAPI 3.2 spec at `/api/docs`, generated from per-feature documentation classes (ADR-18). |
 | **Testing & Style** | Pest + Laravel Pint | Automated API feature/unit tests (with MySQL + Redis in CI) and code style checks. |
 | **Infrastructure** | Docker + Azure Ubuntu VM | Multi-arch containers locally; GitHub Actions bakes & pushes prod image to GHCR; VM only pulls. |
 | **CI/CD** | GitHub Actions | Automated Pint + Pest on PRs; build → GHCR push → SSH pull/restart on merge to `main`. |
+| **Dev Tooling (local only)** | Laravel Boost | AI coding guidelines, agent skills and an MCP server (run inside the `api` container) for the team's AI assistants (ADR-20). Dev dependency, never deployed. |
 
 ### Optional Stretch Goals (Strictly Deferred Until MVP Is Complete)
-* **API Platform (`https://api-platform.com/`):** Public OpenAPI/Swagger documentation layer.
 * **Azure AI Translator (F0 Free Tier):** 2M characters/month free for translating non-English Europeana descriptions into English during sync.
 * **`fail2ban`:** SSH brute-force protection on the Azure VM (low priority since SSH is key-only).
 
@@ -120,4 +121,4 @@ Because all routes share one domain (`https://<app-name>.<region>.cloudapp.azure
 | URL Pattern | Handled By | Purpose |
 | :--- | :--- | :--- |
 | `/`, `/auth`, `/quick-play`, `/categories`, `/dashboard`, `/profile`, `/play/*`, `/assets/*`, `/fallback-artifact.svg`, `/favicon.ico` | Static React SPA (`/app/public_spa`) | Player-facing React Router pages and compiled static assets. |
-| Everything else (`/api/*`, `/sanctum/*`, `/auth/github/*`, `/admin*`, `/livewire/*`, `/up`, etc.) | Laravel (`php_server`) | RESTful API, Sanctum CSRF, GitHub OAuth, Filament admin & assets, healthcheck. |
+| Everything else (`/api/*` incl. `/api/docs`, `/sanctum/*`, `/auth/github/*`, `/admin*`, `/livewire/*`, `/vendor/*`, `/up`, etc.) | Laravel (`php_server`) | RESTful API, API docs (Swagger UI + assets), Sanctum CSRF, GitHub OAuth, Filament admin & assets, healthcheck. |

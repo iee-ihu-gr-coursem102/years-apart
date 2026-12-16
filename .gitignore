@@ -16,6 +16,7 @@ api/vendor/
 
 # --- Laravel (api/) ---
 api/public/hot
+api/public/vendor/
 api/public/storage
 api/storage/*.key
 api/storage/pail

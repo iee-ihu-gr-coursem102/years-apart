@@ -97,6 +97,8 @@ To browse the data, connect a database client (TablePlus, DBeaver, MySQL Workben
 }
 ```
 
+* **API docs need no Caddy rule:** `/api/docs*` and the Swagger UI assets under `/vendor/api-platform/*` are not in `@spa`, so they fall through to Laravel (`php_server` serves the static files from `/app/public`). The assets are published by composer's `post-autoload-dump` script during `composer install`, including the `prod` stage's `--no-dev` install.
+
 ---
 
 ## 4. Azure VM Setup (Azure for Students — Dead Simple)

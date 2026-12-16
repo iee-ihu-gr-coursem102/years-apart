@@ -58,7 +58,9 @@
 * **Βάση Δεδομένων:** MySQL 9.7 LTS (χρήστες, κατηγορίες, επιμελημένα αντικείμενα, ολοκληρωμένα παιχνίδια).
 * **Cache / Sessions:** Redis 8 (ενεργές συνεδρίες 10 γύρων με 1-hour TTL και προστασία από διπλά κλικ).
 * **Εξωτερική Πηγή Δεδομένων:** Europeana Search API (κλήσεις **αποκλειστικά από το backend** μέσω του Admin Panel — ποτέ απευθείας κατά τη διάρκεια του παιχνιδιού).
+* **Τεκμηρίωση API:** API Platform for Laravel — διαδραστική τεκμηρίωση OpenAPI / Swagger UI στο `/api/docs` για τα REST endpoints.
 * **Testing & Code Style:** Pest (unit & feature tests) και Laravel Pint.
+* **Εργαλεία Ανάπτυξης:** Laravel Boost (AI guidelines, skills και MCP server για τους AI βοηθούς κώδικα της ομάδας — μόνο στην τοπική ανάπτυξη).
 * **Hosting & CI/CD:** Docker Compose σε **Azure Ubuntu VM**, με αυτοματοποιημένο CI/CD μέσω **GitHub Actions** (Pint + Pest σε κάθε PR, build & deploy στο Azure).
 
 ---
