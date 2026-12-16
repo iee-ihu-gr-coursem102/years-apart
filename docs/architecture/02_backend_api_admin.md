@@ -15,7 +15,7 @@ To satisfy the course evaluation criteria (real OOP, reusable abstractions, and 
   * `ImageAvailabilityChecker` — Validates image URLs concurrently via `Http::pool()` with a `GET Range: bytes=0-0` fallback on `403`/`405`.
   * `EuropeanaSyncService` — Coordinates fetching, filtering, image checking, and inserting `status = 'pending'` records without touching existing rows.
 * **API Resources (`app/Http/Resources/`):** Control exact JSON payloads—ensuring artifact `year`, `material`, `description`, and attribution are **never** leaked before the player submits an answer.
-* **Code Style & Testing:** Enforced in CI via **Laravel Pint** (`vendor/bin/pint --test`) and **Pest** (`vendor/bin/pest`) running against real MySQL 8.4 and Redis service containers.
+* **Code Style & Testing:** Enforced in CI via **Laravel Pint** (`vendor/bin/pint --test`) and **Pest** (`vendor/bin/pest`) running against real MySQL 9.7 and Redis 8 service containers.
 
 ---
 

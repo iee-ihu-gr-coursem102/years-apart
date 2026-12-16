@@ -9,7 +9,7 @@
 | ID | Περιγραφή Απαίτησης | Προτεραιότητα | Sprint |
 | :---: | :--- | :---: | :---: |
 | **FR-01** | Σχεδίαση της αρχιτεκτονικής του συστήματος, της δομής βάσης δεδομένων (MySQL) / Redis και των τεχνικών αποφάσεων (`docs/architecture/`). | Υψηλή | Sprint 2 |
-| **FR-02** | Δημιουργία του monorepo skeleton και του τοπικού περιβάλλοντος Docker Compose (Laravel, React/Vite, MySQL 8.4, Redis 7, ενιαίο root `.env.example`, `.gitattributes`). | Υψηλή | Sprint 2 |
+| **FR-02** | Δημιουργία του monorepo skeleton και του τοπικού περιβάλλοντος Docker Compose (Laravel, React/Vite, MySQL 9.7, Redis 8, ενιαίο root `.env.example`, `.gitattributes`). | Υψηλή | Sprint 2 |
 | **FR-03** | Ρύθμιση GitHub Actions CI/CD pipeline για αυτόματο έλεγχο μορφοποίησης κώδικα (Laravel Pint) και εκτέλεση tests (Pest) σε κάθε Pull Request, καθώς και build/deploy στο Azure με merge στο `main`. | Υψηλή | Sprint 3 |
 | **FR-04** | Προετοιμασία του Azure Ubuntu VM (στατική IP/DNS, κανόνες firewall για HTTP/HTTPS/SSH, persistent MySQL storage, budget alert/auto-shutdown) και σύνδεσή του με GitHub Actions. | Υψηλή | Sprint 3 |
 | **FR-05** | Ρύθμιση του FrankenPHP/Caddy production routing ώστε οι σελίδες παικτών να φορτώνουν το React SPA, ενώ τα αιτήματα `/api`, `/sanctum`, `/auth/github` και `/admin` να δρομολογούνται στο Laravel, μαζί με `/up` health check. | Υψηλή | Sprint 3 |

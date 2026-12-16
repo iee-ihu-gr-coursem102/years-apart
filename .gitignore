@@ -1,2 +1,33 @@
+# --- Environment (single root .env; never commit real values) ---
+.env
+.env.*
+!.env.example
+
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
 .idea
 .vscode
+*.swp
+
+# --- Dependencies ---
+node_modules/
+api/vendor/
+
+# --- Laravel (api/) ---
+api/public/hot
+api/public/storage
+api/storage/*.key
+api/storage/pail
+api/.phpunit.cache
+api/.phpunit.result.cache
+api/auth.json
+api/database/*.sqlite
+
+# --- React / Vite (client/) ---
+client/dist/
+client/.vite/
+
+# --- Logs ---
+*.log
+npm-debug.log*

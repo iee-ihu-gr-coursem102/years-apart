@@ -1,0 +1,13 @@
+# Local development — FrankenPHP in Classic Mode (no `worker` directive, no Octane).
+# Plain HTTP on :80 inside the container (mapped to localhost:${APP_PORT}).
+{
+	frankenphp
+	auto_https off
+	admin off
+}
+
+{$SERVER_NAME::80} {
+	root * /app/public
+	encode zstd gzip
+	php_server
+}

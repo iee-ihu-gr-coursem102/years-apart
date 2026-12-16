@@ -1,6 +1,6 @@
 # 03 — Database (MySQL) & Game Session Store (Redis)
 
-## 1. MySQL 8.4 Relational Schema
+## 1. MySQL 9.7 LTS Relational Schema
 
 MySQL stores all persistent entities: users, Laravel login sessions (`sessions`), categories, curated Europeana artifacts, and completed game summaries. Database collation is `utf8mb4` with `utf8mb4_0900_ai_ci` for proper English sorting and character support.
 
@@ -82,7 +82,7 @@ erDiagram
 
 ---
 
-## 2. Game Engine (`DeckBuilder`) & Redis 7 Sessions
+## 2. Game Engine (`DeckBuilder`) & Redis 8 Sessions
 
 ### 2.1 Upfront Deck Generation (`DeckBuilder`)
 Instead of running `ORDER BY RAND()` on every round, `DeckBuilder` builds all 10 valid pairs **once** when `POST /api/games` is called:

@@ -50,13 +50,13 @@
 
 ## 1.4 Τεχνολογίες & Αρχιτεκτονική
 
-* **Frontend:** React (Vite) + Tailwind CSS (SPA σε JSX).
-* **Backend:** Laravel (PHP 8.4) | **RESTful API** (`/api/*`), clean OOP service layer, Sanctum SPA cookie auth, Socialite GitHub OAuth.
+* **Frontend:** React 19 (Vite 8) + Tailwind CSS 4 (SPA σε JSX).
+* **Backend:** Laravel 13 (PHP 8.5) | **RESTful API** (`/api/*`), clean OOP service layer, Sanctum SPA cookie auth, Socialite GitHub OAuth.
 * **Web Server / Proxy:** FrankenPHP (Caddy) που σερβίρει τόσο το compiled React SPA όσο και το Laravel API από ένα κοινό origin.
 * **Authentication:** Laravel Sanctum (SPA session cookies με email + password) και **GitHub OAuth** μέσω Laravel Socialite.
 * **Admin Panel:** Filament v5 (κρυφό `/admin`, προσβάσιμο μόνο σε `is_admin = true`).
-* **Βάση Δεδομένων:** MySQL 8.4 (χρήστες, κατηγορίες, επιμελημένα αντικείμενα, ολοκληρωμένα παιχνίδια).
-* **Cache / Sessions:** Redis 7 (ενεργές συνεδρίες 10 γύρων με 1-hour TTL και προστασία από διπλά κλικ).
+* **Βάση Δεδομένων:** MySQL 9.7 LTS (χρήστες, κατηγορίες, επιμελημένα αντικείμενα, ολοκληρωμένα παιχνίδια).
+* **Cache / Sessions:** Redis 8 (ενεργές συνεδρίες 10 γύρων με 1-hour TTL και προστασία από διπλά κλικ).
 * **Εξωτερική Πηγή Δεδομένων:** Europeana Search API (κλήσεις **αποκλειστικά από το backend** μέσω του Admin Panel — ποτέ απευθείας κατά τη διάρκεια του παιχνιδιού).
 * **Testing & Code Style:** Pest (unit & feature tests) και Laravel Pint.
 * **Hosting & CI/CD:** Docker Compose σε **Azure Ubuntu VM**, με αυτοματοποιημένο CI/CD μέσω **GitHub Actions** (Pint + Pest σε κάθε PR, build & deploy στο Azure).

@@ -4,7 +4,7 @@
 
 **Years Apart** is a English-language cultural heritage web game built for the *Software Engineering for Web Applications* course (MSc in Web Intelligence, International Hellenic University). Players are presented with two cultural heritage artifacts from the same category and must guess which one was created earlier. After each selection, the application reveals both historical dates, materials, English descriptions, and Europeana attribution.
 
-* **Target Language (MVP):** English only (`en`, `APP_LOCALE=el`)
+* **Target Language (MVP):** English only (`en`, `APP_LOCALE=en`)
 * **Team:** 7-person Scrum team (tracked in Jira, delivered via GitHub: `https://github.com/iee-ihu-gr-coursem102/years-apart`)
 * **Key Deadlines:** Intermediate milestone on **13 December 2026**; final delivery on **6 January 2027**
 * **Core Course Constraints:**
@@ -26,12 +26,12 @@ flowchart TB
 
     subgraph AzureVM["Azure Ubuntu VM (Standard_B2s — 4 GB RAM)"]
         subgraph Docker["Docker Compose (Production: 3 Containers)"]
-            FrankenPHP["api Container\nFrankenPHP (Caddy + PHP 8.4)\nAuto-HTTPS (80/443)"]
+            FrankenPHP["api Container\nFrankenPHP (Caddy + PHP 8.5)\nAuto-HTTPS (80/443)"]
             StaticSPA["React + Tailwind\nCompiled /dist Static Files"]
             LaravelAPI["Laravel RESTful API\nSanctum + Socialite + Pest"]
             Filament["Filament v5\n/admin (Hidden, Dev-Only)"]
-            MySQL[(mysql Container\nMySQL 8.4\nNamed Volume)]
-            Redis[(redis Container\nRedis 7\nActive Games + Locks)]
+            MySQL[(mysql Container\nMySQL 9.7 LTS\nNamed Volume)]
+            Redis[(redis Container\nRedis 8\nActive Games + Locks)]
         end
     end
 
@@ -58,12 +58,12 @@ flowchart TB
 
 | Layer | Technology | Role in Years Apart |
 | :--- | :--- | :--- |
-| **Frontend** | React + Tailwind CSS (Vite) | English-only SPA, 9 player-facing flows across 7 routes, pure-Tailwind bar charts. |
-| **Backend API** | Laravel (PHP 8.4) | **RESTful API** (`/api/*`), clean OOP service layer, Sanctum SPA cookie auth, Socialite GitHub OAuth. |
+| **Frontend** | React 19 + Tailwind CSS 4 (Vite 8, Node 26 LTS) | English-only SPA, 9 player-facing flows across 7 routes, pure-Tailwind bar charts. |
+| **Backend API** | Laravel 13 (PHP 8.5) | **RESTful API** (`/api/*`), clean OOP service layer, Sanctum SPA cookie auth, Socialite GitHub OAuth. |
 | **Web Server / Proxy** | FrankenPHP (Classic Mode) | Caddy + PHP binary (no Octane/worker mode). Auto-HTTPS, serves React `/dist` + Laravel. |
 | **Admin Panel** | Filament v5 (inside `api`) | Developer-only `/admin` panel for User Management and Europeana Import/Review. |
-| **Primary Database** | MySQL 8.4 | Users, login sessions (`SESSION_DRIVER=database`), categories, curated artifacts, completed games. |
-| **Game State & Locks** | Redis 7 | Ephemeral 10-round game sessions (1-hour TTL JSON payload) and `Cache::lock` concurrency guards. |
+| **Primary Database** | MySQL 9.7 LTS | Users, login sessions (`SESSION_DRIVER=database`), categories, curated artifacts, completed games. |
+| **Game State & Locks** | Redis 8 | Ephemeral 10-round game sessions (1-hour TTL JSON payload) and `Cache::lock` concurrency guards. |
 | **External Data** | Europeana Search API | Queried strictly from backend via Filament Action or Artisan CLI—never live in gameplay. |
 | **Testing & Style** | Pest + Laravel Pint | Automated API feature/unit tests (with MySQL + Redis in CI) and code style checks. |
 | **Infrastructure** | Docker + Azure Ubuntu VM | Multi-arch containers locally; GitHub Actions bakes & pushes prod image to GHCR; VM only pulls. |
@@ -81,8 +81,8 @@ flowchart TB
 ```text
 years-apart/
 ├── .gitattributes                 # Enforces LF line endings across Windows & Mac
-├── .gitignore                     # Ignores .env, data/, vendor/, node_modules/
-├── .dockerignore                  # Excludes .env, data/, vendor/, node_modules/, .git
+├── .gitignore                     # Ignores .env, vendor/, node_modules/
+├── .dockerignore                  # Excludes .env, vendor/, node_modules/, .git, docs/
 ├── .env.example                   # Pre-filled local defaults (dummy APP_KEY, DB/Redis passwords)
 ├── .github/
 │   └── workflows/
@@ -97,7 +97,6 @@ years-apart/
 ├── client/                        # React + Tailwind CSS (Vite) frontend (bind-mounted locally)
 │   ├── Dockerfile                 # Dev stage (Vite hot-reload)
 │   └── src/
-├── data/                          # Local mounted volumes only (data/mysql, data/redis) — gitignored
 ├── docker/
 │   └── frankenphp/
 │       ├── Caddyfile.dev          # Local dev Caddy config
@@ -106,7 +105,7 @@ years-apart/
 │   ├── mockups/                   # Exported PNGs + interactive wireframe HTML
 │   └── architecture/              # These 6 architecture documents
 ├── compose.yaml                   # Shared base services (api, mysql, redis) + healthchecks
-├── compose.override.yaml          # Local dev only (4 containers: adds Vite client, bind mounts, data/)
+├── compose.override.yaml          # Local dev only (4 containers: adds Vite client, bind mounts, localhost ports)
 ├── compose.prod.yaml              # Azure VM only (3 containers: GHCR image, named mysql_data volume)
 ├── RUNBOOK.md                     # Start/stop VM, rollback tag, local laptop exam fallback
 └── README.md                      # Quickstart guide (plain docker compose commands)
