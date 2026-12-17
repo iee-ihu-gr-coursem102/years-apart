@@ -6,7 +6,7 @@ Cultural heritage guessing game (MSc course project, 7-person Scrum team). Playe
 | Path | What | Agent instructions |
 | :--- | :--- | :--- |
 | `api/` | Laravel 13 (PHP 8.5) REST API, Sanctum, API Platform docs, Filament admin | `api/CLAUDE.md` (Laravel Boost + our rules in `api/.ai/guidelines/`) |
-| `client/` | React 19 + Vite 8 + Tailwind CSS 4 SPA | `client/CLAUDE.md` |
+| `client/` | React 19 + Vite 8 + Tailwind CSS 4 SPA | `client/CLAUDE.md` (mentor mode; React skills in `client/.claude/skills/` load when Claude is started in `client/`) |
 | `docker/` | FrankenPHP Caddyfiles, PHP ini, MySQL init scripts | — |
 | `docs/architecture/` | **Source of truth** for architecture, plus the ADR log (`01_architecture_decision_log.md`) | — |
 | `docs/wiki/` | Project description, functional requirements (FR-xx), team roles | — |

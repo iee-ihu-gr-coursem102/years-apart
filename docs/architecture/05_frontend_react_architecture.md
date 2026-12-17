@@ -2,7 +2,8 @@
 
 ## 1. Scope & Visual Identity
 
-* **Framework:** React (Vite) + Tailwind CSS + `react-router-dom` + `lucide-react`.
+* **Framework:** React 19 (Vite 8) + Tailwind CSS 4 + `react-router` v8 (imported from `'react-router'`) + `lucide-react`.
+* **AI mentoring:** Frontend work with Claude Code runs in mentor mode (`client/CLAUDE.md`, skills in `client/.claude/skills/`, ADR-21): teammates write the code, Claude teaches and reviews.
 * **Language:** English only (`en`) for the MVP.
 * **Admin Panel Exclusion:** The client implements the **9 player-facing user flows** across **7 routes**. There are **no** `/admin` routes, components, or navigation links in React.
 * **Design System (Tailwind Theme):**

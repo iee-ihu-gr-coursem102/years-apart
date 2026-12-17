@@ -10,6 +10,9 @@ Thumbs.db
 .vscode
 *.swp
 
+# --- Personal learning progress (client mentor skills) ---
+.learning/
+
 # --- Dependencies ---
 node_modules/
 api/vendor/
