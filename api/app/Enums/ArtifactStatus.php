@@ -23,6 +23,18 @@ enum ArtifactStatus: string
     }
 
     /**
+     * Filament colour for status badges.
+     */
+    public function color(): string
+    {
+        return match ($this) {
+            self::Pending => 'warning',
+            self::Approved => 'success',
+            self::Rejected => 'danger',
+        };
+    }
+
+    /**
      * All backing values, e.g. for an ENUM column definition.
      *
      * @return list<string>

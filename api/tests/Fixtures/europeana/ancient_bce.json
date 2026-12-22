@@ -1,0 +1,929 @@
+{
+  "success": true,
+  "itemsCount": 3,
+  "totalResults": 3,
+  "nextCursor": null,
+  "items": [
+    {
+      "completeness": 9,
+      "country": [
+        "United Kingdom"
+      ],
+      "dataProvider": [
+        "The Portable Antiquities Scheme"
+      ],
+      "dcDescription": [
+        "Copper alloy coin of Alexander the Great, dating from 339-323 BC. See Sear, Greek Coins and their values, c.f. 6739."
+      ],
+      "dcDescriptionLangAware": {
+        "en": [
+          "Copper alloy coin of Alexander the Great, dating from 339-323 BC. See Sear, Greek Coins and their values, c.f. 6739."
+        ]
+      },
+      "dcSubjectLangAware": {
+        "en": [
+          "archaeology - GREEK AND ROMAN PROVINCIAL"
+        ]
+      },
+      "dcTitleLangAware": {
+        "en": [
+          "GREEK AND ROMAN PROVINCIAL COIN"
+        ]
+      },
+      "dcTypeLangAware": {
+        "def": [
+          "http://data.europeana.eu/concept/1908"
+        ],
+        "en": [
+          "COIN"
+        ]
+      },
+      "dctermsSpatial": [
+        "United Kingdom; Wakefield; Wakefield"
+      ],
+      "edmConcept": [
+        "http://data.europeana.eu/concept/1908"
+      ],
+      "edmConceptLabel": [
+        {
+          "def": "Münze"
+        },
+        {
+          "def": "Kolikko"
+        },
+        {
+          "def": "Монета"
+        },
+        {
+          "def": "Moeda"
+        },
+        {
+          "def": "Монета"
+        },
+        {
+          "def": "Moneta"
+        },
+        {
+          "def": "Monēta"
+        },
+        {
+          "def": "Kovanica"
+        },
+        {
+          "def": "Pièce de monnaie"
+        },
+        {
+          "def": "Érme"
+        },
+        {
+          "def": "Minca"
+        },
+        {
+          "def": "Kovanec"
+        },
+        {
+          "def": "Bonn"
+        },
+        {
+          "def": "Moneda"
+        },
+        {
+          "def": "Mynt"
+        },
+        {
+          "def": "Νόμισμα"
+        },
+        {
+          "def": "Coin"
+        },
+        {
+          "def": "Moneta"
+        },
+        {
+          "def": "Moneda"
+        },
+        {
+          "def": "Münt"
+        },
+        {
+          "def": "Mince"
+        },
+        {
+          "def": "Txanpon"
+        },
+        {
+          "def": "Moneta"
+        },
+        {
+          "def": "Monedă"
+        },
+        {
+          "def": "Mønt"
+        },
+        {
+          "def": "Munt"
+        }
+      ],
+      "edmConceptPrefLabelLangAware": {
+        "de": [
+          "Münze"
+        ],
+        "fi": [
+          "Kolikko"
+        ],
+        "ru": [
+          "Монета"
+        ],
+        "pt": [
+          "Moeda"
+        ],
+        "bg": [
+          "Монета"
+        ],
+        "lt": [
+          "Moneta"
+        ],
+        "lv": [
+          "Monēta"
+        ],
+        "hr": [
+          "Kovanica"
+        ],
+        "fr": [
+          "Pièce de monnaie"
+        ],
+        "hu": [
+          "Érme"
+        ],
+        "sk": [
+          "Minca"
+        ],
+        "sl": [
+          "Kovanec"
+        ],
+        "ga": [
+          "Bonn"
+        ],
+        "ca": [
+          "Moneda"
+        ],
+        "sv": [
+          "Mynt"
+        ],
+        "el": [
+          "Νόμισμα"
+        ],
+        "en": [
+          "Coin"
+        ],
+        "it": [
+          "Moneta"
+        ],
+        "es": [
+          "Moneda"
+        ],
+        "et": [
+          "Münt"
+        ],
+        "cs": [
+          "Mince"
+        ],
+        "eu": [
+          "Txanpon"
+        ],
+        "pl": [
+          "Moneta"
+        ],
+        "ro": [
+          "Monedă"
+        ],
+        "da": [
+          "Mønt"
+        ],
+        "nl": [
+          "Munt"
+        ]
+      },
+      "edmDatasetName": [
+        "2048087_Ag_EU_AthenaPlus_CollectionsTrust"
+      ],
+      "edmIsShownAt": [
+        "https://finds.org.uk/database/artefacts/record/id/392319"
+      ],
+      "edmIsShownBy": [
+        "https://finds.org.uk/images/thumbnails/283598.jpg"
+      ],
+      "edmPreview": [
+        "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Ffinds.org.uk%2Fimages%2Fthumbnails%2F283598.jpg&type=IMAGE"
+      ],
+      "europeanaCollectionName": [
+        "2048087_Ag_EU_AthenaPlus_CollectionsTrust"
+      ],
+      "europeanaCompleteness": 9,
+      "guid": "https://www.europeana.eu/item/2048087/ProvidedCHO_British_Museum_and_The_Portable_Antiquities_Scheme_SWYOR_6785D2?utm_source=api&utm_medium=api&utm_campaign=REDACTED",
+      "id": "/2048087/ProvidedCHO_British_Museum_and_The_Portable_Antiquities_Scheme_SWYOR_6785D2",
+      "index": 0,
+      "language": [
+        "en"
+      ],
+      "link": "https://api.europeana.eu/record/2048087/ProvidedCHO_British_Museum_and_The_Portable_Antiquities_Scheme_SWYOR_6785D2.json?wskey=REDACTED",
+      "organizations": [
+        "http://data.europeana.eu/organization/1995",
+        "http://data.europeana.eu/organization/1616"
+      ],
+      "previewNoDistribute": false,
+      "provider": [
+        "AthenaPlus"
+      ],
+      "rights": [
+        "http://creativecommons.org/licenses/by/3.0/"
+      ],
+      "score": 24.609058,
+      "timestamp": 1787948671204,
+      "timestamp_created": "2016-04-19T15:09:03.500Z",
+      "timestamp_created_epoch": 1461078543500,
+      "timestamp_update": "2016-07-12T17:34:02.311Z",
+      "timestamp_update_epoch": 1468344842311,
+      "title": [
+        "GREEK AND ROMAN PROVINCIAL COIN"
+      ],
+      "type": "IMAGE",
+      "ugc": [
+        false
+      ],
+      "year": [
+        "-339"
+      ]
+    },
+    {
+      "completeness": 10,
+      "country": [
+        "United Kingdom"
+      ],
+      "dataProvider": [
+        "The Portable Antiquities Scheme"
+      ],
+      "dcDescription": [
+        "A complete and worn Macedonian bronze of Alexander the Great, dating to the period 336-323 BC. Uncertain mint.Obverse: Head of Herakles right. No legendReverse: Club, quiver and bow, thunderbolt above. Uncertain legendDiameter: 17.7mm. Weight: 5.83g. DA=12:11.Reference: M. J. Price, The Coinage in the name of Alexander the Great and Philip Arrhidaeus. A British Museum Catalogue, Zurich/London, 1991, cf. p. 118, nos. 275-276."
+      ],
+      "dcDescriptionLangAware": {
+        "en": [
+          "A complete and worn Macedonian bronze of Alexander the Great, dating to the period 336-323 BC. Uncertain mint.Obverse: Head of Herakles right. No legendReverse: Club, quiver and bow, thunderbolt above. Uncertain legendDiameter: 17.7mm. Weight: 5.83g. DA=12:11.Reference: M. J. Price, The Coinage in the name of Alexander the Great and Philip Arrhidaeus. A British Museum Catalogue, Zurich/London, 1991, cf. p. 118, nos. 275-276."
+        ]
+      },
+      "dcSubjectLangAware": {
+        "en": [
+          "archaeology - GREEK AND ROMAN PROVINCIAL"
+        ]
+      },
+      "dcTitleLangAware": {
+        "en": [
+          "GREEK AND ROMAN PROVINCIAL COIN"
+        ]
+      },
+      "dcTypeLangAware": {
+        "def": [
+          "http://data.europeana.eu/concept/1908"
+        ],
+        "en": [
+          "COIN"
+        ]
+      },
+      "dctermsSpatial": [
+        "United Kingdom; Isle of Wight; Isle of Wight"
+      ],
+      "edmConcept": [
+        "http://data.europeana.eu/concept/1908"
+      ],
+      "edmConceptLabel": [
+        {
+          "def": "Münze"
+        },
+        {
+          "def": "Kolikko"
+        },
+        {
+          "def": "Монета"
+        },
+        {
+          "def": "Moeda"
+        },
+        {
+          "def": "Монета"
+        },
+        {
+          "def": "Moneta"
+        },
+        {
+          "def": "Monēta"
+        },
+        {
+          "def": "Kovanica"
+        },
+        {
+          "def": "Pièce de monnaie"
+        },
+        {
+          "def": "Érme"
+        },
+        {
+          "def": "Minca"
+        },
+        {
+          "def": "Kovanec"
+        },
+        {
+          "def": "Bonn"
+        },
+        {
+          "def": "Moneda"
+        },
+        {
+          "def": "Mynt"
+        },
+        {
+          "def": "Νόμισμα"
+        },
+        {
+          "def": "Coin"
+        },
+        {
+          "def": "Moneta"
+        },
+        {
+          "def": "Moneda"
+        },
+        {
+          "def": "Münt"
+        },
+        {
+          "def": "Mince"
+        },
+        {
+          "def": "Txanpon"
+        },
+        {
+          "def": "Moneta"
+        },
+        {
+          "def": "Monedă"
+        },
+        {
+          "def": "Mønt"
+        },
+        {
+          "def": "Munt"
+        }
+      ],
+      "edmConceptPrefLabelLangAware": {
+        "de": [
+          "Münze"
+        ],
+        "fi": [
+          "Kolikko"
+        ],
+        "ru": [
+          "Монета"
+        ],
+        "pt": [
+          "Moeda"
+        ],
+        "bg": [
+          "Монета"
+        ],
+        "lt": [
+          "Moneta"
+        ],
+        "lv": [
+          "Monēta"
+        ],
+        "hr": [
+          "Kovanica"
+        ],
+        "fr": [
+          "Pièce de monnaie"
+        ],
+        "hu": [
+          "Érme"
+        ],
+        "sk": [
+          "Minca"
+        ],
+        "sl": [
+          "Kovanec"
+        ],
+        "ga": [
+          "Bonn"
+        ],
+        "ca": [
+          "Moneda"
+        ],
+        "sv": [
+          "Mynt"
+        ],
+        "el": [
+          "Νόμισμα"
+        ],
+        "en": [
+          "Coin"
+        ],
+        "it": [
+          "Moneta"
+        ],
+        "es": [
+          "Moneda"
+        ],
+        "et": [
+          "Münt"
+        ],
+        "cs": [
+          "Mince"
+        ],
+        "eu": [
+          "Txanpon"
+        ],
+        "pl": [
+          "Moneta"
+        ],
+        "ro": [
+          "Monedă"
+        ],
+        "da": [
+          "Mønt"
+        ],
+        "nl": [
+          "Munt"
+        ]
+      },
+      "edmDatasetName": [
+        "2048087_Ag_EU_AthenaPlus_CollectionsTrust"
+      ],
+      "edmIsShownAt": [
+        "https://finds.org.uk/database/artefacts/record/id/757272"
+      ],
+      "edmIsShownBy": [
+        "https://finds.org.uk/images/thumbnails/544674.jpg"
+      ],
+      "edmPreview": [
+        "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Ffinds.org.uk%2Fimages%2Fthumbnails%2F544674.jpg&type=IMAGE"
+      ],
+      "europeanaCollectionName": [
+        "2048087_Ag_EU_AthenaPlus_CollectionsTrust"
+      ],
+      "europeanaCompleteness": 10,
+      "guid": "https://www.europeana.eu/item/2048087/ProvidedCHO_British_Museum_and_The_Portable_Antiquities_Scheme_IOW_B53D7A?utm_source=api&utm_medium=api&utm_campaign=REDACTED",
+      "id": "/2048087/ProvidedCHO_British_Museum_and_The_Portable_Antiquities_Scheme_IOW_B53D7A",
+      "index": 0,
+      "language": [
+        "en"
+      ],
+      "link": "https://api.europeana.eu/record/2048087/ProvidedCHO_British_Museum_and_The_Portable_Antiquities_Scheme_IOW_B53D7A.json?wskey=REDACTED",
+      "organizations": [
+        "http://data.europeana.eu/organization/1995",
+        "http://data.europeana.eu/organization/1616"
+      ],
+      "previewNoDistribute": false,
+      "provider": [
+        "AthenaPlus"
+      ],
+      "rights": [
+        "http://creativecommons.org/licenses/by/3.0/"
+      ],
+      "score": 24.506952,
+      "timestamp": 1787947650005,
+      "timestamp_created": "2016-04-19T12:15:08.568Z",
+      "timestamp_created_epoch": 1461068108568,
+      "timestamp_update": "2016-07-12T16:35:54.776Z",
+      "timestamp_update_epoch": 1468341354776,
+      "title": [
+        "GREEK AND ROMAN PROVINCIAL COIN"
+      ],
+      "type": "IMAGE",
+      "ugc": [
+        false
+      ],
+      "year": [
+        "-336"
+      ]
+    },
+    {
+      "completeness": 10,
+      "country": [
+        "Sweden"
+      ],
+      "dataProvider": [
+        "Kulturparken Småland"
+      ],
+      "dcDescription": [
+        "Dukat 1845/4. Sverige/Norge.\nRegent: Oskar I.\nMotiv: Oskar I / Krönta stora riksvapnet.\nOmskrift: OSCAR SVERIGES NORR GÖTH O VEND KONUNG. / RÄTT OCH SANNING.\nMyntort: Stockholm.\nGravör: Ludvig Persson Lundgren.\nMyntmästare: Alexander Grandinson.\nRand: Refflad.\nStämpelställning: 0 grader.\nGåva från Theodor Cronqvist med son. Testamentarisk gåva\n2004.\nMyntfakta/Kommentar:\nProveniens: Bj. Ahlström mynthandel.\nVikt: 3,48 gram.\nLitteratur: Sveriges mynt (sm) nr 8.",
+        "Dukat 1845/4. Sweden/Norway\nRegent: Oskar I.\nMotif: Oskar I/The Great Weapon of the Krönta.\nTranscript: OSCAR SVERIGES NORR GÖTH O VEND KONUNG. RIGHT AND TRUTH.\nMyntort: Stockholm.\nTomb: Louis Persson Lundgren.\nMaster of Coins: Alexander Grandinson.\nRand: Refflad.\nStamp position: 0 degrees.\nGift from Theodor Cronqvist with Son. A gift for testamentary\n2004.\nCoin Facts/Comment:\nProvenance: Bj. Ahlström coin trading.\nWeight: 3.48 grams.\nLiterature: The Coin of Sweden (sm) No. 8."
+      ],
+      "dcDescriptionLangAware": {
+        "sv": [
+          "Dukat 1845/4. Sverige/Norge.\nRegent: Oskar I.\nMotiv: Oskar I / Krönta stora riksvapnet.\nOmskrift: OSCAR SVERIGES NORR GÖTH O VEND KONUNG. / RÄTT OCH SANNING.\nMyntort: Stockholm.\nGravör: Ludvig Persson Lundgren.\nMyntmästare: Alexander Grandinson.\nRand: Refflad.\nStämpelställning: 0 grader.\nGåva från Theodor Cronqvist med son. Testamentarisk gåva\n2004.\nMyntfakta/Kommentar:\nProveniens: Bj. Ahlström mynthandel.\nVikt: 3,48 gram.\nLitteratur: Sveriges mynt (sm) nr 8."
+        ],
+        "en": [
+          "Dukat 1845/4. Sweden/Norway\nRegent: Oskar I.\nMotif: Oskar I/The Great Weapon of the Krönta.\nTranscript: OSCAR SVERIGES NORR GÖTH O VEND KONUNG. RIGHT AND TRUTH.\nMyntort: Stockholm.\nTomb: Louis Persson Lundgren.\nMaster of Coins: Alexander Grandinson.\nRand: Refflad.\nStamp position: 0 degrees.\nGift from Theodor Cronqvist with Son. A gift for testamentary\n2004.\nCoin Facts/Comment:\nProvenance: Bj. Ahlström coin trading.\nWeight: 3.48 grams.\nLiterature: The Coin of Sweden (sm) No. 8."
+        ]
+      },
+      "dcLanguage": [
+        "sv",
+        "swe"
+      ],
+      "dcLanguageLangAware": {
+        "def": [
+          "sv",
+          "swe"
+        ]
+      },
+      "dcSubjectLangAware": {
+        "sv": [
+          "Penning- och bankväsen",
+          "Samhälle"
+        ],
+        "def": [
+          "Kulturhistoria"
+        ],
+        "en": [
+          "Money and banking",
+          "Society"
+        ]
+      },
+      "dcTitleLangAware": {
+        "sv": [
+          "Mynt"
+        ],
+        "def": [
+          "Mynt"
+        ],
+        "en": [
+          "Coins"
+        ]
+      },
+      "dcTypeLangAware": {
+        "sv": [
+          "Bankväsen (OU 453)",
+          "Mynt",
+          "Object"
+        ],
+        "def": [
+          "Betalningsmedel (OU 436)",
+          "Mynt",
+          "Object",
+          "http://data.europeana.eu/concept/1908"
+        ],
+        "en": [
+          "Banking (OU 453)",
+          "Coins",
+          "Object"
+        ]
+      },
+      "dctermsSpatial": [
+        "Stockholm",
+        "Stockholm",
+        "Stockholm"
+      ],
+      "edmConcept": [
+        "http://data.europeana.eu/concept/1908",
+        "http://data.europeana.eu/concept/1771"
+      ],
+      "edmConceptLabel": [
+        {
+          "def": "Münze"
+        },
+        {
+          "def": "Gold"
+        },
+        {
+          "def": "Kolikko"
+        },
+        {
+          "def": "Kulta"
+        },
+        {
+          "def": "Монета"
+        },
+        {
+          "def": "Золото"
+        },
+        {
+          "def": "Moeda"
+        },
+        {
+          "def": "Ouro"
+        },
+        {
+          "def": "Монета"
+        },
+        {
+          "def": "Злато"
+        },
+        {
+          "def": "Moneta"
+        },
+        {
+          "def": "Auksas"
+        },
+        {
+          "def": "Monēta"
+        },
+        {
+          "def": "Zelts"
+        },
+        {
+          "def": "Kovanica"
+        },
+        {
+          "def": "Zlato"
+        },
+        {
+          "def": "Pièce de monnaie"
+        },
+        {
+          "def": "or"
+        },
+        {
+          "def": "Érme"
+        },
+        {
+          "def": "Arany"
+        },
+        {
+          "def": "Minca"
+        },
+        {
+          "def": "Zlato"
+        },
+        {
+          "def": "Kovanec"
+        },
+        {
+          "def": "Zlato"
+        },
+        {
+          "def": "Bonn"
+        },
+        {
+          "def": "Ór"
+        },
+        {
+          "def": "Moneda"
+        },
+        {
+          "def": "or"
+        },
+        {
+          "def": "Mynt"
+        },
+        {
+          "def": "Guld"
+        },
+        {
+          "def": "Νόμισμα"
+        },
+        {
+          "def": "Χρυσός"
+        },
+        {
+          "def": "Coin"
+        },
+        {
+          "def": "Gold"
+        },
+        {
+          "def": "Moneta"
+        },
+        {
+          "def": "Oro"
+        },
+        {
+          "def": "Moneda"
+        },
+        {
+          "def": "Oro"
+        },
+        {
+          "def": "Münt"
+        },
+        {
+          "def": "Kuld"
+        },
+        {
+          "def": "Mince"
+        },
+        {
+          "def": "Zlato"
+        },
+        {
+          "def": "Txanpon"
+        },
+        {
+          "def": "Urre"
+        },
+        {
+          "def": "Moneta"
+        },
+        {
+          "def": "Złoto"
+        },
+        {
+          "def": "Monedă"
+        },
+        {
+          "def": "Aur"
+        },
+        {
+          "def": "Mønt"
+        },
+        {
+          "def": "Guld"
+        },
+        {
+          "def": "Munt"
+        },
+        {
+          "def": "Goud"
+        },
+        {
+          "def": "Deheb"
+        }
+      ],
+      "edmConceptPrefLabelLangAware": {
+        "de": [
+          "Gold",
+          "Münze"
+        ],
+        "fi": [
+          "Kulta",
+          "Kolikko"
+        ],
+        "ru": [
+          "Золото",
+          "Монета"
+        ],
+        "pt": [
+          "Moeda",
+          "Ouro"
+        ],
+        "bg": [
+          "Злато",
+          "Монета"
+        ],
+        "lt": [
+          "Auksas",
+          "Moneta"
+        ],
+        "lv": [
+          "Monēta",
+          "Zelts"
+        ],
+        "hr": [
+          "Kovanica",
+          "Zlato"
+        ],
+        "fr": [
+          "or",
+          "Pièce de monnaie"
+        ],
+        "hu": [
+          "Arany",
+          "Érme"
+        ],
+        "sk": [
+          "Zlato",
+          "Minca"
+        ],
+        "sl": [
+          "Kovanec",
+          "Zlato"
+        ],
+        "ga": [
+          "Bonn",
+          "Ór"
+        ],
+        "ca": [
+          "Moneda",
+          "or"
+        ],
+        "sv": [
+          "Guld",
+          "Mynt"
+        ],
+        "el": [
+          "Χρυσός",
+          "Νόμισμα"
+        ],
+        "mt": [
+          "Deheb"
+        ],
+        "en": [
+          "Coin",
+          "Gold"
+        ],
+        "it": [
+          "Moneta",
+          "Oro"
+        ],
+        "es": [
+          "Moneda",
+          "Oro"
+        ],
+        "et": [
+          "Kuld",
+          "Münt"
+        ],
+        "cs": [
+          "Mince",
+          "Zlato"
+        ],
+        "eu": [
+          "Txanpon",
+          "Urre"
+        ],
+        "pl": [
+          "Moneta",
+          "Złoto"
+        ],
+        "ro": [
+          "Monedă",
+          "Aur"
+        ],
+        "da": [
+          "Guld",
+          "Mønt"
+        ],
+        "nl": [
+          "Goud",
+          "Munt"
+        ]
+      },
+      "edmDatasetName": [
+        "410_SOCH_kps"
+      ],
+      "edmIsShownAt": [
+        "https://digitaltmuseum.se/021026707843"
+      ],
+      "edmIsShownBy": [
+        "https://mm.dimu.org/image/032yiUvniry7?dimension=1200x1200"
+      ],
+      "edmPreview": [
+        "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fmm.dimu.org%2Fimage%2F032yiUvniry7%3Fdimension%3D1200x1200&type=IMAGE"
+      ],
+      "edmTimespan": [
+        "#1845-01-01%2F1845-01-01",
+        "#1845%2F1845"
+      ],
+      "edmTimespanLabel": [
+        {
+          "def": "1845-01-01/1845-01-01"
+        },
+        {
+          "def": "1845/1845"
+        }
+      ],
+      "edmTimespanLabelLangAware": {
+        "zxx": [
+          "1845-01-01/1845-01-01",
+          "1845/1845"
+        ]
+      },
+      "europeanaCollectionName": [
+        "410_SOCH_kps"
+      ],
+      "europeanaCompleteness": 10,
+      "guid": "https://www.europeana.eu/item/410/S_KPS_object_MK370?utm_source=api&utm_medium=api&utm_campaign=REDACTED",
+      "id": "/410/S_KPS_object_MK370",
+      "index": 0,
+      "language": [
+        "sv"
+      ],
+      "link": "https://api.europeana.eu/record/410/S_KPS_object_MK370.json?wskey=REDACTED",
+      "organizations": [
+        "http://data.europeana.eu/organization/1283",
+        "http://data.europeana.eu/organization/1615"
+      ],
+      "previewNoDistribute": false,
+      "provider": [
+        "Swedish Open Cultural Heritage"
+      ],
+      "rights": [
+        "http://creativecommons.org/licenses/by/4.0/"
+      ],
+      "score": 10.990883,
+      "timestamp": 1788034899883,
+      "timestamp_created": "2020-11-19T15:45:42.876Z",
+      "timestamp_created_epoch": 1605800742876,
+      "timestamp_update": "2020-11-19T15:45:42.876Z",
+      "timestamp_update_epoch": 1605800742876,
+      "title": [
+        "Mynt",
+        "Coins",
+        "Mynt"
+      ],
+      "type": "IMAGE",
+      "ugc": [
+        false
+      ]
+    }
+  ]
+}

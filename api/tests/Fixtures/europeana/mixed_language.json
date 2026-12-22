@@ -1,0 +1,1514 @@
+{
+  "success": true,
+  "itemsCount": 3,
+  "totalResults": 3,
+  "nextCursor": null,
+  "items": [
+    {
+      "completeness": 6,
+      "country": [
+        "Italy"
+      ],
+      "dataProvider": [
+        "University of Bologna"
+      ],
+      "dcCreator": [
+        "http://data.europeana.eu/agent/157820",
+        "Euphronios"
+      ],
+      "dcCreatorLangAware": {
+        "def": [
+          "http://data.europeana.eu/agent/157820"
+        ],
+        "en": [
+          "Euphronios"
+        ]
+      },
+      "dcDescription": [
+        "Interior of a red-figure kylix depicting Herakles"
+      ],
+      "dcDescriptionLangAware": {
+        "en": [
+          "Interior of a red-figure kylix depicting Herakles"
+        ]
+      },
+      "dcSubjectLangAware": {
+        "def": [
+          "http://data.europeana.eu/concept/26",
+          "http://vocab.getty.edu/aat/300234110"
+        ]
+      },
+      "dcTitleLangAware": {
+        "en": [
+          "Painted Kylix"
+        ]
+      },
+      "dcTypeLangAware": {
+        "def": [
+          "http://vocab.getty.edu/aat/300151343"
+        ]
+      },
+      "edmAgent": [
+        "http://data.europeana.eu/agent/157820"
+      ],
+      "edmAgentLabel": [
+        {
+          "def": "Euphronios"
+        },
+        {
+          "def": "Euphronios"
+        },
+        {
+          "def": "Eufronios"
+        },
+        {
+          "def": "Евфроний"
+        },
+        {
+          "def": "Eufrónio"
+        },
+        {
+          "def": "Ефроний"
+        },
+        {
+          "def": "Ευφρόνιος"
+        },
+        {
+          "def": "Euphronios"
+        },
+        {
+          "def": "Eufronije"
+        },
+        {
+          "def": "Eufronio"
+        },
+        {
+          "def": "Euphronios"
+        },
+        {
+          "def": "Eufronios"
+        },
+        {
+          "def": "Eufronios"
+        },
+        {
+          "def": "Eufronios"
+        },
+        {
+          "def": "Eufronios"
+        },
+        {
+          "def": "Euphronios"
+        },
+        {
+          "def": "Eufroni"
+        },
+        {
+          "def": "Euphronius"
+        }
+      ],
+      "edmAgentLabelLangAware": {
+        "de": [
+          "Euphronios"
+        ],
+        "sv": [
+          "Euphronios"
+        ],
+        "fi": [
+          "Eufronios"
+        ],
+        "ru": [
+          "Евфроний"
+        ],
+        "pt": [
+          "Eufrónio"
+        ],
+        "bg": [
+          "Ефроний"
+        ],
+        "el": [
+          "Ευφρόνιος"
+        ],
+        "en": [
+          "Euphronios"
+        ],
+        "hr": [
+          "Eufronije"
+        ],
+        "it": [
+          "Eufronio"
+        ],
+        "fr": [
+          "Euphronios"
+        ],
+        "es": [
+          "Eufronios"
+        ],
+        "cs": [
+          "Eufronios"
+        ],
+        "sk": [
+          "Eufronios"
+        ],
+        "pl": [
+          "Eufronios"
+        ],
+        "da": [
+          "Euphronios"
+        ],
+        "ca": [
+          "Eufroni"
+        ],
+        "nl": [
+          "Euphronius"
+        ]
+      },
+      "edmConcept": [
+        "http://vocab.getty.edu/aat/300053130",
+        "http://vocab.getty.edu/aat/300151343",
+        "http://vocab.getty.edu/aat/300234110",
+        "http://data.europeana.eu/concept/1755",
+        "http://vocab.getty.edu/aat/300010439",
+        "http://vocab.getty.edu/aat/300054216",
+        "http://data.europeana.eu/concept/26"
+      ],
+      "edmConceptLabel": [
+        {
+          "def": "modelagem"
+        },
+        {
+          "def": "Argila"
+        },
+        {
+          "def": "argila"
+        },
+        {
+          "def": "pintura (criação de imagens)"
+        },
+        {
+          "def": "Artefato"
+        },
+        {
+          "def": "boetseren (vormgeven)"
+        },
+        {
+          "def": "keramiek (objectgenre)"
+        },
+        {
+          "def": "archeologische objecten"
+        },
+        {
+          "def": "Klei"
+        },
+        {
+          "def": "klei"
+        },
+        {
+          "def": "schilderen (kunst)"
+        },
+        {
+          "def": "Artefact"
+        },
+        {
+          "def": "modelar"
+        },
+        {
+          "def": "cerámica (object)"
+        },
+        {
+          "def": "objetos arqueológicos"
+        },
+        {
+          "def": "Arcilla"
+        },
+        {
+          "def": "arcilla"
+        },
+        {
+          "def": "pintura (elaboración de imágenes)"
+        },
+        {
+          "def": "Artefacto arqueológico"
+        },
+        {
+          "def": "ceramics (object genre)"
+        },
+        {
+          "def": "archaeological objects"
+        },
+        {
+          "def": "Clay"
+        },
+        {
+          "def": "clay"
+        },
+        {
+          "def": "painting (image-making)"
+        },
+        {
+          "def": "Archaeological artefact"
+        },
+        {
+          "def": "Keramik"
+        },
+        {
+          "def": "archäologisches Objekt"
+        },
+        {
+          "def": "Ton"
+        },
+        {
+          "def": "Artefakt"
+        },
+        {
+          "def": "oggetti di scavo"
+        },
+        {
+          "def": "Argilla"
+        },
+        {
+          "def": "Manufatto"
+        },
+        {
+          "def": "Savi"
+        },
+        {
+          "def": "Artefakti"
+        },
+        {
+          "def": "Глина"
+        },
+        {
+          "def": "Артефакт"
+        },
+        {
+          "def": "Глина"
+        },
+        {
+          "def": "Артефакт"
+        },
+        {
+          "def": "Molis"
+        },
+        {
+          "def": "Archeologinis radinys"
+        },
+        {
+          "def": "Māls"
+        },
+        {
+          "def": "Arheoloģisks artefakts"
+        },
+        {
+          "def": "Glina"
+        },
+        {
+          "def": "Artefakt"
+        },
+        {
+          "def": "Argile"
+        },
+        {
+          "def": "argile"
+        },
+        {
+          "def": "Artefact archéologique"
+        },
+        {
+          "def": "Agyag"
+        },
+        {
+          "def": "Megmunkált tárgy"
+        },
+        {
+          "def": "Íl"
+        },
+        {
+          "def": "Artefakt"
+        },
+        {
+          "def": "Glina"
+        },
+        {
+          "def": "Arheološki artefakt"
+        },
+        {
+          "def": "Cré"
+        },
+        {
+          "def": "Déantán seandálaíochta"
+        },
+        {
+          "def": "Argila"
+        },
+        {
+          "def": "Objecte arqueològic"
+        },
+        {
+          "def": "Lera"
+        },
+        {
+          "def": "Artefakt"
+        },
+        {
+          "def": "Άργιλος"
+        },
+        {
+          "def": "Τέχνεργο"
+        },
+        {
+          "def": "Savi"
+        },
+        {
+          "def": "Artefakt"
+        },
+        {
+          "def": "Jíl"
+        },
+        {
+          "def": "Artefakt"
+        },
+        {
+          "def": "Buztin"
+        },
+        {
+          "def": "Artefaktu arkeologiko"
+        },
+        {
+          "def": "Glina"
+        },
+        {
+          "def": "Artefakt archeologiczny"
+        },
+        {
+          "def": "Argilă"
+        },
+        {
+          "def": "Artefact"
+        },
+        {
+          "def": "Ler"
+        },
+        {
+          "def": "Artefakt"
+        }
+      ],
+      "edmConceptPrefLabelLangAware": {
+        "de": [
+          "Ton",
+          "Artefakt",
+          "Keramik",
+          "archäologisches Objekt"
+        ],
+        "fi": [
+          "Savi",
+          "Artefakti"
+        ],
+        "ru": [
+          "Глина",
+          "Артефакт"
+        ],
+        "pt": [
+          "argila",
+          "pintura (criação de imagens)",
+          "Argila",
+          "modelagem",
+          "Artefato"
+        ],
+        "bg": [
+          "Глина",
+          "Артефакт"
+        ],
+        "lt": [
+          "Molis",
+          "Archeologinis radinys"
+        ],
+        "lv": [
+          "Arheoloģisks artefakts",
+          "Māls"
+        ],
+        "hr": [
+          "Artefakt",
+          "Glina"
+        ],
+        "fr": [
+          "argile",
+          "Artefact archéologique",
+          "Argile"
+        ],
+        "hu": [
+          "Megmunkált tárgy",
+          "Agyag"
+        ],
+        "sk": [
+          "Artefakt",
+          "Íl"
+        ],
+        "sl": [
+          "Arheološki artefakt",
+          "Glina"
+        ],
+        "ga": [
+          "Déantán seandálaíochta",
+          "Cré"
+        ],
+        "ca": [
+          "Objecte arqueològic",
+          "Argila"
+        ],
+        "sv": [
+          "Artefakt",
+          "Lera"
+        ],
+        "el": [
+          "Άργιλος",
+          "Τέχνεργο"
+        ],
+        "en": [
+          "Clay",
+          "ceramics (object genre)",
+          "archaeological objects",
+          "Archaeological artefact",
+          "painting (image-making)",
+          "clay"
+        ],
+        "it": [
+          "Argilla",
+          "Manufatto",
+          "oggetti di scavo"
+        ],
+        "es": [
+          "arcilla",
+          "objetos arqueológicos",
+          "cerámica (object)",
+          "modelar",
+          "Arcilla",
+          "pintura (elaboración de imágenes)",
+          "Artefacto arqueológico"
+        ],
+        "et": [
+          "Artefakt",
+          "Savi"
+        ],
+        "cs": [
+          "Artefakt",
+          "Jíl"
+        ],
+        "eu": [
+          "Buztin",
+          "Artefaktu arkeologiko"
+        ],
+        "pl": [
+          "Glina",
+          "Artefakt archeologiczny"
+        ],
+        "ro": [
+          "Artefact",
+          "Argilă"
+        ],
+        "da": [
+          "Artefakt",
+          "Ler"
+        ],
+        "nl": [
+          "archeologische objecten",
+          "Klei",
+          "klei",
+          "boetseren (vormgeven)",
+          "schilderen (kunst)",
+          "Artefact",
+          "keramiek (objectgenre)"
+        ]
+      },
+      "edmDatasetName": [
+        "369_CARARE_UNIBO"
+      ],
+      "edmIsShownAt": [
+        "https://cmc.byzart.eu/items/show/129197/"
+      ],
+      "edmIsShownBy": [
+        "https://cmc.byzart.eu/files/original/unibo/unibo_europeana_archaeology/003_039_129197_01.jpg"
+      ],
+      "edmPreview": [
+        "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fcmc.byzart.eu%2Ffiles%2Foriginal%2Funibo%2Funibo_europeana_archaeology%2F003_039_129197_01.jpg&type=IMAGE"
+      ],
+      "edmTimespan": [
+        "#0490"
+      ],
+      "edmTimespanLabel": [
+        {
+          "def": "0490"
+        }
+      ],
+      "edmTimespanLabelLangAware": {
+        "zxx": [
+          "0490"
+        ]
+      },
+      "europeanaCollectionName": [
+        "369_CARARE_UNIBO"
+      ],
+      "europeanaCompleteness": 6,
+      "guid": "https://www.europeana.eu/item/369/_129197?utm_source=api&utm_medium=api&utm_campaign=REDACTED",
+      "id": "/369/_129197",
+      "index": 0,
+      "language": [
+        "en"
+      ],
+      "link": "https://api.europeana.eu/record/369/_129197.json?wskey=REDACTED",
+      "organizations": [
+        "http://data.europeana.eu/organization/4471",
+        "http://data.europeana.eu/organization/1617",
+        "http://data.europeana.eu/organization/4302"
+      ],
+      "previewNoDistribute": false,
+      "provider": [
+        "CARARE"
+      ],
+      "rights": [
+        "http://creativecommons.org/licenses/by/4.0/"
+      ],
+      "score": 39.226284,
+      "timestamp": 1788049486510,
+      "timestamp_created": "2020-10-20T03:25:04.617Z",
+      "timestamp_created_epoch": 1603164304617,
+      "timestamp_update": "2021-01-12T16:39:14.037Z",
+      "timestamp_update_epoch": 1610469554037,
+      "title": [
+        "Painted Kylix"
+      ],
+      "type": "IMAGE",
+      "ugc": [
+        false
+      ],
+      "year": [
+        "-490"
+      ]
+    },
+    {
+      "completeness": 9,
+      "country": [
+        "Netherlands"
+      ],
+      "dataProvider": [
+        "Castle Huis Bergh"
+      ],
+      "dcCreator": [
+        "onbekend"
+      ],
+      "dcCreatorLangAware": {
+        "nl": [
+          "onbekend"
+        ]
+      },
+      "dcDescription": [
+        "Schaal, zwart geschilderd, op een trompetvormig voet met aan een zijde een horizontaal geplaatst oor."
+      ],
+      "dcDescriptionLangAware": {
+        "nl": [
+          "Schaal, zwart geschilderd, op een trompetvormig voet met aan een zijde een horizontaal geplaatst oor."
+        ]
+      },
+      "dcTitleLangAware": {
+        "nl": [
+          "Drinkschaal \"Bucchero pesante Kylix\" zwart geschilderd aardewerk, 6e eeuw vóór Chr. Italië"
+        ]
+      },
+      "dcTypeLangAware": {
+        "nl": [
+          "eet- en drinkgerei",
+          "drinkschaal"
+        ]
+      },
+      "dctermsSpatial": [
+        "plaats van vervaardiging",
+        "Italië",
+        "http://data.europeana.eu/place/92"
+      ],
+      "edmDatasetName": [
+        "2021648_DigitaleCollectie_CollectieGelderland"
+      ],
+      "edmIsShownBy": [
+        "https://images.memorix.nl/pgl_khb/thumb/fullsize/2f097bfd-b3a4-086d-fe89-eb97e08d4f8f.jpg"
+      ],
+      "edmPlace": [
+        "http://data.europeana.eu/place/92"
+      ],
+      "edmPlaceAltLabel": [
+        {
+          "def": "Italienische Republik"
+        },
+        {
+          "def": "Italian tasavalta"
+        },
+        {
+          "def": "Итальянская Республика"
+        },
+        {
+          "def": "Republiken Italien"
+        },
+        {
+          "def": "República Italiana"
+        },
+        {
+          "def": "República da Itália"
+        },
+        {
+          "def": "Repubblica Italiana"
+        },
+        {
+          "def": "Италианска република"
+        },
+        {
+          "def": "Ιταλική Δημοκρατία"
+        },
+        {
+          "def": "Repubblika Taljana"
+        },
+        {
+          "def": "Italijos Respublika"
+        },
+        {
+          "def": "Italian Republic"
+        },
+        {
+          "def": "Republic of Italy"
+        },
+        {
+          "def": "Republika Italija"
+        },
+        {
+          "def": "Repubblica Italiana"
+        },
+        {
+          "def": "RI"
+        },
+        {
+          "def": "République italienne"
+        },
+        {
+          "def": "La République italienne"
+        },
+        {
+          "def": "It."
+        },
+        {
+          "def": "Ital."
+        },
+        {
+          "def": "Ita."
+        },
+        {
+          "def": "República Italiana"
+        },
+        {
+          "def": "Itaalia Vabariik"
+        },
+        {
+          "def": "Italská republika"
+        },
+        {
+          "def": "Talianska republika"
+        },
+        {
+          "def": "Italijanska republika"
+        },
+        {
+          "def": "Lepa dežela"
+        },
+        {
+          "def": "Italijanski škorenj"
+        },
+        {
+          "def": "Iodáil"
+        },
+        {
+          "def": "Republica Italiană"
+        },
+        {
+          "def": "Estat Italià"
+        },
+        {
+          "def": "República Italiana"
+        },
+        {
+          "def": "Italiaanse Republiek"
+        },
+        {
+          "def": "Italie"
+        },
+        {
+          "def": "Republiek Italië"
+        }
+      ],
+      "edmPlaceAltLabelLangAware": {
+        "de": [
+          "Italienische Republik"
+        ],
+        "fi": [
+          "Italian tasavalta"
+        ],
+        "ru": [
+          "Итальянская Республика"
+        ],
+        "sv": [
+          "Republiken Italien"
+        ],
+        "pt": [
+          "República Italiana",
+          "República da Itália",
+          "Repubblica Italiana"
+        ],
+        "bg": [
+          "Италианска република"
+        ],
+        "el": [
+          "Ιταλική Δημοκρατία"
+        ],
+        "mt": [
+          "Repubblika Taljana"
+        ],
+        "lt": [
+          "Italijos Respublika"
+        ],
+        "en": [
+          "Italian Republic",
+          "Republic of Italy"
+        ],
+        "hr": [
+          "Republika Italija"
+        ],
+        "it": [
+          "Repubblica Italiana",
+          "RI"
+        ],
+        "fr": [
+          "République italienne",
+          "La République italienne",
+          "It.",
+          "Ital.",
+          "Ita."
+        ],
+        "es": [
+          "República Italiana"
+        ],
+        "et": [
+          "Itaalia Vabariik"
+        ],
+        "cs": [
+          "Italská republika"
+        ],
+        "sk": [
+          "Talianska republika"
+        ],
+        "sl": [
+          "Italijanska republika",
+          "Lepa dežela",
+          "Italijanski škorenj"
+        ],
+        "ga": [
+          "Iodáil"
+        ],
+        "ro": [
+          "Republica Italiană"
+        ],
+        "ca": [
+          "Estat Italià",
+          "República Italiana"
+        ],
+        "nl": [
+          "Italiaanse Republiek",
+          "Italie",
+          "Republiek Italië"
+        ]
+      },
+      "edmPlaceLabel": [
+        {
+          "def": "Italien"
+        },
+        {
+          "def": "Italia"
+        },
+        {
+          "def": "Италия"
+        },
+        {
+          "def": "Italia"
+        },
+        {
+          "def": "Itália"
+        },
+        {
+          "def": "Италия"
+        },
+        {
+          "def": "Italija"
+        },
+        {
+          "def": "Itālija"
+        },
+        {
+          "def": "Italija"
+        },
+        {
+          "def": "Italie"
+        },
+        {
+          "def": "Olaszország"
+        },
+        {
+          "def": "Taliansko"
+        },
+        {
+          "def": "Italija"
+        },
+        {
+          "def": "An Iodáil"
+        },
+        {
+          "def": "Itàlia"
+        },
+        {
+          "def": "Italien"
+        },
+        {
+          "def": "Ιταλία"
+        },
+        {
+          "def": "Italja"
+        },
+        {
+          "def": "Italy"
+        },
+        {
+          "def": "Italia"
+        },
+        {
+          "def": "Italia"
+        },
+        {
+          "def": "Itaalia"
+        },
+        {
+          "def": "Itálie"
+        },
+        {
+          "def": "Italia"
+        },
+        {
+          "def": "Włochy"
+        },
+        {
+          "def": "Italien"
+        },
+        {
+          "def": "Italia"
+        },
+        {
+          "def": "Italië"
+        }
+      ],
+      "edmPlaceLabelLangAware": {
+        "de": [
+          "Italien"
+        ],
+        "no": [
+          "Italia"
+        ],
+        "ru": [
+          "Италия"
+        ],
+        "fi": [
+          "Italia"
+        ],
+        "pt": [
+          "Itália"
+        ],
+        "bg": [
+          "Италия"
+        ],
+        "lt": [
+          "Italija"
+        ],
+        "lv": [
+          "Itālija"
+        ],
+        "hr": [
+          "Italija"
+        ],
+        "fr": [
+          "Italie"
+        ],
+        "hu": [
+          "Olaszország"
+        ],
+        "sk": [
+          "Taliansko"
+        ],
+        "sl": [
+          "Italija"
+        ],
+        "ga": [
+          "An Iodáil"
+        ],
+        "ca": [
+          "Itàlia"
+        ],
+        "sv": [
+          "Italien"
+        ],
+        "el": [
+          "Ιταλία"
+        ],
+        "mt": [
+          "Italja"
+        ],
+        "en": [
+          "Italy"
+        ],
+        "it": [
+          "Italia"
+        ],
+        "es": [
+          "Italia"
+        ],
+        "et": [
+          "Itaalia"
+        ],
+        "cs": [
+          "Itálie"
+        ],
+        "eu": [
+          "Italia"
+        ],
+        "pl": [
+          "Włochy"
+        ],
+        "da": [
+          "Italien"
+        ],
+        "ro": [
+          "Italia"
+        ],
+        "nl": [
+          "Italië"
+        ]
+      },
+      "edmPlaceLatitude": [
+        "42.5"
+      ],
+      "edmPlaceLongitude": [
+        "12.5"
+      ],
+      "edmPreview": [
+        "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fimages.memorix.nl%2Fpgl_khb%2Fthumb%2Ffullsize%2F2f097bfd-b3a4-086d-fe89-eb97e08d4f8f.jpg&type=IMAGE"
+      ],
+      "europeanaCollectionName": [
+        "2021648_DigitaleCollectie_CollectieGelderland"
+      ],
+      "europeanaCompleteness": 9,
+      "guid": "https://www.europeana.eu/item/2021648/resource_document_collectiegelderland_GAURYWLCGO54F3RB4OULIVMHCWH2XCFEIEQOOBPZV6JFRA34NYHA?utm_source=api&utm_medium=api&utm_campaign=REDACTED",
+      "id": "/2021648/resource_document_collectiegelderland_GAURYWLCGO54F3RB4OULIVMHCWH2XCFEIEQOOBPZV6JFRA34NYHA",
+      "index": 0,
+      "language": [
+        "nl"
+      ],
+      "link": "https://api.europeana.eu/record/2021648/resource_document_collectiegelderland_GAURYWLCGO54F3RB4OULIVMHCWH2XCFEIEQOOBPZV6JFRA34NYHA.json?wskey=REDACTED",
+      "organizations": [
+        "http://data.europeana.eu/organization/3329",
+        "http://data.europeana.eu/organization/1605",
+        "http://data.europeana.eu/organization/4359"
+      ],
+      "previewNoDistribute": false,
+      "provider": [
+        "Dutch Collections for Europe"
+      ],
+      "rights": [
+        "http://creativecommons.org/publicdomain/mark/1.0/"
+      ],
+      "score": 25.113117,
+      "timestamp": 1788035802463,
+      "timestamp_created": "2021-06-22T19:21:50.161Z",
+      "timestamp_created_epoch": 1624389710161,
+      "timestamp_update": "2023-12-12T13:08:30.958Z",
+      "timestamp_update_epoch": 1702386510958,
+      "title": [
+        "Drinkschaal \"Bucchero pesante Kylix\" zwart geschilderd aardewerk, 6e eeuw vóór Chr. Italië"
+      ],
+      "type": "IMAGE",
+      "ugc": [
+        false
+      ],
+      "year": [
+        "-300",
+        "-700"
+      ]
+    },
+    {
+      "completeness": 0,
+      "country": [
+        "Netherlands"
+      ],
+      "dataProvider": [
+        "National Archives of the Netherlands"
+      ],
+      "dcCreator": [
+        "Bilsen, Joop van / Anefo"
+      ],
+      "dcCreatorLangAware": {
+        "nl": [
+          "Bilsen, Joop van / Anefo"
+        ]
+      },
+      "dcDescription": [
+        "Tewaterlating tanker \\\"Kylix\\\" bij NDSM te Amsterdam. De doopplechtigheid werd verricht door Lady Hopwood, echtgenote van sir Francis Hopwood, directeur van de Bataafse Petroleum Maatschappij te Londen"
+      ],
+      "dcDescriptionLangAware": {
+        "nl": [
+          "Tewaterlating tanker \\\"Kylix\\\" bij NDSM te Amsterdam. De doopplechtigheid werd verricht door Lady Hopwood, echtgenote van sir Francis Hopwood, directeur van de Bataafse Petroleum Maatschappij te Londen"
+        ]
+      },
+      "dcSubjectLangAware": {
+        "def": [
+          "http://data.beeldengeluid.nl/gtaa/62995"
+        ],
+        "nl": [
+          "scheepsbouw"
+        ]
+      },
+      "dcTypeLangAware": {
+        "def": [
+          "http://data.europeana.eu/concept/48",
+          "Foto"
+        ]
+      },
+      "dctermsSpatial": [
+        "Amsterdam"
+      ],
+      "edmConcept": [
+        "http://data.europeana.eu/concept/48",
+        "http://data.beeldengeluid.nl/gtaa/62995"
+      ],
+      "edmConceptLabel": [
+        {
+          "def": "Fotografie"
+        },
+        {
+          "def": "Фотография"
+        },
+        {
+          "def": "Valokuva"
+        },
+        {
+          "def": "Fotografia"
+        },
+        {
+          "def": "Снимка"
+        },
+        {
+          "def": "Fotografija"
+        },
+        {
+          "def": "Fotografija"
+        },
+        {
+          "def": "Fotoattēls"
+        },
+        {
+          "def": "Photographie"
+        },
+        {
+          "def": "Fénykép"
+        },
+        {
+          "def": "Fotografia"
+        },
+        {
+          "def": "Fotografija"
+        },
+        {
+          "def": "Grianghraf"
+        },
+        {
+          "def": "Fotografia"
+        },
+        {
+          "def": "Fotografi"
+        },
+        {
+          "def": "Fotografija"
+        },
+        {
+          "def": "Φωτογραφία"
+        },
+        {
+          "def": "Photograph"
+        },
+        {
+          "def": "Fotografia"
+        },
+        {
+          "def": "Fotografía"
+        },
+        {
+          "def": "Foto"
+        },
+        {
+          "def": "Fotografie"
+        },
+        {
+          "def": "Argazki"
+        },
+        {
+          "def": "Fotografia"
+        },
+        {
+          "def": "Fotografi"
+        },
+        {
+          "def": "Fotografie"
+        },
+        {
+          "def": "Foto"
+        },
+        {
+          "def": "NDSM"
+        }
+      ],
+      "edmConceptPrefLabelLangAware": {
+        "de": [
+          "Fotografie"
+        ],
+        "ru": [
+          "Фотография"
+        ],
+        "fi": [
+          "Valokuva"
+        ],
+        "pt": [
+          "Fotografia"
+        ],
+        "bg": [
+          "Снимка"
+        ],
+        "lt": [
+          "Fotografija"
+        ],
+        "hr": [
+          "Fotografija"
+        ],
+        "lv": [
+          "Fotoattēls"
+        ],
+        "fr": [
+          "Photographie"
+        ],
+        "hu": [
+          "Fénykép"
+        ],
+        "sk": [
+          "Fotografia"
+        ],
+        "sl": [
+          "Fotografija"
+        ],
+        "ga": [
+          "Grianghraf"
+        ],
+        "ca": [
+          "Fotografia"
+        ],
+        "sv": [
+          "Fotografi"
+        ],
+        "mt": [
+          "Fotografija"
+        ],
+        "el": [
+          "Φωτογραφία"
+        ],
+        "en": [
+          "Photograph"
+        ],
+        "it": [
+          "Fotografia"
+        ],
+        "es": [
+          "Fotografía"
+        ],
+        "et": [
+          "Foto"
+        ],
+        "cs": [
+          "Fotografie"
+        ],
+        "eu": [
+          "Argazki"
+        ],
+        "pl": [
+          "Fotografia"
+        ],
+        "da": [
+          "Fotografi"
+        ],
+        "ro": [
+          "Fotografie"
+        ],
+        "nl": [
+          "NDSM",
+          "Foto"
+        ]
+      },
+      "edmDatasetName": [
+        "1417__Nationaal_Archief"
+      ],
+      "edmIsShownAt": [
+        "http://hdl.handle.net/10648/a937ec52-d0b4-102d-bcf8-003048976d84"
+      ],
+      "edmPreview": [
+        "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fservice.archief.nl%2Fiip%2Fb3%2F01%2Fbc%2F46%2F4a%2F49%2F4b%2F9d%2F97%2F77%2F7d%2Fd8%2F22%2Fb1%2F87%2F33%2F11ca7ccd-c8cb-414c-bd18-9d18b2d071e2.jp2%2Ffull%2Fmax%2F0%2Fdefault.jpg&type=IMAGE"
+      ],
+      "edmTimespan": [
+        "#1955-07-09",
+        "http://data.europeana.eu/timespan/20"
+      ],
+      "edmTimespanLabel": [
+        {
+          "def": "1955-07-09"
+        },
+        {
+          "def": "20. Jahrhundert"
+        },
+        {
+          "def": "XX век"
+        },
+        {
+          "def": "1900-luku"
+        },
+        {
+          "def": "Século XX"
+        },
+        {
+          "def": "20 век"
+        },
+        {
+          "def": "XX amžius"
+        },
+        {
+          "def": "20. gadsimts"
+        },
+        {
+          "def": "20. stoljeće"
+        },
+        {
+          "def": "XXe siècle"
+        },
+        {
+          "def": "20. század"
+        },
+        {
+          "def": "20. storočie"
+        },
+        {
+          "def": "20. stoletje"
+        },
+        {
+          "def": "20ú haois"
+        },
+        {
+          "def": "Segle XX"
+        },
+        {
+          "def": "1900-talet"
+        },
+        {
+          "def": "20ός αιώνας"
+        },
+        {
+          "def": "20th century"
+        },
+        {
+          "def": "XX secolo"
+        },
+        {
+          "def": "Siglo XX"
+        },
+        {
+          "def": "20. sajand"
+        },
+        {
+          "def": "XX. mendea"
+        },
+        {
+          "def": "20. století"
+        },
+        {
+          "def": "XX wiek"
+        },
+        {
+          "def": "Secolul al XX-lea"
+        },
+        {
+          "def": "20. århundrede"
+        },
+        {
+          "def": "20e eeuw"
+        },
+        {
+          "def": "http://www.wikidata.org/entity/Q6927"
+        },
+        {
+          "def": "http://id.loc.gov/authorities/names/sh85139020"
+        },
+        {
+          "def": "http://id.loc.gov/authorities/names/sh2002012476"
+        },
+        {
+          "def": "http://data.bnf.fr/ark:/12148/cb11975995h"
+        },
+        {
+          "def": "http://www.idref.fr/086305646/id"
+        },
+        {
+          "def": "http://id.nlm.nih.gov/mesh/D049673"
+        },
+        {
+          "def": "https://www.freebase.com/m/089_x"
+        },
+        {
+          "def": "https://g.co/kg/m/089_x"
+        },
+        {
+          "def": "http://id.nlm.nih.gov/mesh/K01.400.504.968"
+        },
+        {
+          "def": "http://vocab.getty.edu/aat/300404514"
+        },
+        {
+          "def": "http://id.worldcat.org/fast/1159810"
+        },
+        {
+          "def": "http://dbpedia.org/resource/20th_century"
+        }
+      ],
+      "edmTimespanLabelLangAware": {
+        "de": [
+          "20. Jahrhundert"
+        ],
+        "ru": [
+          "XX век"
+        ],
+        "fi": [
+          "1900-luku"
+        ],
+        "pt": [
+          "Século XX"
+        ],
+        "bg": [
+          "20 век"
+        ],
+        "lt": [
+          "XX amžius"
+        ],
+        "lv": [
+          "20. gadsimts"
+        ],
+        "hr": [
+          "20. stoljeće"
+        ],
+        "fr": [
+          "XXe siècle"
+        ],
+        "hu": [
+          "20. század"
+        ],
+        "sk": [
+          "20. storočie"
+        ],
+        "sl": [
+          "20. stoletje"
+        ],
+        "ga": [
+          "20ú haois"
+        ],
+        "ca": [
+          "Segle XX"
+        ],
+        "sv": [
+          "1900-talet"
+        ],
+        "el": [
+          "20ός αιώνας"
+        ],
+        "en": [
+          "20th century"
+        ],
+        "it": [
+          "XX secolo"
+        ],
+        "es": [
+          "Siglo XX"
+        ],
+        "et": [
+          "20. sajand"
+        ],
+        "eu": [
+          "XX. mendea"
+        ],
+        "cs": [
+          "20. století"
+        ],
+        "zxx": [
+          "1955-07-09"
+        ],
+        "pl": [
+          "XX wiek"
+        ],
+        "ro": [
+          "Secolul al XX-lea"
+        ],
+        "da": [
+          "20. århundrede"
+        ],
+        "nl": [
+          "20e eeuw"
+        ]
+      },
+      "europeanaCollectionName": [
+        "1417__Nationaal_Archief"
+      ],
+      "europeanaCompleteness": 0,
+      "guid": "https://www.europeana.eu/item/1417/https___archief_nl_id_foto_a937ec52_d0b4_102d_bcf8_003048976d84?utm_source=api&utm_medium=api&utm_campaign=REDACTED",
+      "id": "/1417/https___archief_nl_id_foto_a937ec52_d0b4_102d_bcf8_003048976d84",
+      "index": 0,
+      "language": [
+        "nl"
+      ],
+      "link": "https://api.europeana.eu/record/1417/https___archief_nl_id_foto_a937ec52_d0b4_102d_bcf8_003048976d84.json?wskey=REDACTED",
+      "organizations": [
+        "http://data.europeana.eu/organization/2618",
+        "http://data.europeana.eu/organization/1605"
+      ],
+      "previewNoDistribute": false,
+      "provider": [
+        "Dutch Collections for Europe"
+      ],
+      "rights": [
+        "http://creativecommons.org/publicdomain/mark/1.0/"
+      ],
+      "score": 7.1309547,
+      "timestamp": 1787970881671,
+      "timestamp_created": "2026-01-14T13:28:00.441Z",
+      "timestamp_created_epoch": 1768397280441,
+      "timestamp_update": "2026-01-14T13:28:00.441Z",
+      "timestamp_update_epoch": 1768397280441,
+      "title": [
+        "Tewaterlating tanker \\\"Kylix\\\" bij NDSM te Amsterdam. De doopplechtigheid werd verricht door Lady Hopwood, echtgenote van sir Francis Hopwood, directeur van de Bataafse Petroleum Maatschappij te Londen"
+      ],
+      "type": "IMAGE",
+      "ugc": [
+        false
+      ]
+    }
+  ]
+}

@@ -11,10 +11,10 @@ To satisfy the course evaluation criteria (real OOP, reusable abstractions, and 
   * `GameSessionService` — Manages Redis game sessions, `withLock()` concurrency guard (`Cache::lock`), answer validation, and round advancement.
   * `GameCompletionService` — Persists completed member game summaries to MySQL idempotently via `firstOrCreate(['session_uuid' => ...])`.
   * `DashboardService` — Computes the 4 KPI cards, Last 5 Games list, and Leaderboard rankings directly from `games`.
-  * `EuropeanaClientInterface` / `EuropeanaClient` — Bound in the service container for easy Pest mocking (`Http::fake()`).
+  * `EuropeanaClient` — implements `App\Contracts\EuropeanaClientInterface`, bound in the service container so tests swap in `Tests\Fakes\FakeEuropeanaClient` (and `Http::fake()` for the client's own tests).
   * `ImageAvailabilityChecker` — Validates image URLs concurrently via `Http::pool()` with a `GET Range: bytes=0-0` fallback on `403`/`405`.
   * `EuropeanaSyncService` — Coordinates fetching, filtering, image checking, and inserting `status = 'pending'` records without touching existing rows.
-* **Repositories (`app/Repositories/`):** The **only** layer that queries or persists data through Eloquent. Interfaces live in `app/Repositories/Contracts/` and are bound in a service provider, so Services can be unit-tested with mocked repositories.
+* **Repositories (`app/Repositories/`):** The **only** layer that queries or persists data through Eloquent. Plain `final` classes without interfaces, one per model, each touching only its own table. Services are tested with the real repositories against the `years_apart_testing` database.
 * **DTOs:** Carry structured data between Controllers, Services and Repositories instead of loose arrays.
 * **Layer rules:** Services never use HTTP or API Platform classes (`Request`, `JsonResource`, `ApiPlatform\*`). Eloquent models are never annotated with `#[ApiResource]`. Models only represent database entities.
 * **API Resources (`app/Http/Resources/`):** Laravel `JsonResource` classes (not an API Platform concept). They control exact JSON payloads—ensuring artifact `year`, `material`, `description`, and attribution are **never** leaked before the player submits an answer.
@@ -82,7 +82,7 @@ To satisfy the course evaluation criteria (real OOP, reusable abstractions, and 
 Gameplay **never** calls Europeana live. All artifacts are imported manually and reviewed before entering the active game pool.
 
 1. **Single-Request Rich Search:**
-   `EuropeanaClient` queries `GET https://api.europeana.eu/record/v2/search.json` with `wskey={EUROPEANA_API_KEY}`, `query={keyword}`, `qf=TYPE:IMAGE`, `media=true`, `reusability=open`, `profile=rich`, `cursor=*`, `rows={15..30}`.
+   `EuropeanaClient` queries `GET https://api.europeana.eu/record/v2/search.json` with `wskey={EUROPEANA_API_KEY}`, `query={keyword}`, `qf=TYPE:IMAGE`, `media=true`, `reusability=open`, `profile=rich`, `cursor=*`, `rows={1..100}`.
 2. **Language & Date Parsing:**
    Prefers `dcTitleLangAware` and `dcDescriptionLangAware` (`en` → `en` → fallback) and stores originals in `title_original` / `description_original` plus raw date in `date_raw`. Discards wide/ambiguous ranges and year `0`. Commit 2–3 real Europeana JSON fixtures in `api/tests/Fixtures/` to unit-test BCE/CE parsing.
 3. **Concurrent Image Validation:**
@@ -90,7 +90,7 @@ Gameplay **never** calls Europeana live. All artifacts are imported manually and
 4. **Review Gate (`status = 'pending'`):**
    New records are inserted with `status = 'pending'`. Existing `europeana_id` rows (including `rejected` ones) are **never** overwritten or re-imported.
 5. **Dual Trigger:**
-   Both the Filament Import modal (15–30 items per click, synchronous) and `php artisan europeana:sync` invoke `EuropeanaSyncService`.
+   Both the Filament Import modal (1–100 items per click, default 15, synchronous) and `php artisan europeana:sync` invoke `EuropeanaSyncService`.
 
 ---
 

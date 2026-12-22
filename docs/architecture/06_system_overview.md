@@ -48,7 +48,7 @@ flowchart TB
     LaravelAPI --> MySQL
     LaravelAPI --> Redis
     Filament --> MySQL
-    Filament -- "Manual Sync (Batch 15-30)" --> Europeana
+    Filament -- "Manual Sync (Batch 1-100)" --> Europeana
     LaravelAPI -- "OAuth Redirect/Callback" --> GitHubOAuth
 ```
 

@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace App\Models;
 
 use Database\Factories\UserFactory;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Models\Contracts\HasName;
+use Filament\Panel;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -17,7 +20,7 @@ use Illuminate\Notifications\Notifiable;
  */
 #[Fillable(['nickname', 'email', 'password', 'github_id'])]
 #[Hidden(['password', 'remember_token', 'is_admin', 'github_id'])]
-class User extends Authenticatable
+class User extends Authenticatable implements FilamentUser, HasName
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
@@ -54,11 +57,18 @@ class User extends Authenticatable
     }
 
     /**
-     * Whether the user may open the hidden admin panel.
-     * Wired into Filament's FilamentUser::canAccessPanel() once Filament is installed.
+     * Only administrators may open the hidden Filament panel at /admin.
      */
-    public function canAccessAdmin(): bool
+    public function canAccessPanel(Panel $panel): bool
     {
-        return (bool) $this->is_admin;
+        return $this->is_admin === true;
+    }
+
+    /**
+     * The name Filament shows for this user.
+     */
+    public function getFilamentName(): string
+    {
+        return $this->nickname;
     }
 }
