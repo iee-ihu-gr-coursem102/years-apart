@@ -1,37 +1,53 @@
 import { useEffect, useState } from 'react'
+import Navbar from './components/layout/Navbar.jsx';
+import { Routes, Route, Link } from 'react-router';
+import ProtectedRoute from './components/layout/ProtectedRoute.jsx';
+import GuestRoute from './components/layout/GuestRoute.jsx';
+import { setRateLimitedHandler, setUnauthorizedHandler } from './api/http'
+import Toast from './components/common/Toast'
+import PageContainer from './components/common/PageContainer.jsx'
 
-// Temporary SCRUM-32 smoke-test screen: confirms the Vite proxy reaches the
-// Laravel API (and through it MySQL + Redis). Replaced by real routes later.
 export default function App() {
-  const [health, setHealth] = useState(null)
-  const [error, setError] = useState(null)
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const [toastMessage, setToastMessage] = useState('')
 
   useEffect(() => {
-    fetch('/api/health', { headers: { Accept: 'application/json' } })
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
-      .then(setHealth)
-      .catch((err) => setError(err.message))
+    setRateLimitedHandler(setToastMessage)
+    setUnauthorizedHandler(() => setIsAuthenticated(false))
+    return () => {
+        setRateLimitedHandler(null)
+        setUnauthorizedHandler(null)
+    }
   }, [])
 
   return (
-    <main className="min-h-screen bg-stone-100 text-stone-800 flex items-center justify-center p-6">
-      <section className="w-full max-w-md rounded-2xl bg-white p-8 shadow">
-        <h1 className="text-3xl font-bold">Years Apart</h1>
-        <p className="mt-1 text-stone-500">Local development stack</p>
+    <>
+      <Navbar isAuthenticated={isAuthenticated} onLogout={() => setIsAuthenticated(false)}/>
+        <Toast message={toastMessage} onClose={() => setToastMessage('')} />
+      <PageContainer>
+        <Routes>
+          <Route path="/" element={<h2>Home</h2>} />
+          <Route path="/quick-play" element={<h2>Quick Play</h2>} />
 
-        {error && <p className="mt-6 text-red-700">API unreachable: {error}</p>}
-        {!health && !error && <p className="mt-6 animate-pulse">Checking API…</p>}
-        {health && (
-          <dl className="mt-6 grid grid-cols-2 gap-y-2">
-            {Object.entries(health).map(([key, value]) => (
-              <div key={key} className="contents">
-                <dt className="font-medium capitalize">{key}</dt>
-                <dd className="text-right font-mono">{String(value)}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-      </section>
-    </main>
+          <Route element={<GuestRoute isAuthenticated={isAuthenticated} />}>
+            <Route path="/auth" element={<h2>Login / Register</h2>} />
+          </Route>
+
+          <Route element={<ProtectedRoute isAuthenticated={isAuthenticated} />}>
+            <Route path="/profile" element={<h2>Profile</h2>} />
+            <Route path="/categories" element={<h2>Categories</h2>} />
+            <Route path="/dashboard" element={<h2>Dashboard</h2>} />
+            <Route path="/play/:slug" element={<h2>Play</h2>} />
+          </Route>
+
+          <Route path="*" element={
+            <div>
+              <h2>Page not found</h2>
+              <Link to="/">Back to home</Link>
+            </div>
+          } />
+        </Routes>
+      </PageContainer>
+    </>
   )
 }
