@@ -49,12 +49,11 @@ final class UserEndpoints implements DocumentsEndpoints
 
         return [
             'type' => 'object',
-            'required' => ['id', 'name', 'email'],
+            'required' => ['id', 'nickname', 'email'],
             'properties' => [
                 'id' => ['type' => 'integer', 'example' => 42],
-                'name' => ['type' => 'string', 'example' => 'Ada'],
+                'nickname' => ['type' => 'string', 'example' => 'Ada'],
                 'email' => ['type' => 'string', 'format' => 'email', 'example' => 'ada@example.com'],
-                'email_verified_at' => ['type' => ['string', 'null'], 'format' => 'date-time'],
                 'created_at' => $timestamp,
                 'updated_at' => $timestamp,
             ],
