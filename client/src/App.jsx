@@ -1,39 +1,45 @@
 import { useEffect, useState } from 'react'
-import Navbar from './components/layout/Navbar.jsx';
-import { Routes, Route, Link } from 'react-router';
-import ProtectedRoute from './components/layout/ProtectedRoute.jsx';
-import GuestRoute from './components/layout/GuestRoute.jsx';
-import { setRateLimitedHandler, setUnauthorizedHandler } from './api/http'
-import Toast from './components/common/Toast'
+import { Routes, Route, Link } from 'react-router'
+import Navbar from './components/layout/Navbar.jsx'
+import ProtectedRoute from './components/layout/ProtectedRoute.jsx'
+import GuestRoute from './components/layout/GuestRoute.jsx'
+import Toast from './components/common/Toast.jsx'
 import PageContainer from './components/common/PageContainer.jsx'
+import HomePage from './pages/HomePage.jsx'
+import AuthPage from './pages/AuthPage.jsx'
+import { setRateLimitedHandler, setUnauthorizedHandler } from './api/http.js'
+import { useAuth } from './hooks/useAuth.js'
 
 export default function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const { isAuthenticated, isLoading, logout, setUser } = useAuth()
   const [toastMessage, setToastMessage] = useState('')
+
+  // null tells the route guards that we don't know yet who the user is
+  const authStatus = isLoading ? null : isAuthenticated
 
   useEffect(() => {
     setRateLimitedHandler(setToastMessage)
-    setUnauthorizedHandler(() => setIsAuthenticated(false))
+    setUnauthorizedHandler(() => setUser(null))
     return () => {
-        setRateLimitedHandler(null)
-        setUnauthorizedHandler(null)
+      setRateLimitedHandler(null)
+      setUnauthorizedHandler(null)
     }
-  }, [])
+  }, [setUser])
 
   return (
     <>
-      <Navbar isAuthenticated={isAuthenticated} onLogout={() => setIsAuthenticated(false)}/>
-        <Toast message={toastMessage} onClose={() => setToastMessage('')} />
+      <Navbar isAuthenticated={isAuthenticated} onLogout={logout} />
+      <Toast message={toastMessage} onClose={() => setToastMessage('')} />
       <PageContainer>
         <Routes>
-          <Route path="/" element={<h2>Home</h2>} />
+          <Route path="/" element={<HomePage />} />
           <Route path="/quick-play" element={<h2>Quick Play</h2>} />
 
-          <Route element={<GuestRoute isAuthenticated={isAuthenticated} />}>
-            <Route path="/auth" element={<h2>Login / Register</h2>} />
+          <Route element={<GuestRoute isAuthenticated={authStatus} />}>
+            <Route path="/auth" element={<AuthPage />} />
           </Route>
 
-          <Route element={<ProtectedRoute isAuthenticated={isAuthenticated} />}>
+          <Route element={<ProtectedRoute isAuthenticated={authStatus} />}>
             <Route path="/profile" element={<h2>Profile</h2>} />
             <Route path="/categories" element={<h2>Categories</h2>} />
             <Route path="/dashboard" element={<h2>Dashboard</h2>} />
