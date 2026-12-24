@@ -7,7 +7,7 @@ export default function Navbar({ isAuthenticated = false, onLogout }) {
             <Link to="/" className="font-heading font-bold text-xl text-aegean">
                 Years Apart
             </Link>
-            <div className="flex flex-wrap justify-center gap-4 items-center">
+            <div className={`flex flex-wrap justify-center gap-4 items-center ${isAuthenticated === null ? 'invisible' : ''}`}>
                 {isAuthenticated ? (
                     <>
                         <Link to="/categories" className={linkClass}>
