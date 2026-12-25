@@ -13,8 +13,8 @@ const githubErrors = {
 }
 
 export default function AuthPage() {
-  const [tab, setTab] = useState('login')
   const [searchParams] = useSearchParams()
+  const [tab, setTab] = useState(searchParams.get('tab') === 'register' ? 'register' : 'login')
   const errorCode = searchParams.get('error')
   const githubError = errorCode ? (githubErrors[errorCode] ?? githubErrors.github_failed) : null
 
