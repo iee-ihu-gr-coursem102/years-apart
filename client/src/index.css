@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Caesar Dressing";
+  src: url("/fonts/caesar-dressing.woff2") format("woff2");
+  font-display: swap;
+}
+
 @theme {
   --color-papyrus: #F7F4EE;
   --color-ochre: #C58B3B;
@@ -12,6 +18,7 @@
   --color-wrong: #B83B2B;
   --color-warning: #8A5A10;
   --font-heading: "Merriweather", serif;
+  --font-ancient: "Caesar Dressing", serif;
   --font-sans: "Inter Variable", system-ui, sans-serif;
   --shadow-hard: 5px 5px 0 #1F2428;
   --shadow-hard-soft: 6px 6px 0 rgb(31 36 40 / 0.3);
