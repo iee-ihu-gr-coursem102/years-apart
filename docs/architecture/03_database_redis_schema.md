@@ -89,7 +89,7 @@ Instead of running `ORDER BY RAND()` on every round, `DeckBuilder` builds all 10
 
 1. Load `(id, category_id, year)` for all `status = 'approved'` artifacts in the requested scope (single category or all categories).
 2. Group rows by `category_id` and shuffle each group.
-3. Loop 10 times: pick a random group with $\ge 2$ unused items, pop `$a`, and find `$b` in the **same category** where `abs($a->year - $b->year) >= config('game.min_year_gap')`.
+3. Loop 10 times: pick a random category, then two random unused items of it where `abs($a->year - $b->year) >= config('game.min_year_gap')`. Accept them only if the items left can still fill the remaining rounds; otherwise try another pair. This way a deck is never refused when 10 valid pairs exist.
 4. If 10 valid pairs cannot be formed, throw `NotEnoughArtifactsException` (`422`).
 5. Store the immutable 10-pair `deck` in Redis. Uniqueness and the same-category rule are guaranteed by construction—no `seen_artifact_ids` list or cross-category fallback is needed.
 
