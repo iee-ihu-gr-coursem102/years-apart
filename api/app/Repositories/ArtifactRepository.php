@@ -52,4 +52,23 @@ final class ArtifactRepository
     {
         return Artifact::query()->where('category_id', $categoryId)->exists();
     }
+
+    /**
+     * @return list<array{id: int, category_id: int, year: int}>
+     */
+    public function approvedCandidates(?int $categoryId = null): array
+    {
+        $query = Artifact::query()->approved()->whereNotNull('year');
+
+        if ($categoryId !== null) {
+            $query->where('category_id', $categoryId);
+        }
+
+        return $query->get(['id', 'category_id', 'year'])
+            ->map(fn (Artifact $artifact): array => [
+                'id' => (int) $artifact->id,
+                'category_id' => (int) $artifact->category_id,
+                'year' => (int) $artifact->year,
+            ])->all();
+    }
 }
