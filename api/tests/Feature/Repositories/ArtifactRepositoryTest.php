@@ -19,7 +19,7 @@ it('returns only approved artifacts with lightweight candidate fields', function
         'category_id' => $approved->category_id,
     ]);
 
-    $candidates = (new ArtifactRepository)->approvedCandidates();
+    $candidates = (new ArtifactRepository)->approvedCandidates([$approved->category_id]);
 
     expect($candidates)->toBe([
         [
@@ -43,7 +43,7 @@ it('returns approved candidates only from the requested category', function () {
         'category_id' => $otherCategory->id,
     ]);
 
-    $candidates = (new ArtifactRepository)->approvedCandidates($category->id);
+    $candidates = (new ArtifactRepository)->approvedCandidates([$category->id]);
 
     expect($candidates)->toBe([
         [

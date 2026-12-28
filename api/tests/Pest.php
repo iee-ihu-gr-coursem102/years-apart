@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+use App\Models\Artifact;
+use App\Models\Category;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Factories\Sequence;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Testing\TestResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -79,4 +83,46 @@ function fromSpa(?string $sessionId = null): TestCase
 function sessionIdOf(TestResponse $response): string
 {
     return $response->getCookie(config('session.cookie'))->getValue();
+}
+
+/*
+|--------------------------------------------------------------------------
+| Game helpers
+|--------------------------------------------------------------------------
+*/
+
+/**
+ * A category whose approved artifacts are all at least 20 years apart, so any two of them make a valid pair.
+ */
+function categoryWithArtifacts(int $approved = 20): Category
+{
+    $category = Category::factory()->create();
+
+    Artifact::factory()->approved()->for($category)->count($approved)
+        ->sequence(fn (Sequence $sequence): array => ['year' => -190 + 25 * $sequence->index])
+        ->create();
+
+    return $category;
+}
+
+/**
+ * The older or the newer artifact of the current pair.
+ *
+ * @param  TestResponse<Response>  $game
+ */
+function artifactIn(TestResponse $game, bool $older = true): int
+{
+    $artifacts = Artifact::query()->findMany($game->json('data.current_pair.*.id'))->sortBy('year');
+
+    return $older ? $artifacts->first()->id : $artifacts->last()->id;
+}
+
+/**
+ * The next requests come from another member. Sanctum remembers the first user of a test, so it must forget them.
+ */
+function asAnotherMember(): TestCase
+{
+    app('auth')->forgetGuards();
+
+    return test()->actingAs(User::factory()->create());
 }

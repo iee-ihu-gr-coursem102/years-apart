@@ -101,14 +101,14 @@ it('saves a new member game as a Redis hash for one hour', function () {
         ->and(secondsLeft($state->token))->toBeGreaterThan(3590)->toBeLessThanOrEqual(3600);
 });
 
-it('returns the first round of a new guest game without the pairs of the next rounds', function () {
+it('returns the first round of a new guest game without the pair of any other round', function () {
     $deck = gameDeck();
 
     $state = startGuestGame($deck);
 
     expect(get_object_vars($state))->toBe([
         'token' => $state->token, 'mode' => GameMode::Quick, 'categoryId' => null, 'round' => 1, 'totalRounds' => 10, 'score' => 0,
-        'correct' => 0, 'status' => GameStatus::Active, 'currentPair' => $deck[0], 'answered' => false, 'lastResult' => null,
+        'correct' => 0, 'status' => GameStatus::Active, 'currentPair' => $deck[0], 'nextPair' => [], 'answered' => false, 'lastResult' => null,
     ]);
 });
 
@@ -131,13 +131,13 @@ it('gives 100 points for the older artifact and saves the result', function () {
     $deck = gameDeck();
     $token = startGuestGame($deck)->token;
 
-    $result = games()->answer($token, $deck[0][0], null);
+    $state = games()->answer($token, $deck[0][0], null);
 
-    expect(get_object_vars($result))->toBe([
-        'isCorrect' => true, 'correctArtifactId' => $deck[0][0], 'score' => 100, 'correct' => 1, 'gameCompleted' => false,
+    expect($state->nextPair)->toBe($deck[1])->and(get_object_vars($state->lastResult))->toBe([
+        'isCorrect' => true, 'correctArtifactId' => $deck[0][0], 'chosenArtifactId' => $deck[0][0], 'score' => 100, 'correct' => 1, 'gameCompleted' => false,
     ])->and(savedGame($token))->toMatchArray([
         'round' => '1', 'score' => '100', 'correct' => '1', 'answered' => '1', 'status' => 'active', 'deck' => json_encode($deck),
-        'last_result' => json_encode(['is_correct' => true, 'correct_artifact_id' => $deck[0][0], 'score' => 100, 'correct' => 1, 'game_completed' => false]),
+        'last_result' => json_encode(['is_correct' => true, 'correct_artifact_id' => $deck[0][0], 'chosen_artifact_id' => $deck[0][0], 'score' => 100, 'correct' => 1, 'game_completed' => false]),
     ]);
 });
 
@@ -145,10 +145,11 @@ it('gives no points for the newer artifact and reveals the older one', function 
     $deck = gameDeck();
     $token = startGuestGame($deck)->token;
 
-    $result = games()->answer($token, $deck[0][1], null);
+    $result = games()->answer($token, $deck[0][1], null)->lastResult;
 
     expect($result->isCorrect)->toBeFalse()
         ->and($result->correctArtifactId)->toBe($deck[0][0])
+        ->and($result->chosenArtifactId)->toBe($deck[0][1])
         ->and(savedGame($token))->toMatchArray(['score' => '0', 'correct' => '0', 'answered' => '1']);
 });
 
@@ -156,7 +157,7 @@ it('finds the older artifact in either position, before and after year 1', funct
     $pair = array_map(fn (int $year): int => Artifact::factory()->create(['year' => $year])->id, [$first, $second]);
     $token = startGuestGame([$pair])->token;
 
-    expect(games()->answer($token, $pair[0], null)->correctArtifactId)->toBe($pair[$olderPosition]);
+    expect(games()->answer($token, $pair[0], null)->lastResult->correctArtifactId)->toBe($pair[$olderPosition]);
 })->with([
     'both BCE' => [-400, -478, 1],
     'BCE and CE' => [-100, 100, 0],
@@ -206,7 +207,8 @@ it('completes the game with the answer of round 10 and keeps it for five minutes
     expect($state->status)->toBe(GameStatus::Completed)
         ->and([$state->round, $state->score, $state->correct])->toBe([10, 1000, 10])
         ->and($state->lastResult->gameCompleted)->toBeTrue()
-        ->and(games()->answer($token, $deck[9][1], null))->toEqual($state->lastResult)
+        ->and(games()->answer($token, $deck[9][1], null))->toEqual($state)
+        ->and($state->nextPair)->toBe([])
         ->and(secondsLeft($token))->toBeGreaterThan(290)->toBeLessThanOrEqual(300);
     expect(fn () => games()->next($token, null))->toThrow(GameAlreadyCompletedException::class);
 });
@@ -214,12 +216,12 @@ it('completes the game with the answer of round 10 and keeps it for five minutes
 it('resumes an answered round with its result', function () {
     $deck = gameDeck();
     $token = startMemberGame($deck)->token;
-    $result = games()->answer($token, $deck[0][1], 42);
+    $answered = games()->answer($token, $deck[0][1], 42);
 
     $state = games()->snapshot($token, 42);
 
     expect($state->answered)->toBeTrue()
-        ->and($state->lastResult)->toEqual($result)
+        ->and($state)->toEqual($answered)
         ->and($state->currentPair)->toBe($deck[0]);
 });
 

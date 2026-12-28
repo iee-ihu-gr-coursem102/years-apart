@@ -66,7 +66,7 @@ final class GameSessionService
     }
 
     /**
-     * A second answer in the same round returns the first result again and changes nothing. The answer of the final round
+     * Returns the state with the result. A second answer in the same round returns the first result again and changes nothing. The answer of the final round
      * also saves a member game in MySQL. If that fails, repeating the answer tries it again.
      *
      * @throws GameSessionNotFoundException
@@ -74,16 +74,16 @@ final class GameSessionService
      * @throws ArtifactNotInRoundException
      * @throws LockTimeoutException
      */
-    public function answer(string $token, int $chosenArtifactId, ?int $userId): AnswerResult
+    public function answer(string $token, int $chosenArtifactId, ?int $userId): GameSessionState
     {
-        return $this->withLock($token, function () use ($token, $chosenArtifactId, $userId): AnswerResult {
+        return $this->withLock($token, function () use ($token, $chosenArtifactId, $userId): GameSessionState {
             $session = $this->answerOnce($this->sessionOf($token, $userId), $chosenArtifactId);
 
             if ($session->isCompleted()) {
                 $this->completions->complete($session);
             }
 
-            return $session->lastResult;
+            return $session->state();
         });
     }
 
@@ -174,6 +174,7 @@ final class GameSessionService
         return new AnswerResult(
             isCorrect: $isCorrect,
             correctArtifactId: $olderId,
+            chosenArtifactId: $chosenArtifactId,
             score: $session->score + ($isCorrect ? config('game.points_per_correct_answer') : 0),
             correct: $session->correct + (int) $isCorrect,
             gameCompleted: $session->isFinalRound(),

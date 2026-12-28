@@ -12,6 +12,7 @@ final readonly class AnswerResult
     public function __construct(
         public bool $isCorrect,
         public int $correctArtifactId,
+        public int $chosenArtifactId,
         public int $score,
         public int $correct,
         public bool $gameCompleted,
@@ -24,6 +25,7 @@ final readonly class AnswerResult
         return new self(
             $data['is_correct'],
             $data['correct_artifact_id'],
+            $data['chosen_artifact_id'],
             $data['score'],
             $data['correct'],
             $data['game_completed'],
@@ -35,6 +37,7 @@ final readonly class AnswerResult
         return json_encode([
             'is_correct' => $this->isCorrect,
             'correct_artifact_id' => $this->correctArtifactId,
+            'chosen_artifact_id' => $this->chosenArtifactId,
             'score' => $this->score,
             'correct' => $this->correct,
             'game_completed' => $this->gameCompleted,

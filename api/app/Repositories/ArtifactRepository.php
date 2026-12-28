@@ -86,22 +86,43 @@ final class ArtifactRepository
     }
 
     /**
+     * @return array<int, int> category ID => number of approved artifacts
+     */
+    public function approvedCountsByCategory(): array
+    {
+        return Artifact::query()
+            ->approved()
+            ->groupBy('category_id')
+            ->selectRaw('category_id, COUNT(*) AS approved_count')
+            ->pluck('approved_count', 'category_id')
+            ->all();
+    }
+
+    /**
+     * @param  list<int>  $categoryIds
      * @return list<array{id: int, category_id: int, year: int}>
      */
-    public function approvedCandidates(?int $categoryId = null): array
+    public function approvedCandidates(array $categoryIds): array
     {
-        $query = Artifact::query()->approved()->whereNotNull('year');
-
-        if ($categoryId !== null) {
-            $query->where('category_id', $categoryId);
-        }
-
-        return $query->get(['id', 'category_id', 'year'])
+        return Artifact::query()
+            ->approved()
+            ->whereNotNull('year')
+            ->whereIn('category_id', $categoryIds)
+            ->get(['id', 'category_id', 'year'])
             ->map(fn (Artifact $artifact): array => [
                 'id' => (int) $artifact->id,
                 'category_id' => (int) $artifact->category_id,
                 'year' => (int) $artifact->year,
             ])->all();
+    }
+
+    /**
+     * @param  list<int>  $artifactIds
+     * @return Collection<int, Artifact> keyed by artifact ID
+     */
+    public function byId(array $artifactIds): Collection
+    {
+        return Artifact::query()->whereKey($artifactIds)->get()->keyBy('id');
     }
 
     /**

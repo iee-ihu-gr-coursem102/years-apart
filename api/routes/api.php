@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\GameController;
 use App\Http\Controllers\Api\ProfileController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redis;
@@ -21,6 +23,13 @@ Route::get('/health', fn () => response()->json([
 
 Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:register');
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
+
+Route::get('/categories', [CategoryController::class, 'index']);
+
+Route::post('/games', [GameController::class, 'store'])->middleware('throttle:start-game');
+Route::get('/games/{token}', [GameController::class, 'show']);
+Route::post('/games/{token}/answer', [GameController::class, 'answer']);
+Route::post('/games/{token}/next', [GameController::class, 'next']);
 
 Route::middleware('auth:sanctum')->group(function (): void {
     Route::post('/logout', [AuthController::class, 'logout']);

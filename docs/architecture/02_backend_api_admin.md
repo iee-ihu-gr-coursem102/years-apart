@@ -4,10 +4,11 @@
 
 To satisfy the course evaluation criteria (real OOP, reusable abstractions, and methods $\le 15$ lines), the Laravel backend follows a strict **Thin Controller → Service → Repository → Model** architecture (ADR-19):
 
-* **Form Request Classes (`app/Http/Requests/`):** Handle all input validation and role constraints (e.g., rejecting `category_id` for guest Quick Play).
-* **Controllers (`app/Http/Controllers/Api/`):** Only accept validated input, delegate to a Service, and return an API Resource with standard RESTful HTTP status codes (`200`, `201`, `204`, `401`, `403`, `404`, `422`, `429`).
+* **Form Request Classes (`app/Http/Requests/`):** Handle all input validation and role constraints (e.g., rejecting `category_slug` for guest Quick Play).
+* **Controllers (`app/Http/Controllers/Api/`):** Only accept validated input, delegate to a Service, and return an API Resource with standard RESTful HTTP status codes (`200`, `201`, `204`, `401`, `403`, `404`, `409`, `422`, `429`). `GameExceptionRenderer` turns the exceptions of the game services into these codes.
 * **Services (`app/Services/`):**
   * `DeckBuilder` — Pure, unit-testable OOP class that builds all 10 valid same-category pairs upfront at game start (configurable `$minGap` in `config/game.php`).
+  * `GameService` — Used by the game endpoints. Connects the playable categories, the deck, the Redis session and the artifacts of the current round.
   * `GameSessionService` — Manages Redis game sessions, `withLock()` concurrency guard (`Cache::lock`), answer validation, and round advancement.
   * `GameCompletionService` — Persists completed member game summaries to MySQL idempotently via `firstOrCreate(['session_uuid' => ...])`. Called by `GameSessionService` when Round 10 is answered. Guests and members who deleted their account are skipped.
   * `DashboardService` — Computes the 4 KPI cards, Last 5 Games list, and Leaderboard rankings directly from `games`.
@@ -65,8 +66,8 @@ To satisfy the course evaluation criteria (real OOP, reusable abstractions, and 
 ### Gameplay (10 Rounds, Same-Category Pairs, Anti-Cheat)
 | Method | Endpoint | Access | Description |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/api/categories` | Public | Lists categories with $\ge 20$ approved artifacts, plus a synthetic `all` entry (`slug: "all"`). |
-| `POST` | `/api/games` | Guest or Member | Builds the full 10-pair deck via `DeckBuilder`, stores session in Redis, returns `session_token` (UUID) + Round 1 pair (without years). Members must send exactly one `category_id`: none or more than one is rejected (`422`). Rejects `category_id` for guests (`422`). |
+| `GET` | `/api/categories` | Public | Lists every category with $\ge 20$ approved artifacts (`slug`, `name`, `description`, `icon`, `approved_artifacts_count`). There is no "All Categories" entry. |
+| `POST` | `/api/games` | Guest or Member | Builds the full 10-pair deck via `DeckBuilder`, stores session in Redis, returns `session_token` (UUID) + Round 1 pair (without years). Members must send the `category_slug` of one playable category, otherwise `422`. Guests must not send a category (`422`): they play with all the playable categories mixed. `409` if the artifacts cannot fill 10 rounds. Limit: 20 new games per minute, per account or per IP address for guests. |
 | `GET` | `/api/games/{token}` | Session Owner | Returns full state snapshot (`round`, `score`, current pair, `answered`, and reveal data if answered) so browser refresh resumes cleanly. Verifies `user_id === auth()->id()` for member games. |
 | `POST` | `/api/games/{token}/answer` | Session Owner | Wrapped in `Cache::lock`. Validates `artifact_id` is in the current pair. Idempotent: if already answered, returns `last_result`. Reveals **both** artifacts (`year`, `material`, `description`, `data_provider`, `rights_url`, `source_url`), `correct_artifact_id`, and next pair's image URLs for prefetching. |
 | `POST` | `/api/games/{token}/next` | Session Owner | Valid only when `answered = true` and the game is not completed. Advances to the next round. The game is completed by the **answer** of Round 10, not by this endpoint. |

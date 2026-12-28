@@ -5,6 +5,8 @@ namespace App\Providers;
 use ApiPlatform\OpenApi\Factory\OpenApiFactoryInterface;
 use App\Contracts\EuropeanaClientInterface;
 use App\OpenApi\Endpoints\AuthEndpoints;
+use App\OpenApi\Endpoints\CategoryEndpoints;
+use App\OpenApi\Endpoints\GameEndpoints;
 use App\OpenApi\Endpoints\GithubAuthEndpoints;
 use App\OpenApi\Endpoints\ProfileEndpoints;
 use App\OpenApi\Endpoints\SystemEndpoints;
@@ -37,6 +39,8 @@ class AppServiceProvider extends ServiceProvider
         AuthEndpoints::class,
         GithubAuthEndpoints::class,
         ProfileEndpoints::class,
+        CategoryEndpoints::class,
+        GameEndpoints::class,
     ];
 
     /**
@@ -57,6 +61,17 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('login', fn (Request $request) => Limit::perMinute(5)->by($this->loginKey($request)));
         RateLimiter::for('register', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
         RateLimiter::for('current-password', fn (Request $request) => Limit::perMinute(5)->by($request->user()->id));
+        RateLimiter::for('start-game', fn (Request $request) => Limit::perMinute(20)->by($this->playerKey($request)));
+    }
+
+    /**
+     * Members are counted per account, guests per IP address.
+     */
+    private function playerKey(Request $request): string
+    {
+        $user = $request->user('sanctum');
+
+        return $user === null ? "ip:{$request->ip()}" : "user:{$user->id}";
     }
 
     /**

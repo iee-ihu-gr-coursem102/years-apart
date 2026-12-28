@@ -87,10 +87,10 @@ erDiagram
 ### 2.1 Upfront Deck Generation (`DeckBuilder`)
 Instead of running `ORDER BY RAND()` on every round, `DeckBuilder` builds all 10 valid pairs **once** when `POST /api/games` is called:
 
-1. Load `(id, category_id, year)` for all `status = 'approved'` artifacts in the requested scope (one category for members, all categories for guests).
+1. Load `(id, category_id, year)` for all `status = 'approved'` artifacts in the requested scope (one category for members, all playable categories for guests).
 2. Group rows by `category_id` and shuffle each group.
 3. Loop 10 times: pick a random category, then two random unused items of it where `abs($a->year - $b->year) >= config('game.min_year_gap')`. Accept them only if the items left can still fill the remaining rounds; otherwise try another pair. This way a deck is never refused when 10 valid pairs exist.
-4. If 10 valid pairs cannot be formed, throw `NotEnoughArtifactsException` (`422`).
+4. If 10 valid pairs cannot be formed, throw `InsufficientArtifactsException` (`409`).
 5. Store the immutable 10-pair `deck` in Redis. Uniqueness and the same-category rule are guaranteed by construction—no `seen_artifact_ids` list or cross-category fallback is needed.
 
 ### 2.2 Redis Session Structure
@@ -99,7 +99,7 @@ Redis is used strictly for ephemeral game sessions and concurrency locks (login 
 * **Key:** `game:session:{uuid}` (Redis hash; the UUID is the public `session_token`)
 * **TTL:** `3600` seconds (1 hour), refreshed on each interaction. The answer of Round 10 sets `status = completed` and keeps the game for 5 minutes for safe network retries. Reading a completed game does not extend this. The values and the TTL are written in one transaction.
 * **Concurrency Guard:** `POST /answer` and `POST /next` run inside `Cache::store('redis')->lock("game:lock:{uuid}", 5)->block(3, fn)` via `GameSessionService::withLock()`.
-* **Anti-cheat:** the deck never leaves the server. `GameSessionService` returns only the current pair.
+* **Anti-cheat:** the deck never leaves the server. `GameSessionService` returns the current pair and, after the answer, the next pair. The API uses the next pair only for `next_image_urls`.
 
 | Field | Example | Notes |
 | :--- | :--- | :--- |
@@ -112,4 +112,4 @@ Redis is used strictly for ephemeral game sessions and concurrency locks (login 
 | `status` | `active` | `active` or `completed` |
 | `deck` | `[[14,87],[3,41],…]` | JSON, 10 pairs of artifact IDs. Never changes |
 | `answered` | `1` | `1` if the current round is answered, otherwise `0` |
-| `last_result` | `{"is_correct":true,"correct_artifact_id":19,"score":200,"correct":2,"game_completed":false}` | JSON result of the current round. Empty until it is answered |
+| `last_result` | `{"is_correct":true,"correct_artifact_id":19,"chosen_artifact_id":19,"score":200,"correct":2,"game_completed":false}` | JSON result of the current round. Empty until it is answered |

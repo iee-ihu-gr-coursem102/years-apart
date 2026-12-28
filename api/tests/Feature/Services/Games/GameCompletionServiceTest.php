@@ -42,7 +42,7 @@ it('returns the first row and changes nothing when the same game is saved again'
     $saved = $first->refresh()->getAttributes();
 
     $this->travel(1)->hour();
-    $second = completeGame($session->withAnswer(new AnswerResult(true, 1, score: 1000, correct: 10, gameCompleted: true)));
+    $second = completeGame($session->withAnswer(new AnswerResult(true, 1, 1, score: 1000, correct: 10, gameCompleted: true)));
 
     expect($second->is($first))->toBeTrue()
         ->and(Game::query()->sole()->getAttributes())->toBe($saved);

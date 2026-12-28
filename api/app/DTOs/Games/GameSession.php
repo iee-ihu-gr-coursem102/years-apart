@@ -36,6 +36,14 @@ final readonly class GameSession
         return $this->deck[$this->round - 1];
     }
 
+    /**
+     * @return array{int, int}|array{} empty until the round is answered, and in the final round
+     */
+    public function nextPair(): array
+    {
+        return $this->isAnswered() ? $this->deck[$this->round] ?? [] : [];
+    }
+
     public function isAnswered(): bool
     {
         return $this->lastResult !== null;
@@ -78,6 +86,7 @@ final readonly class GameSession
             correct: $this->correct,
             status: $this->status,
             currentPair: $this->currentPair(),
+            nextPair: $this->nextPair(),
             answered: $this->isAnswered(),
             lastResult: $this->lastResult,
         );
