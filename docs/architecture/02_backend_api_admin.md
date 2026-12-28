@@ -34,6 +34,7 @@ To satisfy the course evaluation criteria (real OOP, reusable abstractions, and 
 * Uses **Laravel Sanctum stateful session cookies** (`HttpOnly`, `Secure`, `SameSite=Lax`).
 * `SANCTUM_STATEFUL_DOMAINS` includes `localhost:5173` for local dev with the Vite proxy.
 * React calls `GET /sanctum/csrf-cookie` before auth mutations and sends `Accept: application/json` on every API request.
+* The `ForceJsonResponse` middleware sets this header for every `/api/*` request, so all errors are JSON for any client. Only the API documentation (`/api/docs`) is excluded.
 * Calls `session()->regenerate()` after login and invalidates the session on logout.
 * Named rate limiters protect `login`, `register`, and `POST /api/games`. Password change and account deletion share a limit of 5 requests per minute per user.
 
