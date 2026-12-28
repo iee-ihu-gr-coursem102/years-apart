@@ -3,7 +3,7 @@
     "_postman_id": "5a0e5f0e-40c1-4b1e-9d3a-7c1f2b9d4e40",
     "name": "Years Apart API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "How to use it:\n\n1. Import the 3 files of `docs/postman/`.\n2. Select the environment at the top right: `Years Apart - Local` or `Years Apart - Production`.\n3. Run the Auth requests from top to bottom: `CSRF cookie`, `Register`, `Logout`, `Login`.\n4. Run the Game requests from top to bottom while logged in.\n5. Run the Dashboard request while logged in.\n6. Run the Profile requests while logged in. The last one, `Delete account`, is permanent.\n\nRegister and Login use the same `email` and `password` from the environment. Once the account exists, skip Register and just use Login. To create another user, change `email`.\n\nProduction: type your own `email`, `password` and `category_slug` in the environment. Never commit them.\n\nPostman keeps the session cookie, so you stay logged in until you run `Logout`."
+    "description": "How to use it:\n\n1. Import the 3 files of `docs/postman/`.\n2. Select the environment at the top right: `Years Apart - Local` or `Years Apart - Production`.\n3. Run the Auth requests from top to bottom: `CSRF cookie`, `Register`, `Logout`, `Login`.\n4. Run the Game requests from top to bottom while logged in.\n5. Run the Dashboard request while logged in.\n6. Run the Profile requests while logged in. The last one, `Delete account`, is permanent.\n\nRegister and Login use the same `email` and `password` from the environment. Once the account exists, skip Register and just use Login. To create another user, change `email`.\n\nProduction: type your own `email` and `password` in the environment. Never commit them.\n\nPostman keeps the session cookie, so you stay logged in until you run `Logout`."
   },
   "item": [
     {
@@ -846,10 +846,10 @@
                 "games"
               ]
             },
-            "description": "Starts a game with the `category_slug` of the environment. Log in first.\n\n- 409: not enough artifacts for 10 rounds\n- 422: no category, or one that is not in the list\n- 429: more than 20 new games per minute, per account",
+            "description": "Starts a game with the `category_slug` of the environment, for example `\"paintings\"`. Keep the quotes in the value. Log in first.\n\n- 409: not enough artifacts for 10 rounds\n- 422: no category, or one that is not in the list\n- 429: more than 20 new games per minute, per account",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"category_slug\": \"{{category_slug}}\"\n}",
+              "raw": "{\n  \"category_slug\": {{category_slug}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -890,10 +890,10 @@
                     "games"
                   ]
                 },
-                "description": "Starts a game with the `category_slug` of the environment. Log in first.\n\n- 409: not enough artifacts for 10 rounds\n- 422: no category, or one that is not in the list\n- 429: more than 20 new games per minute, per account",
+                "description": "Starts a game with the `category_slug` of the environment, for example `\"paintings\"`. Keep the quotes in the value. Log in first.\n\n- 409: not enough artifacts for 10 rounds\n- 422: no category, or one that is not in the list\n- 429: more than 20 new games per minute, per account",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"category_slug\": \"{{category_slug}}\"\n}",
+                  "raw": "{\n  \"category_slug\": {{category_slug}}\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -945,10 +945,10 @@
                     "games"
                   ]
                 },
-                "description": "Starts a game with the `category_slug` of the environment. Log in first.\n\n- 409: not enough artifacts for 10 rounds\n- 422: no category, or one that is not in the list\n- 429: more than 20 new games per minute, per account",
+                "description": "Starts a game with the `category_slug` of the environment, for example `\"paintings\"`. Keep the quotes in the value. Log in first.\n\n- 409: not enough artifacts for 10 rounds\n- 422: no category, or one that is not in the list\n- 429: more than 20 new games per minute, per account",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"category_slug\": \"{{category_slug}}\"\n}",
+                  "raw": "{\n  \"category_slug\": {{category_slug}}\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1000,10 +1000,10 @@
                     "games"
                   ]
                 },
-                "description": "Starts a game with the `category_slug` of the environment. Log in first.\n\n- 409: not enough artifacts for 10 rounds\n- 422: no category, or one that is not in the list\n- 429: more than 20 new games per minute, per account",
+                "description": "Starts a game with the `category_slug` of the environment, for example `\"paintings\"`. Keep the quotes in the value. Log in first.\n\n- 409: not enough artifacts for 10 rounds\n- 422: no category, or one that is not in the list\n- 429: more than 20 new games per minute, per account",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"category_slug\": \"{{category_slug}}\"\n}",
+                  "raw": "{\n  \"category_slug\": {{category_slug}}\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1055,10 +1055,10 @@
                     "games"
                   ]
                 },
-                "description": "Starts a game with the `category_slug` of the environment. Log in first.\n\n- 409: not enough artifacts for 10 rounds\n- 422: no category, or one that is not in the list\n- 429: more than 20 new games per minute, per account",
+                "description": "Starts a game with the `category_slug` of the environment, for example `\"paintings\"`. Keep the quotes in the value. Log in first.\n\n- 409: not enough artifacts for 10 rounds\n- 422: no category, or one that is not in the list\n- 429: more than 20 new games per minute, per account",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"category_slug\": \"{{category_slug}}\"\n}",
+                  "raw": "{\n  \"category_slug\": {{category_slug}}\n}",
                   "options": {
                     "raw": {
                       "language": "json"
