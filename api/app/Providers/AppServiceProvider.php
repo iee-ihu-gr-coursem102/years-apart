@@ -6,6 +6,7 @@ use ApiPlatform\OpenApi\Factory\OpenApiFactoryInterface;
 use App\Contracts\EuropeanaClientInterface;
 use App\OpenApi\Endpoints\AuthEndpoints;
 use App\OpenApi\Endpoints\CategoryEndpoints;
+use App\OpenApi\Endpoints\DashboardEndpoints;
 use App\OpenApi\Endpoints\GameEndpoints;
 use App\OpenApi\Endpoints\GithubAuthEndpoints;
 use App\OpenApi\Endpoints\ProfileEndpoints;
@@ -41,6 +42,7 @@ class AppServiceProvider extends ServiceProvider
         ProfileEndpoints::class,
         CategoryEndpoints::class,
         GameEndpoints::class,
+        DashboardEndpoints::class,
     ];
 
     /**

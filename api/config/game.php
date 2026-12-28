@@ -22,4 +22,10 @@ return [
     /** Seconds a completed game stays in Redis, so a repeated request still gets the final result. */
     'completed_session_ttl' => 300,
 
+    /** Number of players in the leaderboard of the dashboard. */
+    'leaderboard_size' => 10,
+
+    /** Number of last games in the dashboard of a member. */
+    'recent_games' => 5,
+
 ];

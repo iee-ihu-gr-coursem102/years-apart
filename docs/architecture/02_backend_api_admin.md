@@ -75,7 +75,7 @@ To satisfy the course evaluation criteria (real OOP, reusable abstractions, and 
 ### Dashboard & Leaderboard
 | Method | Endpoint | Access | Description |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/api/dashboard` | Member | Returns 4 KPIs (`total_games`, `total_points`, `accuracy`, `rank` — `"-"` if 0 games), `recent_games` (last 5), and global Leaderboard (`total_points DESC, accuracy DESC, completed_games DESC`). |
+| `GET` | `/api/dashboard` | Member | Returns `stats` (`total_games`, `total_points`, `accuracy`, `rank`: `null` if 0 games), `recent_games` (last 5) and `leaderboard` (top 10: `total_points DESC, accuracy DESC, total_games DESC, user_id ASC`). `rank` is the position among all players, so it can be lower than the top 10. |
 
 ---
 

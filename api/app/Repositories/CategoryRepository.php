@@ -24,6 +24,15 @@ final class CategoryRepository
     }
 
     /**
+     * @param  list<int>  $categoryIds
+     * @return Collection<int, Category>
+     */
+    public function byId(array $categoryIds): Collection
+    {
+        return Category::query()->whereKey($categoryIds)->get();
+    }
+
+    /**
      * @return array<string, int>
      */
     public function idsBySlug(): array

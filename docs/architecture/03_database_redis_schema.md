@@ -74,8 +74,8 @@ erDiagram
 * **Idempotent Game Persistence (`games.session_uuid`):** `CHAR(36) UNIQUE` paired with `Game::firstOrCreate(['session_uuid' => $token], ...)` guarantees a double-click on Round 10 can never save duplicate games.
 * **Direct Dashboard & Leaderboard Queries (No `user_stats` Table):** KPIs and rankings are queried directly from `games` inside `DashboardService` (using composite index `(user_id, completed_at)`):
   * Accuracy: `SUM(correct_answers) / SUM(total_rounds) * 100`
-  * Tie-breaker: `total_points DESC, accuracy DESC, completed_games DESC`
-  * Users with 0 games display `"-"` for rank.
+  * Tie-breaker: `total_points DESC, accuracy DESC, total_games DESC, user_id ASC`
+  * The rank is never saved. MySQL calculates it with `ROW_NUMBER()` on every request. It is `null` for users with 0 games.
 * **Indexes:**
   * `artifacts`: composite index `(status, category_id, year)`
   * `games`: composite index `(user_id, completed_at)`

@@ -91,6 +91,15 @@ final class UserRepository
         return User::query()->whereKey($userId)->exists();
     }
 
+    /**
+     * @param  list<int>  $userIds
+     * @return array<int, string>
+     */
+    public function nicknamesById(array $userIds): array
+    {
+        return User::query()->whereKey($userIds)->pluck('nickname', 'id')->all();
+    }
+
     public function emailExists(string $email): bool
     {
         return User::query()->where('email', $email)->exists();

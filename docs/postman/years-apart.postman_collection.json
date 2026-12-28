@@ -3,7 +3,7 @@
     "_postman_id": "5a0e5f0e-40c1-4b1e-9d3a-7c1f2b9d4e40",
     "name": "Years Apart API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "How to use it:\n\n1. Import the 3 files of `docs/postman/`.\n2. Select the environment at the top right: `Years Apart - Local` or `Years Apart - Production`.\n3. Run the Auth requests from top to bottom: `CSRF cookie`, `Register`, `Logout`, `Login`.\n4. Run the Game requests from top to bottom while logged in.\n5. Run the Profile requests while logged in. The last one, `Delete account`, is permanent.\n\nRegister and Login use the same `email` and `password` from the environment. Once the account exists, skip Register and just use Login. To create another user, change `email`.\n\nProduction: type your own `email`, `password` and `category_slug` in the environment. Never commit them.\n\nPostman keeps the session cookie, so you stay logged in until you run `Logout`."
+    "description": "How to use it:\n\n1. Import the 3 files of `docs/postman/`.\n2. Select the environment at the top right: `Years Apart - Local` or `Years Apart - Production`.\n3. Run the Auth requests from top to bottom: `CSRF cookie`, `Register`, `Logout`, `Login`.\n4. Run the Game requests from top to bottom while logged in.\n5. Run the Dashboard request while logged in.\n6. Run the Profile requests while logged in. The last one, `Delete account`, is permanent.\n\nRegister and Login use the same `email` and `password` from the environment. Once the account exists, skip Register and just use Login. To create another user, change `email`.\n\nProduction: type your own `email`, `password` and `category_slug` in the environment. Never commit them.\n\nPostman keeps the session cookie, so you stay logged in until you run `Logout`."
   },
   "item": [
     {
@@ -1959,6 +1959,174 @@
               ],
               "cookie": [],
               "body": "{\n  \"message\": \"Guests cannot choose a category.\",\n  \"errors\": {\n    \"category_slug\": [\n      \"Guests cannot choose a category.\"\n    ]\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Dashboard",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Returns the statistics, the recent games and the leaderboard', () => {",
+                  "  const dashboard = pm.response.json().data;",
+                  "  pm.expect(dashboard).to.have.all.keys('stats', 'recent_games', 'leaderboard');",
+                  "  pm.expect(dashboard.stats).to.have.all.keys('total_games', 'total_points', 'accuracy', 'rank');",
+                  "});",
+                  "pm.test('Shows only public fields of the players', () => {",
+                  "  pm.response.json().data.leaderboard.forEach((player) => pm.expect(player).to.have.all.keys(",
+                  "    'rank', 'user_id', 'nickname', 'total_points', 'total_games', 'accuracy', 'is_current_user'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Origin",
+                "value": "{{base_url}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/dashboard",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "dashboard"
+              ]
+            },
+            "description": "Returns the totals and the last 5 games of the logged-in member, and the top 10 players. 401 if nobody is logged in.\n\nOnly completed member games count, so a new account has zeros, `rank` null and no recent games. `rank` is the position among all players, so it can be lower than the top 10."
+          },
+          "response": [
+            {
+              "name": "Member with games",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{base_url}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/dashboard",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard"
+                  ]
+                },
+                "description": "Returns the totals and the last 5 games of the logged-in member, and the top 10 players. 401 if nobody is logged in.\n\nOnly completed member games count, so a new account has zeros, `rank` null and no recent games. `rank` is the position among all players, so it can be lower than the top 10."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"stats\": {\n      \"total_games\": 6,\n      \"total_points\": 4900,\n      \"accuracy\": 81.7,\n      \"rank\": 1\n    },\n    \"recent_games\": [\n      {\n        \"id\": 12,\n        \"score\": 800,\n        \"correct_answers\": 8,\n        \"total_rounds\": 10,\n        \"category\": {\n          \"slug\": \"paintings\",\n          \"name\": \"Paintings\"\n        },\n        \"completed_at\": \"2026-12-29T18:30:00+00:00\"\n      }\n    ],\n    \"leaderboard\": [\n      {\n        \"rank\": 1,\n        \"user_id\": 42,\n        \"nickname\": \"Ada\",\n        \"total_points\": 4900,\n        \"total_games\": 6,\n        \"accuracy\": 81.7,\n        \"is_current_user\": true\n      },\n      {\n        \"rank\": 2,\n        \"user_id\": 43,\n        \"nickname\": \"Grace\",\n        \"total_points\": 2400,\n        \"total_games\": 4,\n        \"accuracy\": 60,\n        \"is_current_user\": false\n      }\n    ]\n  }\n}"
+            },
+            {
+              "name": "New member without games",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{base_url}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/dashboard",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard"
+                  ]
+                },
+                "description": "Returns the totals and the last 5 games of the logged-in member, and the top 10 players. 401 if nobody is logged in.\n\nOnly completed member games count, so a new account has zeros, `rank` null and no recent games. `rank` is the position among all players, so it can be lower than the top 10."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"stats\": {\n      \"total_games\": 0,\n      \"total_points\": 0,\n      \"accuracy\": 0,\n      \"rank\": null\n    },\n    \"recent_games\": [],\n    \"leaderboard\": [\n      {\n        \"rank\": 1,\n        \"user_id\": 43,\n        \"nickname\": \"Grace\",\n        \"total_points\": 2400,\n        \"total_games\": 4,\n        \"accuracy\": 60,\n        \"is_current_user\": false\n      }\n    ]\n  }\n}"
+            },
+            {
+              "name": "Not logged in",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{base_url}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/dashboard",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard"
+                  ]
+                },
+                "description": "Returns the totals and the last 5 games of the logged-in member, and the top 10 players. 401 if nobody is logged in.\n\nOnly completed member games count, so a new account has zeros, `rank` null and no recent games. `rank` is the position among all players, so it can be lower than the top 10."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Unauthenticated.\"\n}"
             }
           ]
         }

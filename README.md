@@ -121,10 +121,10 @@ years-apart/
 │   │   ├── Providers/Filament/          # AdminPanelProvider (/admin panel setup)
 │   │   ├── Repositories/                # The only database layer: ArtifactRepository, CategoryRepository, UserRepository
 │   │   ├── Services/                    # Europeana import (client, mapper, date parser, image checker), users,
-│   │   │                                #   categories, artifact curation; planned: game engine, leaderboard
+│   │   │                                #   categories, artifact curation, game engine, dashboard & leaderboard
 │   │   └── Support/                     # HistoricalYear (-478 -> "478 BCE")
 │   ├── config/
-│   │   └── game.php                     # Rounds, min year gap, category minimums
+│   │   └── game.php                     # Rounds, points, min year gap, category minimum, leaderboard size
 │   ├── database/
 │   │   ├── migrations/
 │   │   └── seeders/

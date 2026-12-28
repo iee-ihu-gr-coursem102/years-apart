@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\GameController;
 use App\Http\Controllers\Api\ProfileController;
 use Illuminate\Support\Facades\DB;
@@ -33,6 +34,8 @@ Route::post('/games/{token}/next', [GameController::class, 'next']);
 
 Route::middleware('auth:sanctum')->group(function (): void {
     Route::post('/logout', [AuthController::class, 'logout']);
+
+    Route::get('/dashboard', [DashboardController::class, 'show']);
 
     Route::get('/me', [ProfileController::class, 'show']);
     Route::patch('/profile/nickname', [ProfileController::class, 'updateNickname']);
