@@ -66,9 +66,10 @@ function fromSpa(?string $sessionId = null): TestCase
     app('auth')->forgetGuards();
     app('session.store')->flush();
 
-    $test = test()->withHeader('Origin', 'https://spa.test')->withCredentials();
-
-    return $sessionId === null ? $test : $test->withCookie(config('session.cookie'), $sessionId);
+    return test()
+        ->withHeader('Origin', 'https://spa.test')
+        ->withCredentials()
+        ->withCookie(config('session.cookie'), $sessionId ?? 'no-session');
 }
 
 /**

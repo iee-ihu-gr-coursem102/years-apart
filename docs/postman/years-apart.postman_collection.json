@@ -788,6 +788,43 @@
               "body": "{\n  \"message\": \"The email field is required.\",\n  \"errors\": {\n    \"email\": [\n      \"The email field is required.\"\n    ]\n  }\n}"
             }
           ]
+        },
+        {
+          "name": "GitHub login redirect",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 302', () => pm.response.to.have.status(302));",
+                  "pm.test('Redirects to GitHub, /categories or the login page', () => {",
+                  "  pm.expect(pm.response.headers.get('Location')).to.match(/^(https:\\/\\/github\\.com\\/login\\/oauth\\/authorize|\\/categories$|\\/auth\\?error=github_unavailable$)/);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/auth/github/redirect",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "github",
+                "redirect"
+              ]
+            },
+            "description": "Shows where the \"Login with GitHub\" link sends the browser. Look at the `Location` header of the response:\n\n- `https://github.com/login/oauth/authorize…`: normal case, in production\n- `/auth?error=github_unavailable`: no GitHub credentials, as in local development\n- `/categories`: already logged in\n\nThe full login needs a person who accepts on GitHub, so test it in a browser: open `/auth/github/redirect` on the production site."
+          },
+          "response": []
         }
       ]
     }

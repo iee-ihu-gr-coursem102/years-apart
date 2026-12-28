@@ -5,6 +5,7 @@ namespace App\Providers;
 use ApiPlatform\OpenApi\Factory\OpenApiFactoryInterface;
 use App\Contracts\EuropeanaClientInterface;
 use App\OpenApi\Endpoints\AuthEndpoints;
+use App\OpenApi\Endpoints\GithubAuthEndpoints;
 use App\OpenApi\Endpoints\SystemEndpoints;
 use App\OpenApi\Endpoints\UserEndpoints;
 use App\OpenApi\YearsApartOpenApiFactory;
@@ -34,6 +35,7 @@ class AppServiceProvider extends ServiceProvider
     private const OPENAPI_ENDPOINTS = [
         SystemEndpoints::class,
         AuthEndpoints::class,
+        GithubAuthEndpoints::class,
         UserEndpoints::class,
     ];
 

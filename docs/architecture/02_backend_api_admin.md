@@ -42,7 +42,8 @@ To satisfy the course evaluation criteria (real OOP, reusable abstractions, and 
 * **Routes (Web middleware, full-page browser redirect):**
   * `GET /auth/github/redirect` — Redirects browser to GitHub requesting `user:email` scope.
   * `GET /auth/github/callback` — Uses the verified primary email from GitHub.
-* **Safe Account Linking:** If the verified GitHub email matches an existing local account, attach `github_id` **and set `password = null`** so a pre-registered unverified local password cannot be used to hijack the account. Call `session()->regenerate()` after `Auth::login($user)`.
+* **Safe Account Linking:** If the verified GitHub email matches an existing local account, attach `github_id` **and set `password = null`** so a pre-registered unverified local password cannot be used to hijack the account. In the same transaction, delete the account's rows in `sessions` and replace its `remember_token`, so anyone already signed in is signed out. Never link an account that has a different `github_id`. Call `session()->regenerate()` after `Auth::login($user)`.
+* **Errors:** Failures redirect to `/auth?error=<code>`: `github_unavailable` (no credentials, e.g. locally), `github_cancelled`, `github_email_unverified`, `github_account_conflict`, `github_failed`.
 * **Passwordless Profile Handling:** `GET /api/me` returns `has_password: boolean` so React hides the "Change Password" form for GitHub-only accounts.
 
 ---
