@@ -63,7 +63,7 @@ flowchart TB
 | **Web Server / Proxy** | FrankenPHP (Classic Mode) | Caddy + PHP binary (no Octane/worker mode). Auto-HTTPS, serves React `/dist` + Laravel. |
 | **Admin Panel** | Filament v5 (inside `api`) | Developer-only `/admin` panel for User Management and Europeana Import/Review. |
 | **Primary Database** | MySQL 9.7 LTS | Users, login sessions (`SESSION_DRIVER=database`), categories, curated artifacts, completed games. |
-| **Game State & Locks** | Redis 8 | Ephemeral 10-round game sessions (1-hour TTL JSON payload) and `Cache::lock` concurrency guards. |
+| **Game State & Locks** | Redis 8 | Ephemeral 10-round game sessions (1-hour TTL hash) and `Cache::lock` concurrency guards. |
 | **External Data** | Europeana Search API | Queried strictly from backend via Filament Action or Artisan CLI—never live in gameplay. |
 | **API Documentation** | API Platform for Laravel 5.0 (docs-only) | Interactive Swagger UI + OpenAPI 3.2 spec at `/api/docs`, generated from per-feature documentation classes (ADR-18). |
 | **Testing & Style** | Pest + Laravel Pint | Automated API feature/unit tests (with MySQL + Redis in CI) and code style checks. |

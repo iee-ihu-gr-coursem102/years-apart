@@ -103,4 +103,13 @@ final class ArtifactRepository
                 'year' => (int) $artifact->year,
             ])->all();
     }
+
+    /**
+     * @param  list<int>  $artifactIds
+     * @return array<int, int> artifact ID => signed year
+     */
+    public function yearsById(array $artifactIds): array
+    {
+        return Artifact::query()->whereKey($artifactIds)->pluck('year', 'id')->all();
+    }
 }

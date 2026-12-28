@@ -69,7 +69,7 @@ To satisfy the course evaluation criteria (real OOP, reusable abstractions, and 
 | `POST` | `/api/games` | Guest or Member | Builds the full 10-pair deck via `DeckBuilder`, stores session in Redis, returns `session_token` (UUID) + Round 1 pair (without years). Rejects `category_id` for guests (`422`). |
 | `GET` | `/api/games/{token}` | Session Owner | Returns full state snapshot (`round`, `score`, current pair, `answered`, and reveal data if answered) so browser refresh resumes cleanly. Verifies `user_id === auth()->id()` for member games. |
 | `POST` | `/api/games/{token}/answer` | Session Owner | Wrapped in `Cache::lock`. Validates `artifact_id` is in the current pair. Idempotent: if already answered, returns `last_result`. Reveals **both** artifacts (`year`, `material`, `description`, `data_provider`, `rights_url`, `source_url`), `correct_artifact_id`, and next pair's image URLs for prefetching. |
-| `POST` | `/api/games/{token}/next` | Session Owner | Valid only when `answered = true`. Advances to next round or finalizes Round 10, persists member summary to MySQL idempotently, and returns final summary. |
+| `POST` | `/api/games/{token}/next` | Session Owner | Valid only when `answered = true` and the game is not completed. Advances to the next round. The game is completed by the **answer** of Round 10, not by this endpoint. |
 
 ### Dashboard & Leaderboard
 | Method | Endpoint | Access | Description |

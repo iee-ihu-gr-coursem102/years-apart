@@ -96,23 +96,20 @@ Instead of running `ORDER BY RAND()` on every round, `DeckBuilder` builds all 10
 ### 2.2 Redis Session Structure
 Redis is used strictly for ephemeral game sessions and concurrency locks (login sessions live in MySQL).
 
-* **Key:** `game:session:{uuid}` (single JSON payload)
-* **TTL:** `3600` seconds (1 hour), refreshed on each interaction. When Round 10 completes, mark `status = "completed"` and keep for 5 minutes for safe network retries.
-* **Concurrency Guard:** `POST /answer` and `POST /next` run inside `Cache::lock("game:lock:{uuid}", 5)->block(3, fn)` via `GameSessionService::withLock()`.
+* **Key:** `game:session:{uuid}` (Redis hash; the UUID is the public `session_token`)
+* **TTL:** `3600` seconds (1 hour), refreshed on each interaction. The answer of Round 10 sets `status = completed` and keeps the game for 5 minutes for safe network retries. Reading a completed game does not extend this. The values and the TTL are written in one transaction.
+* **Concurrency Guard:** `POST /answer` and `POST /next` run inside `Cache::store('redis')->lock("game:lock:{uuid}", 5)->block(3, fn)` via `GameSessionService::withLock()`.
+* **Anti-cheat:** the deck never leaves the server. `GameSessionService` returns only the current pair.
 
-```json
-{
-  "token": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
-  "mode": "member",
-  "user_id": 42,
-  "category_id": 2,
-  "status": "in_progress",
-  "round": 3,
-  "max_rounds": 10,
-  "score": 200,
-  "correct_answers": 2,
-  "answered": false,
-  "deck": [[14, 87], [3, 41], [19, 52], [8, 63], [11, 29], [4, 72], [21, 90], [6, 33], [15, 48], [2, 55]],
-  "last_result": null
-}
-```
+| Field | Example | Notes |
+| :--- | :--- | :--- |
+| `mode` | `member` | `quick` (guest) or `member` |
+| `user_id` | `42` | Empty for guests |
+| `category_id` | `2` | Empty for all categories. Always empty for guests |
+| `round` | `3` | 1 to 10 |
+| `score` | `200` | +100 per correct answer |
+| `correct` | `2` | Number of correct answers |
+| `status` | `active` | `active` or `completed` |
+| `deck` | `[[14,87],[3,41],…]` | JSON, 10 pairs of artifact IDs. Never changes |
+| `answered` | `1` | `1` if the current round is answered, otherwise `0` |
+| `last_result` | `{"is_correct":true,"correct_artifact_id":19,"score":200,"correct":2,"game_completed":false}` | JSON result of the current round. Empty until it is answered |
