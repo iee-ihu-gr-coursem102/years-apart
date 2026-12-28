@@ -114,6 +114,21 @@ describe('table', function () {
             ->assertCanNotSeeTableRecords([$pendingInCategory, $approvedElsewhere]);
     });
 
+    it('opens on pending artifacts with their description and remembers changed filters', function () {
+        $pending = Artifact::factory()->create(['description' => 'A bronze boar from a grave.']);
+        $approved = Artifact::factory()->approved()->create();
+
+        Livewire::test(ListArtifacts::class)
+            ->assertCanSeeTableRecords([$pending])
+            ->assertCanNotSeeTableRecords([$approved])
+            ->assertSee('A bronze boar from a grave.')
+            ->filterTable('status', ArtifactStatus::Approved->value);
+
+        Livewire::test(ListArtifacts::class)
+            ->assertCanSeeTableRecords([$approved])
+            ->assertCanNotSeeTableRecords([$pending]);
+    });
+
     it('shows years as BCE or CE', function () {
         $artifact = Artifact::factory()->create(['year' => -478]);
 

@@ -55,6 +55,18 @@ it('discards records without both an English title and an English description', 
     'no title at all' => ['mixed_language', 2],
 ]);
 
+it('discards records whose English description has fewer than five words', function (string $description, bool $isImported) {
+    $item = europeanaItems('ancient_bce')[0];
+    $item['dcDescriptionLangAware'] = ['en' => [$description]];
+
+    expect(mapEuropeanaItem($item) instanceof ArtifactCandidate)->toBe($isImported);
+})->with([
+    'one word' => ['flower', false],
+    'four words' => ['A small bronze coin', false],
+    'four words and numbers' => ['Bronze coin, plate 12, 1905, no. 40', false],
+    'five words' => ['A small bronze Greek coin', true],
+]);
+
 it('discards records without a usable image URL', function (mixed $imageUrls) {
     $item = europeanaItems('ancient_bce')[0];
     $item['edmIsShownBy'] = $imageUrls;

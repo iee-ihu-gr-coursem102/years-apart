@@ -6,14 +6,15 @@ namespace App\Filament\Resources\Artifacts\Tables;
 
 use App\Enums\ArtifactStatus;
 use App\Filament\Resources\Artifacts\Actions\ArtifactStatusActions;
+use App\Models\Artifact;
 use App\Support\HistoricalYear;
 use Filament\Actions\BulkAction;
-use Filament\Actions\BulkActionGroup;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Support\Str;
 
 class ArtifactsTable
 {
@@ -23,7 +24,7 @@ class ArtifactsTable
             ->columns(self::columns())
             ->defaultSort('created_at', 'desc')
             ->filters([
-                SelectFilter::make('status')->options(self::statusOptions()),
+                SelectFilter::make('status')->options(self::statusOptions())->default(ArtifactStatus::Pending->value),
                 SelectFilter::make('category')->relationship('category', 'name')->searchable()->preload(),
             ])
             ->recordActions([
@@ -31,7 +32,12 @@ class ArtifactsTable
                 ArtifactStatusActions::row(ArtifactStatus::Rejected),
                 EditAction::make(),
             ])
-            ->toolbarActions([BulkActionGroup::make(self::bulkActions())]);
+            ->toolbarActions(self::bulkActions())
+            ->defaultPaginationPageOption(50)
+            ->persistFiltersInSession()
+            ->persistSearchInSession()
+            ->persistSortInSession()
+            ->persistRecordsPerPageInSession();
     }
 
     /**
@@ -51,8 +57,13 @@ class ArtifactsTable
     private static function columns(): array
     {
         return [
-            ImageColumn::make('image_url')->label('Image')->imageHeight(56),
-            TextColumn::make('title')->searchable()->sortable()->limit(60)->tooltip(fn (?string $state): ?string => $state),
+            ImageColumn::make('image_url')->label('Image')->imageHeight(160),
+            TextColumn::make('title')
+                ->searchable()
+                ->sortable()
+                ->wrap()
+                ->description(fn (Artifact $record): string => Str::limit((string) $record->description, 160))
+                ->tooltip(fn (Artifact $record): ?string => $record->description),
             TextColumn::make('category.name')->label('Category')->searchable()->sortable(),
             TextColumn::make('year')->sortable()->formatStateUsing(fn (int $state): string => HistoricalYear::format($state)),
             TextColumn::make('status')

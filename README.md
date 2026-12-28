@@ -43,6 +43,7 @@ docker compose run --rm api composer install
 docker compose run --rm client npm install
 docker compose up -d
 docker compose exec api php artisan migrate
+docker compose exec api php artisan dev:seed          # categories, approved artifacts, sample accounts and games (no API key needed)
 docker compose exec api php artisan app:create-user   # asks for nickname, email, password, admin yes/no
 ```
 
@@ -67,6 +68,8 @@ docker compose logs -f api client                 # follow logs
 docker compose exec api php artisan <command>     # artisan, e.g. migrate, make:model
 docker compose exec api php artisan app:create-user               # create a user (asks for anything missing)
 docker compose exec api php artisan app:create-user admin you@example.com secret123 yes   # same, all at once
+docker compose exec api php artisan dev:seed      # JSON file -> your database (safe to repeat, blocked in production)
+docker compose exec api php artisan dev:export    # your approved artifacts -> JSON file, to commit for the team
 docker compose exec api vendor/bin/pest           # run the test suite
 docker compose exec api vendor/bin/pint           # fix code style (CI runs pint --test)
 docker compose exec api composer require <pkg>    # PHP packages
@@ -78,6 +81,8 @@ docker compose down -v                            # stop AND wipe MySQL/Redis da
 ### Notes
 * **One `.env` only**, at the repository root. Laravel has no `api/.env`; Compose passes the variables to the containers. Never commit `.env`. The committed `.env.example` holds only local-only dummy values.
 * **Admin panel (`/admin`):** manage Users and Categories, run "Import from Europeana" on the Artifacts page (1–100 items per click, saved as *pending*), then edit, approve or reject each artifact. Create the first administrator with `app:create-user` (answer `yes` to admin).
+* **Sample accounts (`dev:seed`, local only):** admin `admin@yearsapart.test`; members `maria@yearsapart.test`, `nikos@yearsapart.test`, `eleni@yearsapart.test`. Password for all: `password123`.
+* **Sharing curated artifacts:** approve them in `/admin`, run `dev:export`, and commit `api/database/seeders/data/sample-dataset.json`. Teammates pull it and run `dev:seed`, which never changes records they already have.
 * **Tests never touch your data.** Pest runs against the separate `years_apart_testing` database (forced in `api/phpunit.xml`), and `tests/TestCase.php` refuses to start if it would point anywhere else. No test calls Europeana or a museum website: HTTP is faked and stray requests fail.
 * **No email/SMTP container.** The app has no email flows. Local login uses email + password; GitHub OAuth is configured only in production.
 * **Hot reload not working?** Set `VITE_USE_POLLING=true` in `.env` and run `docker compose up -d client`. It is only needed when the repository sits on a slow or network filesystem.

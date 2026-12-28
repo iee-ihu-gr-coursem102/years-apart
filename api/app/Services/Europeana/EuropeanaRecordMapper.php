@@ -9,13 +9,16 @@ use App\Enums\DiscardReason;
 
 /**
  * Maps one raw Europeana Search API item to an import candidate, strictly in English.
- * Records without an English title and description, an image URL, or a parseable year are discarded.
+ * Records without an English title, an English description of at least five words, an image URL,
+ * or a parseable year are discarded.
  */
 final class EuropeanaRecordMapper
 {
     private const string ENGLISH = 'en';
 
     private const string DEFAULT_LANGUAGE = 'def';
+
+    private const int MIN_DESCRIPTION_WORDS = 5;
 
     public function __construct(private readonly EuropeanaDateParser $dateParser) {}
 
@@ -27,7 +30,7 @@ final class EuropeanaRecordMapper
         $title = $this->english($item, 'dcTitleLangAware');
         $description = $this->english($item, 'dcDescriptionLangAware');
 
-        if ($title === null || $description === null) {
+        if ($title === null || $description === null || ! $this->isLongEnough($description)) {
             return DiscardReason::NonEnglish;
         }
 
@@ -38,6 +41,14 @@ final class EuropeanaRecordMapper
         }
 
         return $this->withDate($item, $title, $description, $imageUrl);
+    }
+
+    /**
+     * Only words that start with a letter count, so page numbers and years do not.
+     */
+    private function isLongEnough(string $description): bool
+    {
+        return preg_match_all('/(?<![\p{L}\p{N}])\p{L}[\p{L}\p{M}\p{N}\'’-]*/u', $description) >= self::MIN_DESCRIPTION_WORDS;
     }
 
     /**

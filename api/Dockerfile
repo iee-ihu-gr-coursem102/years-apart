@@ -44,10 +44,14 @@ COPY docker/frankenphp/Caddyfile.dev /etc/frankenphp/Caddyfile
 # Run as a non-root user matching the host UID/GID so files written into the
 # bind-mounted ./api (vendor/, storage/, artisan make:*) stay owned by the host
 # user on Linux. Reuse an existing group/user if the IDs are already taken.
+# Also create ~/.psysh: tinker (PsySH) needs a writable folder and cannot create
+# one in /config, which is a root-owned volume.
 RUN set -eux; \
     getent group "${GID}" >/dev/null || addgroup -g "${GID}" app; \
     group="$(getent group "${GID}" | cut -d: -f1)"; \
     getent passwd "${UID}" >/dev/null || adduser -D -u "${UID}" -G "${group}" -h /home/app app; \
+    home="$(getent passwd "${UID}" | cut -d: -f6)"; \
+    install -d -m 0700 -o "${UID}" -g "${GID}" "${home}/.psysh"; \
     setcap CAP_NET_BIND_SERVICE=+eip /usr/local/bin/frankenphp; \
     mkdir -p /data/caddy /config/caddy "${COMPOSER_HOME}"; \
     chown -R "${UID}:${GID}" /data/caddy /config/caddy /app "${COMPOSER_HOME}"

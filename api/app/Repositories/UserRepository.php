@@ -40,4 +40,13 @@ final class UserRepository
     {
         return User::query()->where('email', $email)->exists();
     }
+
+    /**
+     * @param  list<string>  $emails
+     * @return array<string, int>
+     */
+    public function idsByEmail(array $emails): array
+    {
+        return User::query()->whereIn('email', $emails)->pluck('id', 'email')->all();
+    }
 }

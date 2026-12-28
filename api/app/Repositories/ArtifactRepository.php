@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Repositories;
 
+use App\DTOs\Dataset\DatasetArtifact;
 use App\DTOs\Europeana\ArtifactCandidate;
 use App\Enums\ArtifactStatus;
 use App\Models\Artifact;
+use Illuminate\Database\Eloquent\Collection;
 
 final class ArtifactRepository
 {
@@ -51,5 +53,35 @@ final class ArtifactRepository
     public function existsInCategory(int $categoryId): bool
     {
         return Artifact::query()->where('category_id', $categoryId)->exists();
+    }
+
+    /**
+     * Ordered by Europeana id, so repeated exports list artifacts in the same order.
+     *
+     * @return Collection<int, Artifact>
+     */
+    public function approvedInCategory(int $categoryId): Collection
+    {
+        return Artifact::query()->approved()->where('category_id', $categoryId)->orderBy('europeana_id')->get();
+    }
+
+    /**
+     * Uses INSERT IGNORE, so an artifact that already exists keeps its status and curated fields.
+     *
+     * @param  list<DatasetArtifact>  $artifacts
+     * @return int The number of artifacts created.
+     */
+    public function insertApproved(array $artifacts, int $categoryId): int
+    {
+        $now = now();
+        $rows = array_map(fn (DatasetArtifact $artifact): array => [
+            ...$artifact->toAttributes(),
+            'category_id' => $categoryId,
+            'status' => ArtifactStatus::Approved->value,
+            'created_at' => $now,
+            'updated_at' => $now,
+        ], $artifacts);
+
+        return $rows === [] ? 0 : Artifact::query()->insertOrIgnore($rows);
     }
 }
