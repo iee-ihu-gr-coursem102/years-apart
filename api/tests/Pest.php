@@ -64,6 +64,7 @@ function fromSpa(?string $sessionId = null): TestCase
 {
     config(['sanctum.stateful' => ['spa.test']]);
     app('auth')->forgetGuards();
+    app()->forgetInstance('auth.driver');
     app('session.store')->flush();
 
     return test()

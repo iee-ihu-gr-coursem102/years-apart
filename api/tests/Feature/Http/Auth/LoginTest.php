@@ -19,13 +19,13 @@ it('signs the player in, whatever the capitals of the email', function () {
 
 it('gives the session a new ID and drops the old one', function () {
     User::factory()->create(['email' => 'ada@example.com']);
-    $before = sessionIdOf(fromSpa()->getJson('/api/user'));
+    $before = sessionIdOf(fromSpa()->getJson('/api/me'));
 
     $after = sessionIdOf(fromSpa($before)->postJson('/api/login', ['email' => 'ada@example.com', 'password' => 'password']));
 
     expect($after)->not->toBe($before);
-    fromSpa($after)->getJson('/api/user')->assertOk();
-    fromSpa($before)->getJson('/api/user')->assertUnauthorized();
+    fromSpa($after)->getJson('/api/me')->assertOk();
+    fromSpa($before)->getJson('/api/me')->assertUnauthorized();
 });
 
 it('returns the same 401 for every kind of wrong credentials', function (string $email, string $password) {

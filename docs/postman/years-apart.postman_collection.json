@@ -3,7 +3,7 @@
     "_postman_id": "5a0e5f0e-40c1-4b1e-9d3a-7c1f2b9d4e40",
     "name": "Years Apart API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "How to use it:\n\n1. Import the 3 files of `docs/postman/`.\n2. Select the environment at the top right: `Years Apart - Local` or `Years Apart - Production`.\n3. Run the Auth requests from top to bottom: `CSRF cookie`, `Register`, `Current user`, `Logout`, `Login`.\n\nRegister and Login use the same `email` and `password` from the environment. Once the account exists, skip Register and just use Login. To create another user, change `email`.\n\nProduction: type your own `email` and `password` in the environment. Never commit them.\n\nPostman keeps the session cookie, so you stay logged in until you run `Logout`."
+    "description": "How to use it:\n\n1. Import the 3 files of `docs/postman/`.\n2. Select the environment at the top right: `Years Apart - Local` or `Years Apart - Production`.\n3. Run the Auth requests from top to bottom: `CSRF cookie`, `Register`, `Logout`, `Login`.\n4. Run the Profile requests while logged in. The last one, `Delete account`, is permanent.\n\nRegister and Login use the same `email` and `password` from the environment. Once the account exists, skip Register and just use Login. To create another user, change `email`.\n\nProduction: type your own `email` and `password` in the environment. Never commit them.\n\nPostman keeps the session cookie, so you stay logged in until you run `Logout`."
   },
   "item": [
     {
@@ -314,125 +314,6 @@
               ],
               "cookie": [],
               "body": "{\n  \"message\": \"You are already logged in.\"\n}"
-            }
-          ]
-        },
-        {
-          "name": "Current user",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
-                  "pm.test('Returns only the public user fields, inside data', () => {",
-                  "  pm.expect(pm.response.json().data).to.have.all.keys('id', 'nickname', 'email', 'has_password');",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Origin",
-                "value": "{{base_url}}"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/api/user",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "user"
-              ]
-            },
-            "description": "Returns the logged-in user, or 401."
-          },
-          "response": [
-            {
-              "name": "Logged in",
-              "originalRequest": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Origin",
-                    "value": "{{base_url}}"
-                  }
-                ],
-                "url": {
-                  "raw": "{{base_url}}/api/user",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "user"
-                  ]
-                },
-                "description": "Returns the logged-in user, or 401."
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"data\": {\n    \"id\": 42,\n    \"nickname\": \"Ada\",\n    \"email\": \"ada@example.com\",\n    \"has_password\": true\n  }\n}"
-            },
-            {
-              "name": "Not logged in",
-              "originalRequest": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Origin",
-                    "value": "{{base_url}}"
-                  }
-                ],
-                "url": {
-                  "raw": "{{base_url}}/api/user",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "user"
-                  ]
-                },
-                "description": "Returns the logged-in user, or 401."
-              },
-              "status": "Unauthorized",
-              "code": 401,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"message\": \"Unauthenticated.\"\n}"
             }
           ]
         },
@@ -825,6 +706,701 @@
             "description": "Shows where the \"Login with GitHub\" link sends the browser. Look at the `Location` header of the response:\n\n- `https://github.com/login/oauth/authorize…`: normal case, in production\n- `/auth?error=github_unavailable`: no GitHub credentials, as in local development\n- `/categories`: already logged in\n\nThe full login needs a person who accepts on GitHub, so test it in a browser: open `/auth/github/redirect` on the production site."
           },
           "response": []
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "description": "Run Login first. All requests need a logged-in user.",
+      "item": [
+        {
+          "name": "Current user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Returns only the public user fields, inside data', () => {",
+                  "  pm.expect(pm.response.json().data).to.have.all.keys('id', 'nickname', 'email', 'has_password');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Origin",
+                "value": "{{base_url}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "me"
+              ]
+            },
+            "description": "Returns the logged-in user, or 401.\n\n`has_password` is false for accounts that sign in with GitHub only. They cannot change a password, and they delete their account without one."
+          },
+          "response": [
+            {
+              "name": "Logged in",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{base_url}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/me",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "me"
+                  ]
+                },
+                "description": "Returns the logged-in user, or 401.\n\n`has_password` is false for accounts that sign in with GitHub only. They cannot change a password, and they delete their account without one."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": 42,\n    \"nickname\": \"Ada\",\n    \"email\": \"ada@example.com\",\n    \"has_password\": true\n  }\n}"
+            },
+            {
+              "name": "Not logged in",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{base_url}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/me",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "me"
+                  ]
+                },
+                "description": "Returns the logged-in user, or 401.\n\n`has_password` is false for accounts that sign in with GitHub only. They cannot change a password, and they delete their account without one."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Unauthenticated.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Change nickname",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Returns only the public user fields, inside data', () => {",
+                  "  pm.expect(pm.response.json().data).to.have.all.keys('id', 'nickname', 'email', 'has_password');",
+                  "});",
+                  "pm.test('Nickname is changed', () => pm.expect(pm.response.json().data.nickname).to.eql(pm.environment.get('new_nickname').trim()));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Origin",
+                "value": "{{base_url}}"
+              },
+              {
+                "key": "X-XSRF-TOKEN",
+                "value": "{{xsrf_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/profile/nickname",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "profile",
+                "nickname"
+              ]
+            },
+            "description": "Changes the nickname to `new_nickname` of the selected environment. Any other field is ignored.\n\n- 401: not logged in\n- 422: missing, shorter than 2 or longer than 100 characters",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nickname\": \"{{new_nickname}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Changed",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{base_url}}"
+                  },
+                  {
+                    "key": "X-XSRF-TOKEN",
+                    "value": "{{xsrf_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/profile/nickname",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "profile",
+                    "nickname"
+                  ]
+                },
+                "description": "Changes the nickname to `new_nickname` of the selected environment. Any other field is ignored.\n\n- 401: not logged in\n- 422: missing, shorter than 2 or longer than 100 characters",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nickname\": \"{{new_nickname}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": 42,\n    \"nickname\": \"New nickname\",\n    \"email\": \"ada@example.com\",\n    \"has_password\": true\n  }\n}"
+            },
+            {
+              "name": "Too short",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{base_url}}"
+                  },
+                  {
+                    "key": "X-XSRF-TOKEN",
+                    "value": "{{xsrf_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/profile/nickname",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "profile",
+                    "nickname"
+                  ]
+                },
+                "description": "Changes the nickname to `new_nickname` of the selected environment. Any other field is ignored.\n\n- 401: not logged in\n- 422: missing, shorter than 2 or longer than 100 characters",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nickname\": \"{{new_nickname}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"The nickname field must be at least 2 characters.\",\n  \"errors\": {\n    \"nickname\": [\n      \"The nickname field must be at least 2 characters.\"\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Change password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 204', () => pm.response.to.have.status(204));",
+                  "if (pm.response.code === 204) {",
+                  "  pm.environment.set('password', pm.environment.get('new_password'));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Origin",
+                "value": "{{base_url}}"
+              },
+              {
+                "key": "X-XSRF-TOKEN",
+                "value": "{{xsrf_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/profile/password",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "profile",
+                "password"
+              ]
+            },
+            "description": "Changes `password` to `new_password` of the selected environment. After a success, `password` in the environment becomes the new one, so Login keeps working.\n\n- 401: not logged in\n- 403: the account signs in with GitHub only\n- 422: wrong current password, or the new one is too short or not confirmed\n- 429: more than 5 requests per minute, together with Delete account",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current_password\": \"{{password}}\",\n  \"password\": \"{{new_password}}\",\n  \"password_confirmation\": \"{{new_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Changed",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{base_url}}"
+                  },
+                  {
+                    "key": "X-XSRF-TOKEN",
+                    "value": "{{xsrf_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/profile/password",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "profile",
+                    "password"
+                  ]
+                },
+                "description": "Changes `password` to `new_password` of the selected environment. After a success, `password` in the environment becomes the new one, so Login keeps working.\n\n- 401: not logged in\n- 403: the account signs in with GitHub only\n- 422: wrong current password, or the new one is too short or not confirmed\n- 429: more than 5 requests per minute, together with Delete account",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"current_password\": \"{{password}}\",\n  \"password\": \"{{new_password}}\",\n  \"password_confirmation\": \"{{new_password}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "Wrong current password",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{base_url}}"
+                  },
+                  {
+                    "key": "X-XSRF-TOKEN",
+                    "value": "{{xsrf_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/profile/password",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "profile",
+                    "password"
+                  ]
+                },
+                "description": "Changes `password` to `new_password` of the selected environment. After a success, `password` in the environment becomes the new one, so Login keeps working.\n\n- 401: not logged in\n- 403: the account signs in with GitHub only\n- 422: wrong current password, or the new one is too short or not confirmed\n- 429: more than 5 requests per minute, together with Delete account",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"current_password\": \"{{password}}\",\n  \"password\": \"{{new_password}}\",\n  \"password_confirmation\": \"{{new_password}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"The password is incorrect.\",\n  \"errors\": {\n    \"current_password\": [\n      \"The password is incorrect.\"\n    ]\n  }\n}"
+            },
+            {
+              "name": "GitHub-only account",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{base_url}}"
+                  },
+                  {
+                    "key": "X-XSRF-TOKEN",
+                    "value": "{{xsrf_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/profile/password",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "profile",
+                    "password"
+                  ]
+                },
+                "description": "Changes `password` to `new_password` of the selected environment. After a success, `password` in the environment becomes the new one, so Login keeps working.\n\n- 401: not logged in\n- 403: the account signs in with GitHub only\n- 422: wrong current password, or the new one is too short or not confirmed\n- 429: more than 5 requests per minute, together with Delete account",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"current_password\": \"{{password}}\",\n  \"password\": \"{{new_password}}\",\n  \"password_confirmation\": \"{{new_password}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Password management is not available for accounts that sign in with GitHub only.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete account",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Origin",
+                "value": "{{base_url}}"
+              },
+              {
+                "key": "X-XSRF-TOKEN",
+                "value": "{{xsrf_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/profile",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "profile"
+              ]
+            },
+            "description": "PERMANENT. Deletes the logged-in account, all its games and all its sessions. It cannot be undone, and in production it is a real account.\n\nGitHub-only accounts do not need `current_password`.\n\n- 401: not logged in\n- 422: wrong or missing current password\n- 429: more than 5 requests per minute, together with Change password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current_password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Deleted",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{base_url}}"
+                  },
+                  {
+                    "key": "X-XSRF-TOKEN",
+                    "value": "{{xsrf_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/profile",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "profile"
+                  ]
+                },
+                "description": "PERMANENT. Deletes the logged-in account, all its games and all its sessions. It cannot be undone, and in production it is a real account.\n\nGitHub-only accounts do not need `current_password`.\n\n- 401: not logged in\n- 422: wrong or missing current password\n- 429: more than 5 requests per minute, together with Change password",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"current_password\": \"{{password}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "Wrong current password",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{base_url}}"
+                  },
+                  {
+                    "key": "X-XSRF-TOKEN",
+                    "value": "{{xsrf_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/profile",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "profile"
+                  ]
+                },
+                "description": "PERMANENT. Deletes the logged-in account, all its games and all its sessions. It cannot be undone, and in production it is a real account.\n\nGitHub-only accounts do not need `current_password`.\n\n- 401: not logged in\n- 422: wrong or missing current password\n- 429: more than 5 requests per minute, together with Change password",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"current_password\": \"{{password}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"The password is incorrect.\",\n  \"errors\": {\n    \"current_password\": [\n      \"The password is incorrect.\"\n    ]\n  }\n}"
+            }
+          ]
         }
       ]
     }

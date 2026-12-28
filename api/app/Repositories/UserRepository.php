@@ -66,6 +66,26 @@ final class UserRepository
         return $user;
     }
 
+    public function updateNickname(User $user, string $nickname): User
+    {
+        $user->update(['nickname' => $nickname]);
+
+        return $user;
+    }
+
+    /**
+     * `password` is plain text; the model hashes it.
+     */
+    public function updatePassword(User $user, string $password): void
+    {
+        $user->update(['password' => $password]);
+    }
+
+    public function delete(User $user): void
+    {
+        $user->delete();
+    }
+
     public function emailExists(string $email): bool
     {
         return User::query()->where('email', $email)->exists();

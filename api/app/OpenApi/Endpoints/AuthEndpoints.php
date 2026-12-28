@@ -12,7 +12,7 @@ use App\OpenApi\Contracts\DocumentsEndpoints;
 use App\OpenApi\Support\Spec;
 
 /**
- * Documents register, login and logout. The User and Message schemas come from UserEndpoints.
+ * Documents register, login and logout. The User and Message schemas come from ProfileEndpoints.
  */
 final class AuthEndpoints implements DocumentsEndpoints
 {

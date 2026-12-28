@@ -5,21 +5,24 @@ declare(strict_types=1);
 namespace App\Http\Requests\Auth;
 
 use App\DTOs\Users\NewUserData;
+use App\Http\Requests\Concerns\HasAccountRules;
 use App\Services\Users\UserAccountService;
 use Closure;
 use Illuminate\Validation\Rules\Password;
 
 final class RegisterRequest extends GuestRequest
 {
+    use HasAccountRules;
+
     /**
      * @return array<string, list<string|Closure|Password>>
      */
     public function rules(): array
     {
         return [
-            'nickname' => ['bail', 'required', 'string', 'min:2', 'max:100'],
+            'nickname' => $this->nicknameRules(),
             'email' => ['bail', 'required', 'string', 'email', 'max:255', $this->emailNotTaken(...)],
-            'password' => ['bail', 'required', 'string', 'confirmed', 'max:255', Password::min(8)],
+            'password' => $this->newPasswordRules(),
         ];
     }
 

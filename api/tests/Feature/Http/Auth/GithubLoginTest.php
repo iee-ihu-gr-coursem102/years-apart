@@ -88,8 +88,8 @@ describe('sign in', function () {
         expect($user->only(['github_id', 'email', 'nickname', 'password', 'is_admin']))->toBe([
             'github_id' => '1001', 'email' => 'ada@example.com', 'nickname' => 'Ada Lovelace', 'password' => null, 'is_admin' => false,
         ])->and(sessionIdOf($response))->not->toBe($before);
-        fromSpa(sessionIdOf($response))->getJson('/api/user')->assertOk()->assertJsonPath('data.id', $user->id)->assertJsonPath('data.has_password', false);
-        fromSpa($before)->getJson('/api/user')->assertUnauthorized();
+        fromSpa(sessionIdOf($response))->getJson('/api/me')->assertOk()->assertJsonPath('data.id', $user->id)->assertJsonPath('data.has_password', false);
+        fromSpa($before)->getJson('/api/me')->assertUnauthorized();
     });
 
     it('returns to the same account after a logout, even if the GitHub email and name changed', function () {
@@ -101,7 +101,7 @@ describe('sign in', function () {
 
         expect(User::sole()->only(['email', 'nickname', 'is_admin']))->toBe(['email' => 'ada@example.com', 'nickname' => 'Ada Lovelace', 'is_admin' => true])
             ->and(sessionIdOf($second))->not->toBe($first);
-        fromSpa(sessionIdOf($second))->getJson('/api/user')->assertOk();
+        fromSpa(sessionIdOf($second))->getJson('/api/me')->assertOk();
     });
 
     it('derives a valid nickname', function (?string $name, string $username, string $expected) {
@@ -124,7 +124,7 @@ describe('linking an email and password account', function () {
 
         expect(User::sole()->only(['id', 'github_id', 'password', 'nickname']))
             ->toBe(['id' => $user->id, 'github_id' => '1001', 'password' => null, 'nickname' => 'Original']);
-        fromSpa(sessionIdOf($response))->getJson('/api/user')->assertOk()->assertJsonPath('data.has_password', false);
+        fromSpa(sessionIdOf($response))->getJson('/api/me')->assertOk()->assertJsonPath('data.has_password', false);
         fromSpa()->postJson('/api/login', ['email' => 'ada@example.com', 'password' => 'password'])->assertUnauthorized();
     });
 
@@ -143,7 +143,7 @@ describe('linking an email and password account', function () {
         expect(DB::table('sessions')->where('user_id', $user->id)->pluck('id')->all())->toBe([$owner])
             ->and(DB::table('sessions')->where('id', 'other')->exists())->toBeTrue()
             ->and($user->refresh()->remember_token)->not->toBe('attacker-token');
-        fromSpa($attacker)->getJson('/api/user')->assertUnauthorized();
+        fromSpa($attacker)->getJson('/api/me')->assertUnauthorized();
     });
 });
 
@@ -155,7 +155,7 @@ describe('refusals', function () {
         $response = returnFromGithub()->assertRedirect('/auth?error=github_account_conflict');
 
         expect(User::sole()->getAttributes())->toBe($before);
-        fromSpa(sessionIdOf($response))->getJson('/api/user')->assertUnauthorized();
+        fromSpa(sessionIdOf($response))->getJson('/api/me')->assertUnauthorized();
     })->with([
         'linked to another GitHub user' => [['email' => 'ada@example.com', 'github_id' => '2002', 'password' => null]],
         'email that differs only by an accent' => [['email' => 'áda@example.com']],

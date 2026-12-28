@@ -6,8 +6,8 @@ use ApiPlatform\OpenApi\Factory\OpenApiFactoryInterface;
 use App\Contracts\EuropeanaClientInterface;
 use App\OpenApi\Endpoints\AuthEndpoints;
 use App\OpenApi\Endpoints\GithubAuthEndpoints;
+use App\OpenApi\Endpoints\ProfileEndpoints;
 use App\OpenApi\Endpoints\SystemEndpoints;
-use App\OpenApi\Endpoints\UserEndpoints;
 use App\OpenApi\YearsApartOpenApiFactory;
 use App\Services\Europeana\EuropeanaClient;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -36,7 +36,7 @@ class AppServiceProvider extends ServiceProvider
         SystemEndpoints::class,
         AuthEndpoints::class,
         GithubAuthEndpoints::class,
-        UserEndpoints::class,
+        ProfileEndpoints::class,
     ];
 
     /**
@@ -56,6 +56,7 @@ class AppServiceProvider extends ServiceProvider
     {
         RateLimiter::for('login', fn (Request $request) => Limit::perMinute(5)->by($this->loginKey($request)));
         RateLimiter::for('register', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
+        RateLimiter::for('current-password', fn (Request $request) => Limit::perMinute(5)->by($request->user()->id));
     }
 
     /**

@@ -53,9 +53,22 @@ final class AuthService
         return $this->guard()->user();
     }
 
+    /**
+     * Sanctum keeps its own copy of the user, which would be saved as the owner of the new, empty session.
+     */
     public function logout(): void
     {
         $this->guard()->logout();
+        $this->auth->guard('sanctum')->forgetUser();
+    }
+
+    /**
+     * The order matters: logging out saves the user, so doing it after the deletion would insert the account again.
+     */
+    public function logoutAndDeleteAccount(User $user): void
+    {
+        $this->logout();
+        $this->accounts->delete($user);
     }
 
     private function guard(): StatefulGuard

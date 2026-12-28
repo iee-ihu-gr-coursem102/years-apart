@@ -37,9 +37,4 @@ final class AuthController extends Controller
 
         return response()->noContent();
     }
-
-    public function user(Request $request): UserResource
-    {
-        return UserResource::make($request->user());
-    }
 }

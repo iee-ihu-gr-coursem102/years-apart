@@ -7,7 +7,7 @@ use App\Models\User;
 it('returns only the public fields of the signed-in player', function () {
     $user = User::factory()->githubOnly()->admin()->create();
 
-    $this->actingAs($user)->getJson('/api/user')->assertOk()->assertExactJson(['data' => [
+    $this->actingAs($user)->getJson('/api/me')->assertOk()->assertExactJson(['data' => [
         'id' => $user->id,
         'nickname' => $user->nickname,
         'email' => $user->email,
@@ -16,5 +16,5 @@ it('returns only the public fields of the signed-in player', function () {
 });
 
 it('returns 401 when nobody is signed in', function () {
-    $this->getJson('/api/user')->assertUnauthorized()->assertExactJson(['message' => 'Unauthenticated.']);
+    $this->getJson('/api/me')->assertUnauthorized()->assertExactJson(['message' => 'Unauthenticated.']);
 });

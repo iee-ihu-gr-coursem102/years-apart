@@ -34,7 +34,7 @@ To satisfy the course evaluation criteria (real OOP, reusable abstractions, and 
 * `SANCTUM_STATEFUL_DOMAINS` includes `localhost:5173` for local dev with the Vite proxy.
 * React calls `GET /sanctum/csrf-cookie` before auth mutations and sends `Accept: application/json` on every API request.
 * Calls `session()->regenerate()` after login and invalidates the session on logout.
-* Named rate limiters protect `login`, `register`, and `POST /api/games`.
+* Named rate limiters protect `login`, `register`, and `POST /api/games`. Password change and account deletion share a limit of 5 requests per minute per user.
 
 ### 2.3 GitHub OAuth (Laravel Socialite — Production Only)
 * **Single OAuth App (Azure Prod Only):** One GitHub OAuth App registered with callback `https://<azure-dns-name>/auth/github/callback`. Client ID, Secret, and explicit `GITHUB_REDIRECT_URI` live only in the Azure server's `.env`.

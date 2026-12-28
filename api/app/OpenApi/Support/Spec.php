@@ -28,15 +28,15 @@ final class Spec
     }
 
     /**
-     * A required JSON request body described by a component schema.
+     * A JSON request body described by a component schema.
      */
-    public static function requestBody(string $schema): RequestBody
+    public static function requestBody(string $schema, bool $required = true): RequestBody
     {
         return new RequestBody(
             content: new ArrayObject([
                 'application/json' => new MediaType(new ArrayObject(['$ref' => '#/components/schemas/'.$schema])),
             ]),
-            required: true,
+            required: $required,
         );
     }
 

@@ -30,7 +30,7 @@ it('creates the account and signs the player in', function () {
     $data = ['id' => $user->id, 'nickname' => 'Ada', 'email' => 'ada@example.com', 'has_password' => true];
     $response->assertCreated()->assertExactJson(['data' => $data]);
     expect(Hash::check('password123', $user->password))->toBeTrue();
-    fromSpa(sessionIdOf($response))->getJson('/api/user')->assertOk()->assertExactJson(['data' => $data]);
+    fromSpa(sessionIdOf($response))->getJson('/api/me')->assertOk()->assertExactJson(['data' => $data]);
 });
 
 it('ignores a submitted is_admin field', function () {

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\ProfileController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redis;
 use Illuminate\Support\Facades\Route;
@@ -23,5 +24,9 @@ Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:lo
 
 Route::middleware('auth:sanctum')->group(function (): void {
     Route::post('/logout', [AuthController::class, 'logout']);
-    Route::get('/user', [AuthController::class, 'user']);
+
+    Route::get('/me', [ProfileController::class, 'show']);
+    Route::patch('/profile/nickname', [ProfileController::class, 'updateNickname']);
+    Route::patch('/profile/password', [ProfileController::class, 'updatePassword'])->middleware('throttle:current-password');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->middleware('throttle:current-password');
 });
