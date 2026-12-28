@@ -16,6 +16,7 @@ use App\Services\Games\Exceptions\GameAlreadyCompletedException;
 use App\Services\Games\Exceptions\GameSessionForbiddenException;
 use App\Services\Games\Exceptions\GameSessionNotFoundException;
 use App\Services\Games\Exceptions\GuestCategoryNotAllowedException;
+use App\Services\Games\Exceptions\MemberCategoryRequiredException;
 use App\Services\Games\Exceptions\RoundNotAnsweredException;
 use Closure;
 use Illuminate\Contracts\Cache\LockTimeoutException;
@@ -35,22 +36,17 @@ final class GameSessionService
     public function __construct(
         private readonly GameSessionRepository $sessions,
         private readonly ArtifactRepository $artifacts,
+        private readonly GameCompletionService $completions,
     ) {}
 
     /**
      * @throws GuestCategoryNotAllowedException
+     * @throws MemberCategoryRequiredException
      * @throws InvalidArgumentException when the mode does not match the player
      */
     public function start(NewGameSession $new): GameSessionState
     {
-        if (($new->mode === GameMode::Member) !== ($new->userId !== null)) {
-            throw new InvalidArgumentException('A member game needs a user, and a quick game must not have one.');
-        }
-
-        if ($new->userId === null && $new->categoryId !== null) {
-            throw new GuestCategoryNotAllowedException;
-        }
-
+        $this->ensureCanStart($new);
         $session = new GameSession(Str::uuid()->toString(), $new->mode, $new->userId, $new->categoryId, $new->deck);
         $this->sessions->save($session);
 
@@ -70,7 +66,8 @@ final class GameSessionService
     }
 
     /**
-     * A second answer in the same round returns the first result again and changes nothing.
+     * A second answer in the same round returns the first result again and changes nothing. The answer of the final round
+     * also saves a member game in MySQL. If that fails, repeating the answer tries it again.
      *
      * @throws GameSessionNotFoundException
      * @throws GameSessionForbiddenException
@@ -80,18 +77,13 @@ final class GameSessionService
     public function answer(string $token, int $chosenArtifactId, ?int $userId): AnswerResult
     {
         return $this->withLock($token, function () use ($token, $chosenArtifactId, $userId): AnswerResult {
-            $session = $this->sessionOf($token, $userId);
+            $session = $this->answerOnce($this->sessionOf($token, $userId), $chosenArtifactId);
 
-            if ($session->lastResult !== null) {
-                $this->sessions->keepAlive($session);
-
-                return $session->lastResult;
+            if ($session->isCompleted()) {
+                $this->completions->complete($session);
             }
 
-            $result = $this->evaluate($session, $chosenArtifactId);
-            $this->sessions->save($session->withAnswer($result));
-
-            return $result;
+            return $session->lastResult;
         });
     }
 
@@ -137,6 +129,35 @@ final class GameSessionService
         if ($session->userId !== null && $session->userId !== $userId) {
             throw new GameSessionForbiddenException;
         }
+
+        return $session;
+    }
+
+    private function ensureCanStart(NewGameSession $new): void
+    {
+        if (($new->mode === GameMode::Member) !== ($new->userId !== null)) {
+            throw new InvalidArgumentException('A member game needs a user, and a quick game must not have one.');
+        }
+
+        if ($new->mode === GameMode::Quick && $new->categoryId !== null) {
+            throw new GuestCategoryNotAllowedException;
+        }
+
+        if ($new->mode === GameMode::Member && $new->categoryId === null) {
+            throw new MemberCategoryRequiredException;
+        }
+    }
+
+    private function answerOnce(GameSession $session, int $chosenArtifactId): GameSession
+    {
+        if ($session->isAnswered()) {
+            $this->sessions->keepAlive($session);
+
+            return $session;
+        }
+
+        $session = $session->withAnswer($this->evaluate($session, $chosenArtifactId));
+        $this->sessions->save($session);
 
         return $session;
     }

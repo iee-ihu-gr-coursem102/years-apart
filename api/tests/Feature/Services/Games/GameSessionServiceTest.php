@@ -8,15 +8,20 @@ use App\Enums\GameMode;
 use App\Enums\GameStatus;
 use App\Models\Artifact;
 use App\Models\Category;
+use App\Models\Game;
+use App\Models\User;
 use App\Services\Games\Exceptions\ArtifactNotInRoundException;
 use App\Services\Games\Exceptions\GameAlreadyCompletedException;
 use App\Services\Games\Exceptions\GameSessionForbiddenException;
 use App\Services\Games\Exceptions\GameSessionNotFoundException;
 use App\Services\Games\Exceptions\GuestCategoryNotAllowedException;
+use App\Services\Games\Exceptions\MemberCategoryRequiredException;
 use App\Services\Games\Exceptions\RoundNotAnsweredException;
 use App\Services\Games\GameSessionService;
 use Illuminate\Contracts\Cache\LockTimeoutException;
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redis;
 use Illuminate\Support\Sleep;
 use Redis as PhpRedis;
@@ -71,13 +76,13 @@ function secondsLeft(string $token): int
 /**
  * @param  list<array{int, int}>  $deck
  */
-function playUntilFinalAnswer(string $token, array $deck): void
+function playUntilFinalAnswer(string $token, array $deck, ?int $userId = null): void
 {
     foreach ($deck as $index => [$older]) {
-        games()->answer($token, $older, null);
+        games()->answer($token, $older, $userId);
 
         if ($index < 9) {
-            games()->next($token, null);
+            games()->next($token, $userId);
         }
     }
 }
@@ -110,6 +115,10 @@ it('returns the first round of a new guest game without the pairs of the next ro
 it('does not let a guest choose a category', function () {
     games()->start(new NewGameSession([[1, 2]], GameMode::Quick, categoryId: 7));
 })->throws(GuestCategoryNotAllowedException::class);
+
+it('does not start a member game without a category', function () {
+    games()->start(new NewGameSession([[1, 2]], GameMode::Member, 42));
+})->throws(MemberCategoryRequiredException::class);
 
 it('does not start a game whose mode does not match the player', function (GameMode $mode, ?int $userId) {
     games()->start(new NewGameSession([[1, 2]], $mode, $userId));
@@ -271,3 +280,67 @@ it('waits while another request holds the lock, and changes nothing if it stays 
     'answer' => [fn (string $token, array $deck) => games()->answer($token, $deck[0][0], null)],
     'next' => [fn (string $token) => games()->next($token, null)],
 ]);
+
+it('saves a member game in MySQL only when round 10 is answered', function () {
+    $this->freezeSecond();
+    $user = User::factory()->create();
+    $deck = gameDeck();
+    $categoryId = Artifact::query()->value('category_id');
+    $token = games()->start(new NewGameSession($deck, GameMode::Member, $user->id, $categoryId))->token;
+
+    foreach (range(0, 8) as $index) {
+        games()->answer($token, $deck[$index][$index < 7 ? 0 : 1], $user->id);
+        games()->next($token, $user->id);
+    }
+    expect(Game::query()->count())->toBe(0);
+
+    games()->answer($token, $deck[9][1], $user->id);
+
+    expect(Game::query()->sole())
+        ->session_uuid->toBe($token)
+        ->user_id->toBe($user->id)
+        ->category_id->toBe($categoryId)
+        ->score->toBe(700)
+        ->correct_answers->toBe(7)
+        ->total_rounds->toBe(10)
+        ->completed_at->toEqual(now());
+});
+
+it('never saves a guest game in MySQL', function () {
+    $deck = gameDeck();
+
+    playUntilFinalAnswer(startGuestGame($deck)->token, $deck);
+
+    expect(Game::query()->count())->toBe(0);
+});
+
+it('saves the game when the final answer is sent again after a database error', function () {
+    $user = User::factory()->create();
+    $deck = gameDeck();
+    $token = games()->start(new NewGameSession($deck, GameMode::Member, $user->id, Artifact::query()->value('category_id')))->token;
+    $failures = 1;
+    Game::creating(function () use (&$failures): void {
+        if ($failures-- > 0) {
+            DB::statement('UPDATE table_that_does_not_exist SET a = 1');
+        }
+    });
+    expect(fn () => playUntilFinalAnswer($token, $deck, $user->id))->toThrow(QueryException::class)
+        ->and(Game::query()->count())->toBe(0);
+
+    $result = games()->answer($token, $deck[9][0], $user->id);
+
+    expect($result->score)->toBe(1000)
+        ->and(Game::query()->sole()->score)->toBe(1000);
+});
+
+it('still gives the final result when the member deleted the account during the game', function () {
+    $user = User::factory()->create();
+    $deck = gameDeck();
+    $token = games()->start(new NewGameSession($deck, GameMode::Member, $user->id, Artifact::query()->value('category_id')))->token;
+    $user->delete();
+
+    playUntilFinalAnswer($token, $deck, $user->id);
+
+    expect(games()->snapshot($token, $user->id)->lastResult->score)->toBe(1000)
+        ->and(Game::query()->count())->toBe(0);
+});

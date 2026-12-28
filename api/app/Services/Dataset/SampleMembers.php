@@ -18,17 +18,17 @@ final class SampleMembers
     public const string PASSWORD = 'password123';
 
     /**
-     * Games per member: [category slug or null for "All Categories", correct answers, days ago].
+     * Games per member: [category slug, correct answers, days ago].
      */
     private const array GAMES = [
         'maria@yearsapart.test' => [
-            ['paintings', 9, 1], ['sculptures', 8, 2], [null, 7, 4], ['ceramics', 6, 7], ['costumes', 9, 11], ['paintings', 10, 15],
+            ['paintings', 9, 1], ['sculptures', 8, 2], ['costumes', 7, 4], ['ceramics', 6, 7], ['costumes', 9, 11], ['paintings', 10, 15],
         ],
         'nikos@yearsapart.test' => [
-            ['sculptures', 7, 1], ['costumes', 5, 3], [null, 8, 6], ['paintings', 4, 10],
+            ['sculptures', 7, 1], ['costumes', 5, 3], ['ceramics', 8, 6], ['paintings', 4, 10],
         ],
         'eleni@yearsapart.test' => [
-            ['ceramics', 10, 2], [null, 6, 9],
+            ['ceramics', 10, 2], ['sculptures', 6, 9],
         ],
     ];
 
@@ -48,7 +48,9 @@ final class SampleMembers
     /**
      * The session UUIDs are derived from the member and position, so seeding again never adds a game twice.
      *
-     * @param  array<string, int>  $categoryIds  Keyed by slug.
+     * If the dataset does not have the category of a game, its first category is used.
+     *
+     * @param  non-empty-array<string, int>  $categoryIds  Keyed by slug.
      * @return list<SampleGame>
      */
     public function gamesFor(string $email, int $userId, array $categoryIds): array
@@ -58,7 +60,7 @@ final class SampleMembers
         return array_map(fn (array $game, int $position): SampleGame => new SampleGame(
             sessionUuid: Uuid::uuid5(Uuid::NAMESPACE_URL, "{$email}/games/{$position}")->toString(),
             userId: $userId,
-            categoryId: $categoryIds[$game[0]] ?? null,
+            categoryId: $categoryIds[$game[0]] ?? array_first($categoryIds),
             correctAnswers: $game[1],
             completedAt: now()->subDays($game[2]),
         ), $games, array_keys($games));

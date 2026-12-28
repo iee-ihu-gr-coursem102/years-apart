@@ -9,7 +9,7 @@ To satisfy the course evaluation criteria (real OOP, reusable abstractions, and 
 * **Services (`app/Services/`):**
   * `DeckBuilder` — Pure, unit-testable OOP class that builds all 10 valid same-category pairs upfront at game start (configurable `$minGap` in `config/game.php`).
   * `GameSessionService` — Manages Redis game sessions, `withLock()` concurrency guard (`Cache::lock`), answer validation, and round advancement.
-  * `GameCompletionService` — Persists completed member game summaries to MySQL idempotently via `firstOrCreate(['session_uuid' => ...])`.
+  * `GameCompletionService` — Persists completed member game summaries to MySQL idempotently via `firstOrCreate(['session_uuid' => ...])`. Called by `GameSessionService` when Round 10 is answered. Guests and members who deleted their account are skipped.
   * `DashboardService` — Computes the 4 KPI cards, Last 5 Games list, and Leaderboard rankings directly from `games`.
   * `EuropeanaClient` — implements `App\Contracts\EuropeanaClientInterface`, bound in the service container so tests swap in `Tests\Fakes\FakeEuropeanaClient` (and `Http::fake()` for the client's own tests).
   * `ImageAvailabilityChecker` — Validates image URLs concurrently via `Http::pool()` with a `GET Range: bytes=0-0` fallback on `403`/`405`.
@@ -66,7 +66,7 @@ To satisfy the course evaluation criteria (real OOP, reusable abstractions, and 
 | Method | Endpoint | Access | Description |
 | :--- | :--- | :--- | :--- |
 | `GET` | `/api/categories` | Public | Lists categories with $\ge 20$ approved artifacts, plus a synthetic `all` entry (`slug: "all"`). |
-| `POST` | `/api/games` | Guest or Member | Builds the full 10-pair deck via `DeckBuilder`, stores session in Redis, returns `session_token` (UUID) + Round 1 pair (without years). Rejects `category_id` for guests (`422`). |
+| `POST` | `/api/games` | Guest or Member | Builds the full 10-pair deck via `DeckBuilder`, stores session in Redis, returns `session_token` (UUID) + Round 1 pair (without years). Members must send exactly one `category_id`: none or more than one is rejected (`422`). Rejects `category_id` for guests (`422`). |
 | `GET` | `/api/games/{token}` | Session Owner | Returns full state snapshot (`round`, `score`, current pair, `answered`, and reveal data if answered) so browser refresh resumes cleanly. Verifies `user_id === auth()->id()` for member games. |
 | `POST` | `/api/games/{token}/answer` | Session Owner | Wrapped in `Cache::lock`. Validates `artifact_id` is in the current pair. Idempotent: if already answered, returns `last_result`. Reveals **both** artifacts (`year`, `material`, `description`, `data_provider`, `rights_url`, `source_url`), `correct_artifact_id`, and next pair's image URLs for prefetching. |
 | `POST` | `/api/games/{token}/next` | Session Owner | Valid only when `answered = true` and the game is not completed. Advances to the next round. The game is completed by the **answer** of Round 10, not by this endpoint. |

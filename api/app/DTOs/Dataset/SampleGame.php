@@ -7,7 +7,7 @@ namespace App\DTOs\Dataset;
 use Carbon\CarbonInterface;
 
 /**
- * A completed 10-round game of a sample member. A null `categoryId` means an "All Categories" game.
+ * A completed 10-round game of a sample member.
  */
 final readonly class SampleGame
 {
@@ -18,7 +18,7 @@ final readonly class SampleGame
     public function __construct(
         public string $sessionUuid,
         public int $userId,
-        public ?int $categoryId,
+        public int $categoryId,
         public int $correctAnswers,
         public CarbonInterface $completedAt,
     ) {}

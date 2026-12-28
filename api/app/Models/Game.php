@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * A completed member game. A null `category_id` means an "All Categories" game.
+ * A completed member game. `category_id` is null only if the category was deleted later.
  */
 #[Fillable([
     'session_uuid',
@@ -53,7 +53,7 @@ class Game extends Model
     }
 
     /**
-     * The category played, or null for "All Categories".
+     * The category played, or null if it was deleted later.
      *
      * @return BelongsTo<Category, $this>
      */

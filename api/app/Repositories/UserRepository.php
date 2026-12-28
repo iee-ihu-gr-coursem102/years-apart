@@ -86,6 +86,11 @@ final class UserRepository
         $user->delete();
     }
 
+    public function exists(int $userId): bool
+    {
+        return User::query()->whereKey($userId)->exists();
+    }
+
     public function emailExists(string $email): bool
     {
         return User::query()->where('email', $email)->exists();

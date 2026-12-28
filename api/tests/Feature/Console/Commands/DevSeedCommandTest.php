@@ -64,7 +64,7 @@ it('seeds an admin, members, approved artifacts and games', function () {
         ->and(User::query()->where('is_admin', false)->count())->toBe(3)
         ->and(Artifact::query()->where('status', ArtifactStatus::Approved)->orderBy('year')->pluck('year')->all())->toBe([-478, 1504])
         ->and(Category::query()->sole()->icon)->toBe('🏺')
-        ->and(Game::query()->count())->toBe(12);
+        ->and(Game::query()->whereNotNull('category_id')->count())->toBe(12);
 });
 
 it('creates no duplicates when it runs again', function () {

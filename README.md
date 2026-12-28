@@ -71,7 +71,8 @@ docker compose exec api php artisan app:create-user admin you@example.com secret
 docker compose exec api php artisan dev:seed      # JSON file -> your database (safe to repeat, blocked in production)
 docker compose exec api php artisan dev:export    # your approved artifacts -> JSON file, to commit for the team
 docker compose exec api vendor/bin/pest           # run the test suite
-docker compose exec api vendor/bin/pint           # fix code style (CI runs pint --test)
+docker compose exec api php artisan cs            # fix code style with Pint
+docker compose exec api php artisan cs --test     # only check code style, change nothing
 docker compose exec api composer require <pkg>    # PHP packages
 docker compose exec client npm install <pkg>      # JS packages (node_modules lives in a Docker volume)
 docker compose down                               # stop (data is kept)
@@ -103,7 +104,7 @@ years-apart/
 ├── api/                                 # Laravel backend (application code only)
 │   ├── Dockerfile                       # Multi-stage: base, dev, prod (includes React build)
 │   ├── app/
-│   │   ├── Console/Commands/            # CreateUserCommand (app:create-user); planned: EuropeanaSyncCommand, DevSeedCommand
+│   │   ├── Console/Commands/            # CodeStyleCommand (cs), CreateUserCommand (app:create-user), DevSeedCommand, DevExportCommand; planned: EuropeanaSyncCommand
 │   │   ├── Contracts/                   # EuropeanaClientInterface (tests swap in a fake client)
 │   │   ├── DTOs/                        # Data passed between layers (SearchCriteria, ImportSummary, NewUserData, ...)
 │   │   ├── Enums/                       # ArtifactStatus (pending / approved / rejected), DiscardReason
