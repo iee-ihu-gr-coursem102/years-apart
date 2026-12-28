@@ -188,7 +188,7 @@ return [
     ],
 
     // we recommend using "file" or "acpu"
-    'cache' => 'file',
+    'cache' => 'array',
 
     // Path to an Eloquent model metadata file produced by `php artisan api-platform:metadata:dump`.
     // When set (and APP_DEBUG is false), the model attributes and relations are read from this file

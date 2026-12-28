@@ -3,6 +3,7 @@
 namespace App\OpenApi\Support;
 
 use ApiPlatform\OpenApi\Model\MediaType;
+use ApiPlatform\OpenApi\Model\RequestBody;
 use ApiPlatform\OpenApi\Model\Response;
 use ApiPlatform\OpenApi\Model\SecurityScheme;
 use ApiPlatform\OpenApi\Model\Tag;
@@ -24,6 +25,40 @@ final class Spec
         ]);
 
         return new Response($description, $content);
+    }
+
+    /**
+     * A required JSON request body described by a component schema.
+     */
+    public static function requestBody(string $schema): RequestBody
+    {
+        return new RequestBody(
+            content: new ArrayObject([
+                'application/json' => new MediaType(new ArrayObject(['$ref' => '#/components/schemas/'.$schema])),
+            ]),
+            required: true,
+        );
+    }
+
+    /**
+     * Laravel's 422 body: a message plus the errors of each field.
+     */
+    public static function withValidationErrorSchema(OpenApi $openApi): OpenApi
+    {
+        $messages = ['type' => 'array', 'items' => ['type' => 'string']];
+
+        return self::withSchema($openApi, 'ValidationError', [
+            'type' => 'object',
+            'required' => ['message', 'errors'],
+            'properties' => [
+                'message' => ['type' => 'string', 'example' => 'The email field is required.'],
+                'errors' => [
+                    'type' => 'object',
+                    'additionalProperties' => $messages,
+                    'example' => ['email' => ['The email field is required.']],
+                ],
+            ],
+        ]);
     }
 
     public static function noContent(string $description): Response

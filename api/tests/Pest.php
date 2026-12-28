@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Testing\TestResponse;
+use Symfony\Component\HttpFoundation\Response;
 use Tests\TestCase;
 
 /*
@@ -43,4 +45,36 @@ function europeanaFixture(string $name): array
 function europeanaItems(string $name): array
 {
     return europeanaFixture($name)['items'];
+}
+
+/*
+|--------------------------------------------------------------------------
+| Session helpers
+|--------------------------------------------------------------------------
+|
+| Requests in one test share the signed-in user in memory. These helpers make
+| a request depend only on its session cookie, like a real browser.
+|
+*/
+
+/**
+ * Send the next requests from the SPA's origin, with the given session cookie or none.
+ */
+function fromSpa(?string $sessionId = null): TestCase
+{
+    config(['sanctum.stateful' => ['spa.test']]);
+    app('auth')->forgetGuards();
+    app('session.store')->flush();
+
+    $test = test()->withHeader('Origin', 'https://spa.test')->withCredentials();
+
+    return $sessionId === null ? $test : $test->withCookie(config('session.cookie'), $sessionId);
+}
+
+/**
+ * @param  TestResponse<Response>  $response
+ */
+function sessionIdOf(TestResponse $response): string
+{
+    return $response->getCookie(config('session.cookie'))->getValue();
 }

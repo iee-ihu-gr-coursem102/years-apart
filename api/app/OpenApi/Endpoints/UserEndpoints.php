@@ -23,6 +23,7 @@ final class UserEndpoints implements DocumentsEndpoints
         $openApi = Spec::withTag($openApi, self::TAG, 'Authentication and the signed-in player.');
         $openApi = Spec::withSessionAuth($openApi);
         $openApi = Spec::withSchema($openApi, 'User', $this->userSchema());
+        $openApi = Spec::withSchema($openApi, 'UserResponse', $this->userResponseSchema());
         $openApi = Spec::withSchema($openApi, 'Message', $this->messageSchema());
         $openApi->getPaths()->addPath('/api/user', new PathItem(get: $this->currentUser()));
 
@@ -35,7 +36,7 @@ final class UserEndpoints implements DocumentsEndpoints
             operationId: 'getCurrentUser',
             tags: [self::TAG],
             responses: [
-                '200' => Spec::json('The signed-in user.', 'User'),
+                '200' => Spec::json('The signed-in user.', 'UserResponse'),
                 '401' => Spec::json('No valid session cookie.', 'Message'),
             ],
             summary: 'Get the signed-in user',
@@ -45,18 +46,24 @@ final class UserEndpoints implements DocumentsEndpoints
 
     private function userSchema(): array
     {
-        $timestamp = ['type' => 'string', 'format' => 'date-time'];
-
         return [
             'type' => 'object',
-            'required' => ['id', 'nickname', 'email'],
+            'required' => ['id', 'nickname', 'email', 'has_password'],
             'properties' => [
                 'id' => ['type' => 'integer', 'example' => 42],
                 'nickname' => ['type' => 'string', 'example' => 'Ada'],
                 'email' => ['type' => 'string', 'format' => 'email', 'example' => 'ada@example.com'],
-                'created_at' => $timestamp,
-                'updated_at' => $timestamp,
+                'has_password' => ['type' => 'boolean', 'description' => 'False for accounts that have no local password.', 'example' => true],
             ],
+        ];
+    }
+
+    private function userResponseSchema(): array
+    {
+        return [
+            'type' => 'object',
+            'required' => ['data'],
+            'properties' => ['data' => ['$ref' => '#/components/schemas/User']],
         ];
     }
 
