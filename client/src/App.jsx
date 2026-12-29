@@ -10,11 +10,13 @@ import AuthPage from './pages/AuthPage.jsx'
 import GamePage from './pages/GamePage.jsx'
 import CategoriesPage from './pages/CategoriesPage.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
+import ProfilePage from './pages/ProfilePage.jsx'
+import { updateNickname, changePassword, deleteAccount } from './api/profileApi.js'
 import { setRateLimitedHandler, setUnauthorizedHandler } from './api/http.js'
 import { useAuth } from './hooks/useAuth.js'
 
 export default function App() {
-  const { isAuthenticated, isLoading, logout, setUser } = useAuth()
+  const { user, isAuthenticated, isLoading, logout, setUser } = useAuth()
   const [toastMessage, setToastMessage] = useState('')
 
   // null tells the route guards that we don't know yet who the user is
@@ -37,6 +39,15 @@ export default function App() {
     }
   }
 
+  async function handleSaveNickname(nickname) {
+    const updatedUser = await updateNickname(nickname)
+    setUser(updatedUser)
+  }
+
+  function handleAccountDeleted() {
+    setUser(null)
+  }
+
   return (
     <>
       <Navbar isAuthenticated={authStatus} onLogout={handleLogout} />
@@ -51,7 +62,19 @@ export default function App() {
           </Route>
 
           <Route element={<ProtectedRoute isAuthenticated={authStatus} />}>
-            <Route path="/profile" element={<h2>Profile</h2>} />
+            <Route
+                path="/profile"
+                element={
+                    <ProfilePage
+                        user={user}
+                        onSaveNickname={handleSaveNickname}
+                        onChangePassword={changePassword}
+                        onDeleteAccount={deleteAccount}
+                        onAccountDeleted={handleAccountDeleted}
+                        onToast={setToastMessage}
+                    />
+                }
+            />
             <Route path="/categories" element={<CategoriesPage />} />
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/play/:slug" element={<GamePage mode="member" />} />
