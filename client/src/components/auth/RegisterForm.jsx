@@ -63,7 +63,7 @@ export default function RegisterForm() {
   return (
     <form noValidate onSubmit={handleRegister} className="mx-auto mt-8 max-w-sm space-y-4 rounded-2xl border-2 border-ink bg-white p-6 text-left shadow-hard-soft">
       <div>
-        <label htmlFor="register-nickname" className="block font-semibold text-ink">Nickname</label>
+        <label htmlFor="register-nickname" className="block font-semibold text-ink">Nickname <span aria-hidden="true" className="text-wrong">*</span></label>
         <input
           id="register-nickname" type="text" required value={nickname} onChange={(e) => { setNickname(e.target.value); clearFieldError('nickname') }}
           aria-invalid={Boolean(fieldErrors.nickname)} aria-describedby={fieldErrors.nickname ? 'register-nickname-error' : undefined}
@@ -73,7 +73,7 @@ export default function RegisterForm() {
       </div>
 
       <div>
-        <label htmlFor="register-email" className="block font-semibold text-ink">Email</label>
+        <label htmlFor="register-email" className="block font-semibold text-ink">Email <span aria-hidden="true" className="text-wrong">*</span></label>
         <input
           id="register-email" type="email" required value={email} onChange={(e) => { setEmail(e.target.value); clearFieldError('email') }}
           aria-invalid={Boolean(fieldErrors.email)} aria-describedby={fieldErrors.email ? 'register-email-error' : undefined}
@@ -83,7 +83,7 @@ export default function RegisterForm() {
       </div>
 
       <div>
-        <label htmlFor="register-password" className="block font-semibold text-ink">Password</label>
+        <label htmlFor="register-password" className="block font-semibold text-ink">Password <span aria-hidden="true" className="text-wrong">*</span></label>
         <PasswordInput
           id="register-password" required value={password} onChange={(e) => { setPassword(e.target.value); clearFieldError('password') }}
           aria-invalid={Boolean(fieldErrors.password)} aria-describedby={fieldErrors.password ? 'register-password-error' : undefined}
@@ -92,7 +92,7 @@ export default function RegisterForm() {
       </div>
 
       <div>
-        <label htmlFor="register-password-confirmation" className="block font-semibold text-ink">Confirm password</label>
+        <label htmlFor="register-password-confirmation" className="block font-semibold text-ink">Confirm password <span aria-hidden="true" className="text-wrong">*</span></label>
         <PasswordInput
           id="register-password-confirmation" required value={passwordConfirmation} onChange={(e) => { setPasswordConfirmation(e.target.value); clearFieldError('password_confirmation') }}
           aria-invalid={Boolean(fieldErrors.password_confirmation)} aria-describedby={fieldErrors.password_confirmation ? 'register-password-confirmation-error' : undefined}

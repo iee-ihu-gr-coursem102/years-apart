@@ -54,7 +54,7 @@ export default function LoginForm() {
   return (
     <form noValidate onSubmit={handleLogin} className="mx-auto mt-8 max-w-sm space-y-4 rounded-2xl border-2 border-ink bg-white p-6 text-left shadow-hard-soft">
       <div>
-        <label htmlFor="login-email" className="block font-semibold text-ink">Email</label>
+        <label htmlFor="login-email" className="block font-semibold text-ink">Email <span aria-hidden="true" className="text-wrong">*</span></label>
         <input
           id="login-email" type="email" required value={email} onChange={(e) => { setEmail(e.target.value); clearFieldError('email') }}
           aria-invalid={Boolean(fieldErrors.email)} aria-describedby={fieldErrors.email ? 'login-email-error' : undefined}
@@ -64,7 +64,7 @@ export default function LoginForm() {
       </div>
 
       <div>
-        <label htmlFor="login-password" className="block font-semibold text-ink">Password</label>
+        <label htmlFor="login-password" className="block font-semibold text-ink">Password <span aria-hidden="true" className="text-wrong">*</span></label>
         <PasswordInput
           id="login-password" required value={password} onChange={(e) => { setPassword(e.target.value); clearFieldError('password') }}
           aria-invalid={Boolean(fieldErrors.password)} aria-describedby={fieldErrors.password ? 'login-password-error' : undefined}
