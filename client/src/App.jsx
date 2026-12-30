@@ -9,6 +9,7 @@ import HomePage from './pages/HomePage.jsx'
 import AuthPage from './pages/AuthPage.jsx'
 import GamePage from './pages/GamePage.jsx'
 import CategoriesPage from './pages/CategoriesPage.jsx'
+import DashboardPage from './pages/DashboardPage.jsx'
 import { setRateLimitedHandler, setUnauthorizedHandler } from './api/http.js'
 import { useAuth } from './hooks/useAuth.js'
 
@@ -52,7 +53,7 @@ export default function App() {
           <Route element={<ProtectedRoute isAuthenticated={authStatus} />}>
             <Route path="/profile" element={<h2>Profile</h2>} />
             <Route path="/categories" element={<CategoriesPage />} />
-            <Route path="/dashboard" element={<h2>Dashboard</h2>} />
+            <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/play/:slug" element={<GamePage mode="member" />} />
           </Route>
 
