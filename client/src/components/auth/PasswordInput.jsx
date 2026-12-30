@@ -8,7 +8,7 @@ export default function PasswordInput({ id, ...props }) {
       <input
         id={id}
         type={showPassword ? 'text' : 'password'}
-        className="w-full min-h-12 rounded-xl border border-slatebody/30 pl-4 pr-20"
+        className="w-full min-h-12 rounded-xl border border-slatebody/30 pl-4 pr-20 aria-invalid:border-2 aria-invalid:border-wrong"
         {...props}
       />
       <button
