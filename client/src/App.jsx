@@ -7,6 +7,7 @@ import Toast from './components/common/Toast.jsx'
 import PageContainer from './components/common/PageContainer.jsx'
 import HomePage from './pages/HomePage.jsx'
 import AuthPage from './pages/AuthPage.jsx'
+import GamePage from './pages/GamePage.jsx'
 import { setRateLimitedHandler, setUnauthorizedHandler } from './api/http.js'
 import { useAuth } from './hooks/useAuth.js'
 
@@ -40,8 +41,8 @@ export default function App() {
       <Toast message={toastMessage} onClose={() => setToastMessage('')} />
       <PageContainer>
         <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/quick-play" element={<h2>Quick Play</h2>} />
+                    <Route path="/" element={<HomePage />} />
+          <Route path="/quick-play" element={<GamePage mode="quick" />} />
 
           <Route element={<GuestRoute isAuthenticated={authStatus} />}>
             <Route path="/auth" element={<AuthPage />} />
@@ -51,7 +52,7 @@ export default function App() {
             <Route path="/profile" element={<h2>Profile</h2>} />
             <Route path="/categories" element={<h2>Categories</h2>} />
             <Route path="/dashboard" element={<h2>Dashboard</h2>} />
-            <Route path="/play/:slug" element={<h2>Play</h2>} />
+            <Route path="/play/:slug" element={<GamePage mode="member" />} />
           </Route>
 
           <Route path="*" element={
