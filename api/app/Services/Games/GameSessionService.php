@@ -16,7 +16,6 @@ use App\Services\Games\Exceptions\GameAlreadyCompletedException;
 use App\Services\Games\Exceptions\GameSessionForbiddenException;
 use App\Services\Games\Exceptions\GameSessionNotFoundException;
 use App\Services\Games\Exceptions\GuestCategoryNotAllowedException;
-use App\Services\Games\Exceptions\MemberCategoryRequiredException;
 use App\Services\Games\Exceptions\RoundNotAnsweredException;
 use Closure;
 use Illuminate\Contracts\Cache\LockTimeoutException;
@@ -41,7 +40,6 @@ final class GameSessionService
 
     /**
      * @throws GuestCategoryNotAllowedException
-     * @throws MemberCategoryRequiredException
      * @throws InvalidArgumentException when the mode does not match the player
      */
     public function start(NewGameSession $new): GameSessionState
@@ -141,10 +139,6 @@ final class GameSessionService
 
         if ($new->mode === GameMode::Quick && $new->categoryId !== null) {
             throw new GuestCategoryNotAllowedException;
-        }
-
-        if ($new->mode === GameMode::Member && $new->categoryId === null) {
-            throw new MemberCategoryRequiredException;
         }
     }
 

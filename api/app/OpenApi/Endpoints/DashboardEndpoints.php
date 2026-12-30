@@ -83,7 +83,7 @@ final class DashboardEndpoints implements DocumentsEndpoints
             'score' => ['type' => 'integer', 'example' => 800],
             'correct_answers' => ['type' => 'integer', 'example' => 8],
             'total_rounds' => ['type' => 'integer', 'example' => 10],
-            'category' => ['anyOf' => [$this->ref('GameCategory'), ['type' => 'null']], 'description' => 'Null only if the category was deleted later.'],
+            'category' => ['anyOf' => [$this->ref('GameCategory'), ['type' => 'null']], 'description' => 'Null for an All Categories game, or if the category was deleted later.'],
             'completed_at' => ['type' => 'string', 'format' => 'date-time', 'example' => '2026-12-29T18:30:00+00:00'],
         ];
     }

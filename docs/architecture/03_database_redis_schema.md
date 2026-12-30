@@ -57,7 +57,7 @@ erDiagram
         bigint id PK
         char session_uuid UK "CHAR(36) for idempotent save"
         bigint user_id FK "ON DELETE CASCADE"
-        bigint category_id FK "Null only if the category is deleted later (ON DELETE SET NULL)"
+        bigint category_id FK "Null for All Categories games, or if the category is deleted later (ON DELETE SET NULL)"
         int score "0 to 1000"
         tinyint correct_answers "0 to 10"
         tinyint total_rounds "Default 10"
@@ -87,7 +87,7 @@ erDiagram
 ### 2.1 Upfront Deck Generation (`DeckBuilder`)
 Instead of running `ORDER BY RAND()` on every round, `DeckBuilder` builds all 10 valid pairs **once** when `POST /api/games` is called:
 
-1. Load `(id, category_id, year)` for all `status = 'approved'` artifacts in the requested scope (one category for members, all playable categories for guests).
+1. Load `(id, category_id, year)` for all `status = 'approved'` artifacts in the requested scope (one category, or all playable categories for All Categories and guest games).
 2. Group rows by `category_id` and shuffle each group.
 3. Loop 10 times: pick a random category, then two random unused items of it where `abs($a->year - $b->year) >= config('game.min_year_gap')`. Accept them only if the items left can still fill the remaining rounds; otherwise try another pair. This way a deck is never refused when 10 valid pairs exist.
 4. If 10 valid pairs cannot be formed, throw `InsufficientArtifactsException` (`409`).
@@ -105,7 +105,7 @@ Redis is used strictly for ephemeral game sessions and concurrency locks (login 
 | :--- | :--- | :--- |
 | `mode` | `member` | `quick` (guest) or `member` |
 | `user_id` | `42` | Empty for guests |
-| `category_id` | `2` | Always one category for members. Always empty for guests, who play with mixed categories |
+| `category_id` | `2` | Empty for All Categories games and for guests, who always play with all the categories |
 | `round` | `3` | 1 to 10 |
 | `score` | `200` | +100 per correct answer |
 | `correct` | `2` | Number of correct answers |

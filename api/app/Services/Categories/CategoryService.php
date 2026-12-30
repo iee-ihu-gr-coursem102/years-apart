@@ -11,6 +11,9 @@ use App\Repositories\CategoryRepository;
 
 final class CategoryService
 {
+    /** The slug of the All Categories entry. It is not a row of the categories table. */
+    public const string ALL = 'all';
+
     public function __construct(
         private readonly CategoryRepository $categories,
         private readonly ArtifactRepository $artifacts,
@@ -48,6 +51,22 @@ final class CategoryService
             ))
             ->values()
             ->all();
+    }
+
+    /**
+     * All Categories first, then every playable category. Empty if no category is playable.
+     *
+     * @return list<PlayableCategory>
+     */
+    public function choices(): array
+    {
+        $playable = $this->playable();
+        $total = array_sum(array_column($playable, 'approvedArtifactsCount'));
+
+        return $playable === [] ? [] : [
+            new PlayableCategory(null, self::ALL, 'All Categories', 'A mix of all the categories.', '🏛️', $total),
+            ...$playable,
+        ];
     }
 
     public function isPlayable(string $slug): bool

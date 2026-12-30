@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace App\Http\Exceptions;
 
 use App\Services\Games\Exceptions\ArtifactNotInRoundException;
+use App\Services\Games\Exceptions\CategoryNotPlayableException;
 use App\Services\Games\Exceptions\GameAlreadyCompletedException;
 use App\Services\Games\Exceptions\GameSessionForbiddenException;
 use App\Services\Games\Exceptions\GameSessionNotFoundException;
 use App\Services\Games\Exceptions\GuestCategoryNotAllowedException;
 use App\Services\Games\Exceptions\InsufficientArtifactsException;
-use App\Services\Games\Exceptions\MemberCategoryRequiredException;
 use App\Services\Games\Exceptions\RoundNotAnsweredException;
 use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -36,8 +36,8 @@ final class GameExceptionRenderer
 
     private const array INVALID_FIELDS = [
         ArtifactNotInRoundException::class => 'artifact_id',
+        CategoryNotPlayableException::class => 'category_slug',
         GuestCategoryNotAllowedException::class => 'category_slug',
-        MemberCategoryRequiredException::class => 'category_slug',
     ];
 
     public static function register(Exceptions $exceptions): void

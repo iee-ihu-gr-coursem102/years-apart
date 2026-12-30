@@ -11,12 +11,12 @@ use App\Enums\GameMode;
 use App\Repositories\ArtifactRepository;
 use App\Services\Categories\CategoryService;
 use App\Services\Games\Exceptions\ArtifactNotInRoundException;
+use App\Services\Games\Exceptions\CategoryNotPlayableException;
 use App\Services\Games\Exceptions\GameAlreadyCompletedException;
 use App\Services\Games\Exceptions\GameSessionForbiddenException;
 use App\Services\Games\Exceptions\GameSessionNotFoundException;
 use App\Services\Games\Exceptions\GuestCategoryNotAllowedException;
 use App\Services\Games\Exceptions\InsufficientArtifactsException;
-use App\Services\Games\Exceptions\MemberCategoryRequiredException;
 use App\Services\Games\Exceptions\RoundNotAnsweredException;
 use Illuminate\Contracts\Cache\LockTimeoutException;
 
@@ -33,16 +33,18 @@ final class GameService
     ) {}
 
     /**
-     * A member plays the category with this slug. A guest sends no slug and plays with all the playable categories.
+     * A member plays the category with this slug. With `all` or no slug, the game has all the playable categories.
+     * A guest never sends a slug.
      *
      * @throws GuestCategoryNotAllowedException
-     * @throws MemberCategoryRequiredException
+     * @throws CategoryNotPlayableException
      * @throws InsufficientArtifactsException
      */
     public function start(?int $userId, ?string $categorySlug): GameRound
     {
         $playable = array_column($this->categories->playable(), 'id', 'slug');
-        $categoryId = $categorySlug === null ? null : ($playable[$categorySlug] ?? throw new MemberCategoryRequiredException);
+        $isMixed = $categorySlug === null || $categorySlug === CategoryService::ALL;
+        $categoryId = $isMixed ? null : ($playable[$categorySlug] ?? throw new CategoryNotPlayableException);
         $candidates = $this->artifacts->approvedCandidates($categoryId === null ? array_values($playable) : [$categoryId]);
 
         return $this->round($this->sessions->start(new NewGameSession(

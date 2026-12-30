@@ -31,9 +31,9 @@ final class CategoryEndpoints implements DocumentsEndpoints
         return new Operation(
             operationId: 'listCategories',
             tags: [self::TAG],
-            responses: ['200' => Spec::json('All the playable categories. The list can be empty.', 'CategoriesResponse')],
+            responses: ['200' => Spec::json('All Categories and the playable categories. The list is empty if no category is playable.', 'CategoriesResponse')],
             summary: 'List the categories',
-            description: 'Returns every category that has at least 20 approved artifacts.',
+            description: 'Returns every category that has at least 20 approved artifacts, and first the All Categories entry (slug all). Its count is the total of the others.',
         );
     }
 

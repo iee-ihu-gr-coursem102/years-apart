@@ -42,10 +42,11 @@ it('plays a guest game of 10 rounds and saves nothing in MySQL', function () {
         ->and(Game::query()->count())->toBe(0);
 });
 
-it('plays a member game of 10 rounds and saves it once in MySQL', function () {
+it('plays a member game of 10 rounds and saves it once in MySQL', function (bool $allCategories) {
     $category = categoryWithArtifacts();
+    categoryWithArtifacts();
     $user = User::factory()->create();
-    $game = $this->actingAs($user)->postJson('/api/games', ['category_slug' => $category->slug]);
+    $game = $this->actingAs($user)->postJson('/api/games', ['category_slug' => $allCategories ? 'all' : $category->slug]);
     $token = $game->json('data.session_token');
 
     foreach (range(1, 10) as $round) {
@@ -58,10 +59,13 @@ it('plays a member game of 10 rounds and saves it once in MySQL', function () {
     expect(Game::query()->sole())
         ->session_uuid->toBe($token)
         ->user_id->toBe($user->id)
-        ->category_id->toBe($category->id)
+        ->category_id->toBe($allCategories ? null : $category->id)
         ->score->toBe(1000)
         ->correct_answers->toBe(10);
-});
+    $this->getJson('/api/dashboard')->assertOk()
+        ->assertJsonPath('data.stats.total_points', 1000)
+        ->assertJsonPath('data.recent_games.0.category', $allCategories ? null : $category->only(['slug', 'name']));
+})->with(['one category' => false, 'all categories' => true]);
 
 it('reveals both artifacts after the answer', function (bool $older) {
     categoryWithArtifacts();

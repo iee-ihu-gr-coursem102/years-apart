@@ -24,8 +24,8 @@
 | `/` | Public | `HomePage` | Hero, Quick Play CTA, Register CTA, 3 feature cards. |
 | `/auth` | Guest only | `AuthPage` | Tabbed Login / Register + full-page `<a href="/auth/github/redirect">` GitHub button. |
 | `/quick-play` | Public | `GamePage` (`mode="quick"`) | Reuses `<GameBoard/>` + `<GameSummary/>` (Guest flow). |
-| `/categories` | Member | `CategoriesPage` | Grid of eligible categories. There is no `all` card. |
-| `/play/:slug` | Member | `GamePage` (`mode="member"`) | Reuses `<GameBoard/>` + `<GameSummary/>` using category slug. `all` is not a category: the API answers `422`. |
+| `/categories` | Member | `CategoriesPage` | Grid of eligible categories, with the `all` (All Categories) card first. |
+| `/play/:slug` | Member | `GamePage` (`mode="member"`) | Reuses `<GameBoard/>` + `<GameSummary/>` using category slug or `all`. |
 | `/dashboard` | Member | `DashboardPage` | 4 KPI cards, pure-Tailwind bar charts (Last 5 Games + Accuracy %), Leaderboard table. |
 | `/profile` | Member | `ProfilePage` | Change Nickname, Change Password (hidden if `has_password === false`), Delete Account modal. |
 

@@ -14,7 +14,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 final class RecentGameResource extends JsonResource
 {
     /**
-     * `category` is null only if the category was deleted after the game.
+     * `category` is null for an All Categories game, or if the category was deleted after the game.
      *
      * @return array<string, mixed>
      */

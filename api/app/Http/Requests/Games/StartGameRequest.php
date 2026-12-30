@@ -9,7 +9,7 @@ use Closure;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
- * A member chooses one playable category. A guest must not choose any.
+ * A member chooses one playable category, or plays all of them with `all`, null or no category. A guest must not choose any.
  */
 final class StartGameRequest extends FormRequest
 {
@@ -22,7 +22,7 @@ final class StartGameRequest extends FormRequest
             return ['category_slug' => ['prohibited'], 'category_id' => ['prohibited']];
         }
 
-        return ['category_slug' => ['bail', 'required', 'string', $this->playable(...)]];
+        return ['category_slug' => ['bail', 'nullable', 'string', $this->playable(...)]];
     }
 
     /**
@@ -32,7 +32,6 @@ final class StartGameRequest extends FormRequest
     {
         return [
             'prohibited' => 'Guests cannot choose a category.',
-            'category_slug.required' => 'Choose one category to play.',
         ];
     }
 
@@ -43,7 +42,7 @@ final class StartGameRequest extends FormRequest
      */
     private function playable(string $attribute, mixed $value, Closure $fail): void
     {
-        if (! app(CategoryService::class)->isPlayable($value)) {
+        if ($value !== CategoryService::ALL && ! app(CategoryService::class)->isPlayable($value)) {
             $fail('This category does not exist or cannot be played.');
         }
     }

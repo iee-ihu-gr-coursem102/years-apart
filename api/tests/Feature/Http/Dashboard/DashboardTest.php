@@ -87,6 +87,16 @@ it('returns the last 5 games of the member, newest first', function () {
     expect($ids)->toBe([$newest, $second, $third, $sameTimeAsFourth, $fourth])->not->toContain($oldest);
 });
 
+it('returns both games with one category and All Categories games', function () {
+    $user = User::factory()->create();
+    $category = Category::factory()->create();
+    Game::factory()->for($user)->for($category)->create(['completed_at' => '2026-12-10 12:00:00']);
+    Game::factory()->for($user)->create(['category_id' => null, 'completed_at' => '2026-12-11 12:00:00']);
+
+    $this->actingAs($user)->getJson('/api/dashboard')->assertOk()
+        ->assertJsonPath('data.recent_games.*.category', [null, $category->only(['slug', 'name'])]);
+});
+
 it('returns no category when the category was deleted after the game', function () {
     $user = memberWithGames([5, 10]);
     Category::query()->delete();

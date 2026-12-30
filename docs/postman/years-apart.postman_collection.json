@@ -724,6 +724,12 @@
                   "pm.test('Status is 200', () => pm.response.to.have.status(200));",
                   "pm.test('Returns only the public category fields', () => {",
                   "  pm.response.json().data.forEach((category) => pm.expect(category).to.have.all.keys('slug', 'name', 'description', 'icon', 'approved_artifacts_count'));",
+                  "});",
+                  "pm.test('All Categories is first and has the total, or the list is empty', () => {",
+                  "  const [all, ...others] = pm.response.json().data;",
+                  "  if (all === undefined) return;",
+                  "  pm.expect(all.slug).to.eql('all');",
+                  "  pm.expect(all.approved_artifacts_count).to.eql(others.reduce((sum, category) => sum + category.approved_artifacts_count, 0));",
                   "});"
                 ]
               }
@@ -751,7 +757,7 @@
                 "categories"
               ]
             },
-            "description": "All the categories that have at least 20 approved artifacts. No login needed.\n\nA member sends the `slug` of one of them to start a game."
+            "description": "All Categories and every category that has at least 20 approved artifacts. No login needed.\n\nA member sends the `slug` of one of them to start a game. All Categories has the slug `all`, and its count is the total of the others. If no category is playable, the list is empty."
           },
           "response": [
             {
@@ -778,7 +784,7 @@
                     "categories"
                   ]
                 },
-                "description": "All the categories that have at least 20 approved artifacts. No login needed.\n\nA member sends the `slug` of one of them to start a game."
+                "description": "All Categories and every category that has at least 20 approved artifacts. No login needed.\n\nA member sends the `slug` of one of them to start a game. All Categories has the slug `all`, and its count is the total of the others. If no category is playable, the list is empty."
               },
               "status": "OK",
               "code": 200,
@@ -790,7 +796,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"data\": [\n    {\n      \"slug\": \"ceramics\",\n      \"name\": \"Ceramics\",\n      \"description\": \"Vases, bowls, plates and other pottery.\",\n      \"icon\": \"🏺\",\n      \"approved_artifacts_count\": 146\n    },\n    {\n      \"slug\": \"paintings\",\n      \"name\": \"Paintings\",\n      \"description\": \"Portraits, landscapes and scenes.\",\n      \"icon\": \"🖼️\",\n      \"approved_artifacts_count\": 161\n    }\n  ]\n}"
+              "body": "{\n  \"data\": [\n    {\n      \"slug\": \"all\",\n      \"name\": \"All Categories\",\n      \"description\": \"A mix of all the categories.\",\n      \"icon\": \"🏛️\",\n      \"approved_artifacts_count\": 307\n    },\n    {\n      \"slug\": \"ceramics\",\n      \"name\": \"Ceramics\",\n      \"description\": \"Vases, bowls, plates and other pottery.\",\n      \"icon\": \"🏺\",\n      \"approved_artifacts_count\": 146\n    },\n    {\n      \"slug\": \"paintings\",\n      \"name\": \"Paintings\",\n      \"description\": \"Portraits, landscapes and scenes.\",\n      \"icon\": \"🖼️\",\n      \"approved_artifacts_count\": 161\n    }\n  ]\n}"
             }
           ]
         },
@@ -846,7 +852,7 @@
                 "games"
               ]
             },
-            "description": "Starts a game with the `category_slug` of the environment, for example `\"paintings\"`. Keep the quotes in the value. Log in first.\n\n- 409: not enough artifacts for 10 rounds\n- 422: no category, or one that is not in the list\n- 429: more than 20 new games per minute, per account",
+            "description": "Starts a game with the `category_slug` of the environment, for example `\"paintings\"`. Keep the quotes in the value. Log in first.\n\nTo play with all the categories, set the value to `\"all\"` (or `null` without quotes). Both artifacts of a pair are still from the same category.\n\n- 409: not enough artifacts for 10 rounds\n- 422: a category that is not in the list\n- 429: more than 20 new games per minute, per account",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"category_slug\": {{category_slug}}\n}",
@@ -890,7 +896,7 @@
                     "games"
                   ]
                 },
-                "description": "Starts a game with the `category_slug` of the environment, for example `\"paintings\"`. Keep the quotes in the value. Log in first.\n\n- 409: not enough artifacts for 10 rounds\n- 422: no category, or one that is not in the list\n- 429: more than 20 new games per minute, per account",
+                "description": "Starts a game with the `category_slug` of the environment, for example `\"paintings\"`. Keep the quotes in the value. Log in first.\n\nTo play with all the categories, set the value to `\"all\"` (or `null` without quotes). Both artifacts of a pair are still from the same category.\n\n- 409: not enough artifacts for 10 rounds\n- 422: a category that is not in the list\n- 429: more than 20 new games per minute, per account",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"category_slug\": {{category_slug}}\n}",
@@ -912,61 +918,6 @@
               ],
               "cookie": [],
               "body": "{\n  \"data\": {\n    \"session_token\": \"9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d\",\n    \"round\": 1,\n    \"total_rounds\": 10,\n    \"score\": 0,\n    \"correct\": 0,\n    \"status\": \"active\",\n    \"answered\": false,\n    \"current_pair\": [\n      {\n        \"id\": 14,\n        \"title\": \"Attic red-figure vase\",\n        \"image_url\": \"https://example.org/14.jpg\"\n      },\n      {\n        \"id\": 87,\n        \"title\": \"Porcelain plate\",\n        \"image_url\": \"https://example.org/87.jpg\"\n      }\n    ]\n  }\n}"
-            },
-            {
-              "name": "No category",
-              "originalRequest": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Origin",
-                    "value": "{{base_url}}"
-                  },
-                  {
-                    "key": "X-XSRF-TOKEN",
-                    "value": "{{xsrf_token}}"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{base_url}}/api/games",
-                  "host": [
-                    "{{base_url}}"
-                  ],
-                  "path": [
-                    "api",
-                    "games"
-                  ]
-                },
-                "description": "Starts a game with the `category_slug` of the environment, for example `\"paintings\"`. Keep the quotes in the value. Log in first.\n\n- 409: not enough artifacts for 10 rounds\n- 422: no category, or one that is not in the list\n- 429: more than 20 new games per minute, per account",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"category_slug\": {{category_slug}}\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
-              },
-              "status": "Unprocessable Content",
-              "code": 422,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"message\": \"Choose one category to play.\",\n  \"errors\": {\n    \"category_slug\": [\n      \"Choose one category to play.\"\n    ]\n  }\n}"
             },
             {
               "name": "Unknown category",
@@ -1000,7 +951,7 @@
                     "games"
                   ]
                 },
-                "description": "Starts a game with the `category_slug` of the environment, for example `\"paintings\"`. Keep the quotes in the value. Log in first.\n\n- 409: not enough artifacts for 10 rounds\n- 422: no category, or one that is not in the list\n- 429: more than 20 new games per minute, per account",
+                "description": "Starts a game with the `category_slug` of the environment, for example `\"paintings\"`. Keep the quotes in the value. Log in first.\n\nTo play with all the categories, set the value to `\"all\"` (or `null` without quotes). Both artifacts of a pair are still from the same category.\n\n- 409: not enough artifacts for 10 rounds\n- 422: a category that is not in the list\n- 429: more than 20 new games per minute, per account",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"category_slug\": {{category_slug}}\n}",
@@ -1055,7 +1006,7 @@
                     "games"
                   ]
                 },
-                "description": "Starts a game with the `category_slug` of the environment, for example `\"paintings\"`. Keep the quotes in the value. Log in first.\n\n- 409: not enough artifacts for 10 rounds\n- 422: no category, or one that is not in the list\n- 429: more than 20 new games per minute, per account",
+                "description": "Starts a game with the `category_slug` of the environment, for example `\"paintings\"`. Keep the quotes in the value. Log in first.\n\nTo play with all the categories, set the value to `\"all\"` (or `null` without quotes). Both artifacts of a pair are still from the same category.\n\n- 409: not enough artifacts for 10 rounds\n- 422: a category that is not in the list\n- 429: more than 20 new games per minute, per account",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"category_slug\": {{category_slug}}\n}",
@@ -2011,7 +1962,7 @@
                 "dashboard"
               ]
             },
-            "description": "Returns the totals and the last 5 games of the logged-in member, and the top 10 players. 401 if nobody is logged in.\n\nOnly completed member games count, so a new account has zeros, `rank` null and no recent games. `rank` is the position among all players, so it can be lower than the top 10."
+            "description": "Returns the totals and the last 5 games of the logged-in member, and the top 10 players. 401 if nobody is logged in.\n\nOnly completed member games count, so a new account has zeros, `rank` null and no recent games. `rank` is the position among all players, so it can be lower than the top 10.\n\nIn `recent_games`, `category` is null for an All Categories game, or if the category was deleted later."
           },
           "response": [
             {
@@ -2038,7 +1989,7 @@
                     "dashboard"
                   ]
                 },
-                "description": "Returns the totals and the last 5 games of the logged-in member, and the top 10 players. 401 if nobody is logged in.\n\nOnly completed member games count, so a new account has zeros, `rank` null and no recent games. `rank` is the position among all players, so it can be lower than the top 10."
+                "description": "Returns the totals and the last 5 games of the logged-in member, and the top 10 players. 401 if nobody is logged in.\n\nOnly completed member games count, so a new account has zeros, `rank` null and no recent games. `rank` is the position among all players, so it can be lower than the top 10.\n\nIn `recent_games`, `category` is null for an All Categories game, or if the category was deleted later."
               },
               "status": "OK",
               "code": 200,
@@ -2050,7 +2001,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"data\": {\n    \"stats\": {\n      \"total_games\": 6,\n      \"total_points\": 4900,\n      \"accuracy\": 81.7,\n      \"rank\": 1\n    },\n    \"recent_games\": [\n      {\n        \"id\": 12,\n        \"score\": 800,\n        \"correct_answers\": 8,\n        \"total_rounds\": 10,\n        \"category\": {\n          \"slug\": \"paintings\",\n          \"name\": \"Paintings\"\n        },\n        \"completed_at\": \"2026-12-29T18:30:00+00:00\"\n      }\n    ],\n    \"leaderboard\": [\n      {\n        \"rank\": 1,\n        \"user_id\": 42,\n        \"nickname\": \"Ada\",\n        \"total_points\": 4900,\n        \"total_games\": 6,\n        \"accuracy\": 81.7,\n        \"is_current_user\": true\n      },\n      {\n        \"rank\": 2,\n        \"user_id\": 43,\n        \"nickname\": \"Grace\",\n        \"total_points\": 2400,\n        \"total_games\": 4,\n        \"accuracy\": 60,\n        \"is_current_user\": false\n      }\n    ]\n  }\n}"
+              "body": "{\n  \"data\": {\n    \"stats\": {\n      \"total_games\": 6,\n      \"total_points\": 4900,\n      \"accuracy\": 81.7,\n      \"rank\": 1\n    },\n    \"recent_games\": [\n      {\n        \"id\": 12,\n        \"score\": 800,\n        \"correct_answers\": 8,\n        \"total_rounds\": 10,\n        \"category\": {\n          \"slug\": \"paintings\",\n          \"name\": \"Paintings\"\n        },\n        \"completed_at\": \"2026-12-29T18:30:00+00:00\"\n      },\n      {\n        \"id\": 11,\n        \"score\": 700,\n        \"correct_answers\": 7,\n        \"total_rounds\": 10,\n        \"category\": null,\n        \"completed_at\": \"2026-12-28T18:30:00+00:00\"\n      }\n    ],\n    \"leaderboard\": [\n      {\n        \"rank\": 1,\n        \"user_id\": 42,\n        \"nickname\": \"Ada\",\n        \"total_points\": 4900,\n        \"total_games\": 6,\n        \"accuracy\": 81.7,\n        \"is_current_user\": true\n      },\n      {\n        \"rank\": 2,\n        \"user_id\": 43,\n        \"nickname\": \"Grace\",\n        \"total_points\": 2400,\n        \"total_games\": 4,\n        \"accuracy\": 60,\n        \"is_current_user\": false\n      }\n    ]\n  }\n}"
             },
             {
               "name": "New member without games",
@@ -2076,7 +2027,7 @@
                     "dashboard"
                   ]
                 },
-                "description": "Returns the totals and the last 5 games of the logged-in member, and the top 10 players. 401 if nobody is logged in.\n\nOnly completed member games count, so a new account has zeros, `rank` null and no recent games. `rank` is the position among all players, so it can be lower than the top 10."
+                "description": "Returns the totals and the last 5 games of the logged-in member, and the top 10 players. 401 if nobody is logged in.\n\nOnly completed member games count, so a new account has zeros, `rank` null and no recent games. `rank` is the position among all players, so it can be lower than the top 10.\n\nIn `recent_games`, `category` is null for an All Categories game, or if the category was deleted later."
               },
               "status": "OK",
               "code": 200,
@@ -2114,7 +2065,7 @@
                     "dashboard"
                   ]
                 },
-                "description": "Returns the totals and the last 5 games of the logged-in member, and the top 10 players. 401 if nobody is logged in.\n\nOnly completed member games count, so a new account has zeros, `rank` null and no recent games. `rank` is the position among all players, so it can be lower than the top 10."
+                "description": "Returns the totals and the last 5 games of the logged-in member, and the top 10 players. 401 if nobody is logged in.\n\nOnly completed member games count, so a new account has zeros, `rank` null and no recent games. `rank` is the position among all players, so it can be lower than the top 10.\n\nIn `recent_games`, `category` is null for an All Categories game, or if the category was deleted later."
               },
               "status": "Unauthorized",
               "code": 401,

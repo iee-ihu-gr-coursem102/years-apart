@@ -21,7 +21,8 @@ final class GameEndpoints implements DocumentsEndpoints
 
     private const SECURITY = [[], [Spec::SESSION_AUTH => []]];
 
-    private const START_NOTE = 'Members send exactly one category_slug. Guests send none and play with mixed categories.'
+    private const START_NOTE = 'Members send the category_slug of one category. With all, null or no category_slug they play with all the categories.'
+        .' Guests send no category and always play with all the categories. Both artifacts of a pair are from the same category.'
         .' Limit: 20 new games per minute, per account or per IP address for guests.';
 
     private const ANSWER_NOTE = 'Send the artifact you think is older. A second answer in the same round returns the first result again.'
@@ -51,7 +52,7 @@ final class GameEndpoints implements DocumentsEndpoints
         $responses = [
             '201' => Spec::json('Game created, round 1.', 'UnansweredGameResponse'),
             '409' => Spec::json('Not enough artifacts for all the rounds.', 'Message'),
-            '422' => Spec::json('A member sent no playable category, or a guest sent a category.', 'ValidationError'),
+            '422' => Spec::json('A member sent a category that is not playable, or a guest sent a category.', 'ValidationError'),
             '429' => Spec::json('Too many new games.', 'Message'),
         ];
 
@@ -150,7 +151,7 @@ final class GameEndpoints implements DocumentsEndpoints
     private function schemas(): array
     {
         return [
-            'StartGameRequest' => $this->objectSchema(['category_slug' => ['type' => 'string', 'example' => 'paintings']], required: false),
+            'StartGameRequest' => $this->objectSchema(['category_slug' => ['type' => ['string', 'null'], 'example' => 'paintings']], required: false),
             'AnswerRequest' => $this->objectSchema(['artifact_id' => ['type' => 'integer', 'example' => 14]]),
             'HiddenArtifact' => $this->objectSchema($this->hiddenArtifact()),
             'RevealedArtifact' => $this->objectSchema($this->hiddenArtifact() + $this->artifactDetails()),

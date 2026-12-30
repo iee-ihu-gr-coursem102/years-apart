@@ -15,7 +15,6 @@ use App\Services\Games\Exceptions\GameAlreadyCompletedException;
 use App\Services\Games\Exceptions\GameSessionForbiddenException;
 use App\Services\Games\Exceptions\GameSessionNotFoundException;
 use App\Services\Games\Exceptions\GuestCategoryNotAllowedException;
-use App\Services\Games\Exceptions\MemberCategoryRequiredException;
 use App\Services\Games\Exceptions\RoundNotAnsweredException;
 use App\Services\Games\GameSessionService;
 use Illuminate\Contracts\Cache\LockTimeoutException;
@@ -116,9 +115,11 @@ it('does not let a guest choose a category', function () {
     games()->start(new NewGameSession([[1, 2]], GameMode::Quick, categoryId: 7));
 })->throws(GuestCategoryNotAllowedException::class);
 
-it('does not start a member game without a category', function () {
-    games()->start(new NewGameSession([[1, 2]], GameMode::Member, 42));
-})->throws(MemberCategoryRequiredException::class);
+it('starts a member game without a category', function () {
+    $state = games()->start(new NewGameSession(gameDeck(), GameMode::Member, 42));
+
+    expect($state->categoryId)->toBeNull()->and(savedGame($state->token)['category_id'])->toBe('');
+});
 
 it('does not start a game whose mode does not match the player', function (GameMode $mode, ?int $userId) {
     games()->start(new NewGameSession([[1, 2]], $mode, $userId));

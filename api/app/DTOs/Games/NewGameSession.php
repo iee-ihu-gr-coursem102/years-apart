@@ -7,7 +7,7 @@ namespace App\DTOs\Games;
 use App\Enums\GameMode;
 
 /**
- * The details of a game to start. Members choose one category. Guests have none (null) and play with mixed categories.
+ * The details of a game to start. `categoryId` is null when the game has all the categories, as in every guest game.
  */
 final readonly class NewGameSession
 {

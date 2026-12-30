@@ -13,6 +13,6 @@ final class CategoryController extends Controller
 {
     public function index(CategoryService $categories): AnonymousResourceCollection
     {
-        return CategoryResource::collection($categories->playable());
+        return CategoryResource::collection($categories->choices());
     }
 }
