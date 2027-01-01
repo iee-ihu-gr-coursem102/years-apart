@@ -32,7 +32,9 @@ export function useGameSession(storageKey, category) {
   async function resume(token) {
     dispatch({ type: 'start_requested' })
     try {
-      const game = await getGame(token)
+      let game = await getGame(token)
+      // τελευταία απάντηση κάνει save το παιχνίδι
+      if (game.status === 'completed') game = await submitAnswer(token, game.chosen_artifact_id)
       const history = JSON.parse(sessionStorage.getItem(historyKey) ?? '{}')
       if (game.answered) history[game.round] = game.is_correct
       dispatch({ type: 'game_loaded', game, history })
@@ -88,5 +90,5 @@ export function useGameSession(storageKey, category) {
     load()
   })
 
-  return { state, answer, next, retry: load }
+    return { state, answer, next, start, retry: load }
 }
