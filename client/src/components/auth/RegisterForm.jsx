@@ -69,7 +69,7 @@ export default function RegisterForm() {
           aria-invalid={Boolean(fieldErrors.nickname)} aria-describedby={fieldErrors.nickname ? 'register-nickname-error' : undefined}
           className="mt-1 w-full min-h-12 rounded-xl border border-slatebody/30 px-4 aria-invalid:border-2 aria-invalid:border-wrong"
         />
-        {fieldErrors.nickname && <p id="register-nickname-error" className="mt-1 text-wrong">{fieldErrors.nickname[0]}</p>}
+        {fieldErrors.nickname && <p id="register-nickname-error" role="alert" className="mt-1 text-wrong">{fieldErrors.nickname[0]}</p>}
       </div>
 
       <div>
@@ -79,16 +79,16 @@ export default function RegisterForm() {
           aria-invalid={Boolean(fieldErrors.email)} aria-describedby={fieldErrors.email ? 'register-email-error' : undefined}
           className="mt-1 w-full min-h-12 rounded-xl border border-slatebody/30 px-4 aria-invalid:border-2 aria-invalid:border-wrong"
         />
-        {fieldErrors.email && <p id="register-email-error" className="mt-1 text-wrong">{fieldErrors.email[0]}</p>}
+        {fieldErrors.email && <p id="register-email-error" role="alert" className="mt-1 text-wrong">{fieldErrors.email[0]}</p>}
       </div>
 
       <div>
         <label htmlFor="register-password" className="block font-semibold text-ink">Password <span aria-hidden="true" className="text-wrong">*</span></label>
         <PasswordInput
-          id="register-password" required value={password} onChange={(e) => { setPassword(e.target.value); clearFieldError('password') }}
+          id="register-password" required value={password} onChange={(e) => { setPassword(e.target.value); clearFieldError('password'); if (passwordConfirmation) clearFieldError('password_confirmation') }}
           aria-invalid={Boolean(fieldErrors.password)} aria-describedby={fieldErrors.password ? 'register-password-error' : undefined}
         />
-        {fieldErrors.password && <p id="register-password-error" className="mt-1 text-wrong">{fieldErrors.password[0]}</p>}
+        {fieldErrors.password && <p id="register-password-error" role="alert" className="mt-1 text-wrong">{fieldErrors.password[0]}</p>}
       </div>
 
       <div>
@@ -97,7 +97,7 @@ export default function RegisterForm() {
           id="register-password-confirmation" required value={passwordConfirmation} onChange={(e) => { setPasswordConfirmation(e.target.value); clearFieldError('password_confirmation') }}
           aria-invalid={Boolean(fieldErrors.password_confirmation)} aria-describedby={fieldErrors.password_confirmation ? 'register-password-confirmation-error' : undefined}
         />
-        {fieldErrors.password_confirmation && <p id="register-password-confirmation-error" className="mt-1 text-wrong">{fieldErrors.password_confirmation[0]}</p>}
+        {fieldErrors.password_confirmation && <p id="register-password-confirmation-error" role="alert" className="mt-1 text-wrong">{fieldErrors.password_confirmation[0]}</p>}
       </div>
 
       {error && <p className="text-wrong" role="alert">{error}</p>}
